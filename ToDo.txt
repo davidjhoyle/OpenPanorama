@@ -232,3 +232,16 @@ DONE - Fix the following exception:
 
 
 
+Move the drawing code for peak labels from the start to after the peak processing has completed.
+Draw distant peak labels on the horizon that correspond to the discovered peaks.
+Then draw nearby peak labels up to 10-12km.
+Put the label for the peak name above the lat/lon and limit the width and make sure they do not overlap and stack.
+Draw a vertical line down to the peak from the label
+
+
+Make sure the height for the observer is correct - get the height from the lidar data for the stop and then add 1.7m to it and then draw.
+
+
+
+Fix the LIDAR Caching to evict the oldest file not newer ones.
+

@@ -1,0 +1,1086 @@
+
+AllViews = [
+    "https://www.standingstones.org/viewer.html?name=clach-na-tiompan_nn82963286&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=256.58579286685983&y=8.709090909090909&body=EquinoxSun&doneAngle=259.054328762003",
+
+
+
+    // "https://www.standingstones.org/viewer.html?name=ballater-st-manire_no300962&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=184.07743108473036&y=7.684636435196277&body=WinterSolsticeSun&doneAngle=215.239056248046",
+    // "https://www.standingstones.org/viewer.html?name=auchmachar_nj948503&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=231.8022111708243&y=-0.23411547280878864&body=MoonMinusEPlusI&doneAngle=232.361776721741",
+    // "https://www.standingstones.org/viewer.html?name=auchmaliddie_nj881448&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=221.75419106441004&y=-0.22757315445429427&body=WinterSolsticeSun&doneAngle=221.301500280541",
+    // "https://www.standingstones.org/viewer.html?name=bellmans-wood_nj6047150429&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=161.64968851100238&y=0.3074554228413007&body=MoonMinusEMinusI&doneAngle=158.703567139316",
+    // "https://www.standingstones.org/viewer.html?name=cairntradlin_nj81681385&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=302.5550653725836&y=1.1354283171908683&body=MoonPlusEMinusI&doneAngle=303.877294634176",
+    // "https://www.standingstones.org/viewer.html?name=conwath-stone-inverkeithny_nj62654507&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=318.378186419786&y=0.07121524987947936&body=SummerSolsticeSun&doneAngle=318.37121193795",
+    // "https://www.standingstones.org/viewer.html?name=corrstone-wood_nj510271&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=56.447225771519165&y=0.6897898923348897&body=MoonPlusEMinusI&doneAngle=56.1116532204563",
+    // "https://www.standingstones.org/viewer.html?name=crookmore_nj588184&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=166.55809851572164&y=1.504038245219352&body=MoonMinusEMinusI&doneAngle=163.951931757261",
+    // "https://www.standingstones.org/viewer.html?name=doune-hill_nj480060&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=159.98919145078625&y=0.31670858107022326&body=MoonMinusEMinusI&doneAngle=158.454016298348",
+    // "https://www.standingstones.org/viewer.html?name=druidstone-brackla_nj6152922206&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=160.51822481372173&y=0.41274847340510945&body=MoonMinusEMinusI&doneAngle=158.587456516186",
+    // "https://www.standingstones.org/viewer.html?name=ferneybrae_nj80211459&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=303.3261669438878&y=0.8147999357223199&body=MoonPlusEMinusI&doneAngle=302.700459755239",
+    // "https://www.standingstones.org/viewer.html?name=forvie-stone-circle_nk00952429&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=40.112424294008946&y=0.11424112164550948&body=SummerSolsticeSun&doneAngle=39.7058124667227",
+    // "https://www.standingstones.org/viewer.html?name=garrol-wood_no72409117&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=187.99110704565638&y=2.318210670094814&body=MoonMinusEMinusI&doneAngle=197.159370395378",
+    // "https://www.standingstones.org/viewer.html?name=glassel_no64909969&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=196.1790937636517&y=1.0332737425678928&body=MoonMinusEMinusI&doneAngle=197.417175003763",
+    // "https://www.standingstones.org/viewer.html?name=gouk-stone_nj8344815171&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=142.93220557983662&y=4.979606700948095&body=MoonMinusEPlusI&doneAngle=138.393833113384",
+    // "https://www.standingstones.org/viewer.html?name=image-wood_no524990&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=186.1689363936363&y=2.57994536397236&body=MoonMinusEMinusI&doneAngle=187.562338427689",
+    // "https://www.standingstones.org/viewer.html?name=kempston-hill_no87678947&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=330.49509103177553&y=0.1583733729712371&body=MoonPlusEPlusI&doneAngle=332.774550288216",
+    // "https://www.standingstones.org/viewer.html?name=leslie_nj590240&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=30.0513488125978&y=0.11768319138679217&body=MoonPlusEPlusI&doneAngle=28.9160525172694",
+    // "https://www.standingstones.org/viewer.html?name=melgum-centre_nj471052&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=163.12112940975302&y=1.081465346534653&body=MoonMinusEMinusI&doneAngle=159.762032498285",
+    // "https://www.standingstones.org/viewer.html?name=melgum-nw_nj471053&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=194.3364931442434&y=1.6587722772277225&body=MoonMinusEMinusI&doneAngle=197.071472385034",
+    // "https://www.standingstones.org/viewer.html?name=mill-onoth_nj5034727801&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=190.62314606021093&y=1.647039603960394&body=MoonMinusEMinusI&doneAngle=199.592780658245",
+    // "https://www.standingstones.org/viewer.html?name=monandavan_nj453003&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=177.21578694253557&y=2.515405940594057&body=MoonMinusEMinusI&doneAngle=170.637466742943",
+    // "https://www.standingstones.org/viewer.html?name=sandend-bay-a_nj560657&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=39.53444640314597&y=-0.4896161816379845&body=SummerSolsticeSun&doneAngle=38.7654701020735",
+    // "https://www.standingstones.org/viewer.html?name=sandend-bay-a_nj560657&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=192.48445657332704&y=-1.03344065745949&body=MoonMinusEMinusI&doneAngle=197.496427717584",
+    // "https://www.standingstones.org/viewer.html?name=south-fornet_nj782109&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=202.03281578412094&y=0.2113349980049648&body=MoonMinusEMinusI&doneAngle=204.398550365411",
+    // "https://www.standingstones.org/viewer.html?name=sunhoney_nj71590569&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=196.27893416502812&y=6.709512118208847&body=WinterSolsticeSun&doneAngle=196.102793951194",
+    // "https://www.standingstones.org/viewer.html?name=tomnaverie_nj48650348&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=168.46181097023526&y=2.11537661050545&body=MoonMinusEMinusI&doneAngle=161.363764617916",
+    // "https://www.standingstones.org/viewer.html?name=upper-third_nj6774839395&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=227.8490406129229&y=1.5068957306321025&body=MoonMinusEPlusI&doneAngle=228.608298812996",
+    // "https://www.standingstones.org/viewer.html?name=waulkmill_nj47630500&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=195.0750559359957&y=1.5791489580785907&body=MoonMinusEMinusI&doneAngle=196.553628293454",
+    // "https://www.standingstones.org/viewer.html?name=bod-deiniol_sh3683285739&country=uk&year=4500&zoom=20&x=127.14038949098709&y=0.1676727093596071&body=MoonMinusEPlusI&doneAngle=125.257637373017",
+    // "https://www.standingstones.org/viewer.html?name=bodewryd_sh406902&country=uk&year=4500&zoom=40&x=148.76000493530375&y=0.98472906403941&body=MoonMinusEMinusI&doneAngle=148.538109539293",
+    // "https://www.standingstones.org/viewer.html?name=bodfeddan-inscribed-stone_sh356745&country=uk&year=3750&zoom=20&x=125.40039641633267&y=0.709337931034483&body=MoonMinusEPlusI&doneAngle=125.697058394695",
+    // "https://www.standingstones.org/viewer.html?name=borth-wen_sh27007500&country=uk&year=3750&zoom=10&x=135.35946125587557&y=-0.6870470935960604&body=WinterSolsticeSun&doneAngle=133.065261029042",
+    // "https://www.standingstones.org/viewer.html?name=bryn-celli-ddu-standing-stone_sh50637010&country=uk&year=3750&zoom=10&x=143.24701195219123&y=-1.7800000000000011&body=MoonMinusEMinusI&doneAngle=150.337708858114",
+    // "https://www.standingstones.org/viewer.html?name=bryn-dyfrydog_sh431859&country=uk&year=3750&zoom=30&x=150.11580252416906&y=0.636440591133006&body=MoonMinusEMinusI&doneAngle=148.72886289875",
+    // "https://www.standingstones.org/viewer.html?name=bryn-gwyn-stones_sh4623566927&country=uk&year=4000&zoom=30&x=128.90438247011951&y=2.539999999999999&body=MoonMinusEPlusI&doneAngle=127.967659118018",
+    // "https://www.standingstones.org/viewer.html?name=carreg-leidr_sh446843&country=uk&year=3750&zoom=30&x=150.15480236894578&y=0.654529261083745&body=MoonMinusEMinusI&doneAngle=148.988518512744",
+    // "https://www.standingstones.org/viewer.html?name=cremlyn-1_sh572776&country=uk&year=3750&zoom=30&x=138.4908487926416&y=2.3980358620689657&body=WinterSolsticeSun&doneAngle=137.420530621859",
+    // "https://www.standingstones.org/viewer.html?name=cremlyn-2_sh573774&country=uk&year=3750&zoom=30&x=138.14165018248684&y=3.1440126108374393&body=WinterSolsticeSun&doneAngle=137.557675064543",
+    // "https://www.standingstones.org/viewer.html?name=druid-farm_sh416751&country=uk&year=3750&zoom=40&x=135.896772550159&y=1.3593596059113295&body=WinterSolsticeSun&doneAngle=134.837683604588",
+    // "https://www.standingstones.org/viewer.html?name=llanddfynan-standing-stone_sh5014978592&country=uk&year=3750&zoom=30&x=136.68365598544884&y=1.8229970443349757&body=WinterSolsticeSun&doneAngle=135.808778887273",
+    // "https://www.standingstones.org/viewer.html?name=llanddfynan-standing-stone_sh5014978592&country=uk&year=3750&zoom=30&x=151.78679587344928&y=1.3720465024630535&body=MoonMinusEMinusI&doneAngle=149.014925372384",
+    // "https://www.standingstones.org/viewer.html?name=llanddona_sh5675879673&country=uk&year=3750&zoom=30&x=324.8087072290259&y=-0.913155467980296&body=MoonPlusEPlusI&doneAngle=325.001560965824",
+    // "https://www.standingstones.org/viewer.html?name=llanfechell-1_sh3639791688&country=uk&year=3750&zoom=30&x=134.28286852589642&y=0.019999999999999574&body=WinterSolsticeSun&doneAngle=133.523467096197",
+    // "https://www.standingstones.org/viewer.html?name=llech-golman_sh452831&country=uk&year=4500&zoom=30&x=149.6334044441614&y=0.6123223645320195&body=MoonMinusEMinusI&doneAngle=149.15886652579",
+    // "https://www.standingstones.org/viewer.html?name=lledwigan_sh456740&country=uk&year=4500&zoom=30&x=134.9802627651233&y=0.7208543842364499&body=WinterSolsticeSun&doneAngle=133.095080487887",
+    // "https://www.standingstones.org/viewer.html?name=maen-addwyn_sh461834&country=uk&year=3750&zoom=30&x=149.64420440117652&y=0.5605284729064017&body=MoonMinusEMinusI&doneAngle=147.331407590942",
+    // "https://www.standingstones.org/viewer.html?name=maen-llechgynfarwy_sh38108116&country=uk&year=3750&zoom=30&x=324.186509705434&y=-0.141372216748767&body=MoonPlusEPlusI&doneAngle=323.436840158349",
+    // "https://www.standingstones.org/viewer.html?name=maesoglan-1_sh452674&country=uk&year=3750&zoom=30&x=127.92309085336973&y=2.262792906403938&body=MoonMinusEPlusI&doneAngle=127.714502361214",
+    // "https://www.standingstones.org/viewer.html?name=maesoglan-2_sh453673&country=uk&year=3750&zoom=30&x=128.49788856561764&y=2.00623527093596&body=MoonMinusEPlusI&doneAngle=127.748767161298",
+    // "https://www.standingstones.org/viewer.html?name=maesoglan-3_sh454673&country=uk&year=3750&zoom=30&x=128.17508985038864&y=1.3732524137931037&body=MoonMinusEPlusI&doneAngle=127.776214426467",
+    // "https://www.standingstones.org/viewer.html?name=malltraeth_sh4085569306&country=uk&year=4000&zoom=30&x=150.49620101014523&y=0.9783164532019697&body=MoonMinusEMinusI&doneAngle=149.111413956101",
+    // "https://www.standingstones.org/viewer.html?name=pen-y-maen_sh564739&country=uk&year=3750&zoom=30&x=154.60558465438945&y=2.3126573399014774&body=MoonMinusEMinusI&doneAngle=153.128067103598",
+    // "https://www.standingstones.org/viewer.html?name=pen-y-maen_sh564739&country=uk&year=3750&zoom=30&x=214.4637464129496&y=-0.43682049261083833&body=MoonMinusEMinusI&doneAngle=215.959682922791",
+    // "https://www.standingstones.org/viewer.html?name=soar-stone_sh3192286327&country=uk&year=3750&zoom=30&x=147.78181181368433&y=0.3909773399014753&body=MoonMinusEMinusI&doneAngle=146.450170693248",
+    // "https://www.standingstones.org/viewer.html?name=tre-gwehelydd_sh34068318&country=uk&year=3750&zoom=40&x=134.51826460392195&y=0.8081020689655176&body=WinterSolsticeSun&doneAngle=134.048219315264",
+    // "https://www.standingstones.org/viewer.html?name=ty-gwyn_sh5536273949&country=uk&year=3750&zoom=20&x=139.10452097703094&y=2.0820870935960585&body=WinterSolsticeSun&doneAngle=137.371439469841",
+    // "https://www.standingstones.org/viewer.html?name=ty-mawr-1-trefwri_sh477677&country=uk&year=4500&zoom=20&x=153.1346143895945&y=1.5881759605911334&body=MoonMinusEMinusI&doneAngle=151.970551287767",
+    // "https://www.standingstones.org/viewer.html?name=ty-mawr-2_sh474678&country=uk&year=3750&zoom=20&x=152.98237618954752&y=1.908345418719211&body=MoonMinusEMinusI&doneAngle=151.78661550866",
+    // "https://www.standingstones.org/viewer.html?name=ty-mawr-nr-holyhead_sh2539480951&country=uk&year=3750&zoom=30&x=298.06981365248294&y=2.091071133004924&body=MoonPlusEMinusI&doneAngle=297.777370200749",
+    // "https://www.standingstones.org/viewer.html?name=werthyr_sh415929&country=uk&year=3750&zoom=30&x=149.4504051725167&y=0.7329134975369485&body=MoonMinusEMinusI&doneAngle=147.509334150161",
+    // "https://www.standingstones.org/viewer.html?name=achacha-standing-stone_nm94444075&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=173.91976150370309&y=3.101746124097332&body=MoonMinusEMinusI&doneAngle=171.35254145048",
+    // "https://www.standingstones.org/viewer.html?name=achacha-standing-stone_nm94444075&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=213.42568380524585&y=3.6783941955576864&body=WinterSolsticeSun&doneAngle=214.653071237122",
+    // "https://www.standingstones.org/viewer.html?name=achahoish_nr7773778016&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=233.40552391647284&y=-0.0751593141449085&body=MoonMinusEPlusI&doneAngle=232.910912560643",
+    // "https://www.standingstones.org/viewer.html?name=an-car-leckuary_nr87579550&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=45.431064677415044&y=5.500670111913482&body=MoonPlusEPlusI&doneAngle=44.728612365001",
+    // "https://www.standingstones.org/viewer.html?name=an-car-leckuary_nr87579550&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=63.819396540199456&y=4.236487217221672&body=MoonPlusEMinusI&doneAngle=63.8054844963535",
+    // "https://www.standingstones.org/viewer.html?name=avinagillan_nr8390367461&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=41.26605438357263&y=2.0261446319175853&body=MoonPlusEPlusI&doneAngle=39.7140801745697",
+    // "https://www.standingstones.org/viewer.html?name=ballochroy_nr7309352426&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=315.5656132188979&y=0.2538416783599722&body=SummerSolsticeSun&doneAngle=316.489228528025",
+    // "https://www.standingstones.org/viewer.html?name=ballymeanoch-henge_nr83319628&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=204.95113767011577&y=0.3184886546425254&body=MoonMinusEMinusI&doneAngle=205.443450373936",
+    // "https://www.standingstones.org/viewer.html?name=ballymeanoch-stone-row_nr83379641&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=204.10851314135985&y=0.4515527567678568&body=MoonMinusEMinusI&doneAngle=205.738478641299",
+    // "https://www.standingstones.org/viewer.html?name=barbreck_nm83130639&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=43.70099462581214&y=4.279951127690884&body=MoonPlusEPlusI&doneAngle=37.5122612394723",
+    // "https://www.standingstones.org/viewer.html?name=barbreck_nm83130639&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=205.36613994278233&y=-0.1042116431089326&body=MoonMinusEMinusI&doneAngle=208.046610946989",
+    // "https://www.standingstones.org/viewer.html?name=beacharra_nr69264332&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=326.45760808534527&y=0.3767596426982429&body=MoonPlusEPlusI&doneAngle=326.774511244348",
+    // "https://www.standingstones.org/viewer.html?name=benderloch-standing-stone_nm903380&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=233.78492553675034&y=0.07453780074608929&body=MoonMinusEPlusI&doneAngle=233.300196437046",
+    // "https://www.standingstones.org/viewer.html?name=campbeltown_nr7239321234&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=172.5014625277399&y=2.5362680447653894&body=MoonMinusEMinusI&doneAngle=161.313815077066",
+    // "https://www.standingstones.org/viewer.html?name=carnasserie-stones_nm8345400796&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=49.95439961498356&y=2.972378247031042&body=SummerSolsticeSun&doneAngle=49.2304012377002",
+    // "https://www.standingstones.org/viewer.html?name=cladh-chatain_nm52696949&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=326.38087216919337&y=0.49956672028474713&body=MoonPlusEPlusI&doneAngle=328.42006784726",
+    // "https://www.standingstones.org/viewer.html?name=cnoc-na-carraigh-gigha_nr64204806&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=325.98239351888986&y=0.37770218008829914&body=MoonPlusEPlusI&doneAngle=325.384220700326",
+    // "https://www.standingstones.org/viewer.html?name=cragaig_nm40283901&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=166.49172482019196&y=1.7304096649440446&body=MoonMinusEMinusI&doneAngle=162.021270911166",
+    // "https://www.standingstones.org/viewer.html?name=kilvaree-standing-stone_nm91553124&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=198.8917408625438&y=1.3903939217632342&body=MoonMinusEMinusI&doneAngle=198.932485732235",
+    // "https://www.standingstones.org/viewer.html?name=kintraw-kilmartin_nm83050497&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=223.5208149514719&y=0.30000752934734365&body=WinterSolsticeSun&doneAngle=223.957679356011",
+    // "https://www.standingstones.org/viewer.html?name=nether-largie-standing-stone_nr82799773&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=205.2614234913505&y=0.030183100037646682&body=MoonMinusEMinusI&doneAngle=207.391163368165",
+    // "https://www.standingstones.org/viewer.html?name=nether-largie-standing-stone_nr82799773&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=40.09760434212989&y=3.608128957185393&body=MoonPlusEPlusI&doneAngle=38.3798084091628",
+    // "https://www.standingstones.org/viewer.html?name=nether-largie-stone-row_nr8283197610&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=205.37162107965028&y=0.5403176015606235&body=MoonMinusEMinusI&doneAngle=207.837882318143",
+    // "https://www.standingstones.org/viewer.html?name=north-beachmore-muasdale_nr69284184&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=327.0605331408251&y=-0.13614702761901754&body=MoonPlusEPlusI&doneAngle=326.428305235367",
+    // "https://www.standingstones.org/viewer.html?name=salachary_nm8405604024&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=204.10336622015453&y=0.33327355487867294&body=MoonMinusEMinusI&doneAngle=205.625376513853",
+    // "https://www.standingstones.org/viewer.html?name=sluggan-standing-stone_nm8404207571&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=204.1195422582284&y=0.6289715596016272&body=MoonMinusEMinusI&doneAngle=209.000152804208",
+    // "https://www.standingstones.org/viewer.html?name=st-colmac-cottages-stone-circle_ns044668&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=204.1114542391915&y=0.5642876210684804&body=MoonMinusEMinusI&doneAngle=206.400504358778",
+    // "https://www.standingstones.org/viewer.html?name=st-ninians-bay_ns037617&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=199.72824256035935&y=1.8283781101338157&body=MoonMinusEMinusI&doneAngle=201.958516173586",
+    // "https://www.standingstones.org/viewer.html?name=tarbert-gigha_nr6554952292&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=324.8916472821582&y=0.6382306033745166&body=MoonPlusEPlusI&doneAngle=326.732799713074",
+    // "https://www.standingstones.org/viewer.html?name=temple-wood-s_nr8263197830&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=205.23715943423974&y=0.38502070570519464&body=MoonMinusEMinusI&doneAngle=206.509803634911",
+    // "https://www.standingstones.org/viewer.html?name=the-watch-stone-kintraw_nm83200509&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=223.39592524264054&y=0.1373736267497172&body=WinterSolsticeSun&doneAngle=224.006134999231",
+    // "https://www.standingstones.org/viewer.html?name=muirheadstone_nn050383&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=151.4170529680777&y=4.731858407079647&body=WinterSolsticeSun&doneAngle=149.875615670582",
+    // "https://www.standingstones.org/viewer.html?name=muirheadstone_nn050383&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=48.344693310773565&y=2.62920353982301&body=SummerSolsticeSun&doneAngle=47.1732315239524",
+    // "https://www.standingstones.org/viewer.html?name=banc-troed-rhiw-seiri_sn6679385583&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=135.02920868366448&y=1.4867142979378798&body=WinterSolsticeSun&doneAngle=134.329097047089",
+    // "https://www.standingstones.org/viewer.html?name=banc-troed-rhiw-seiri_sn6679385583&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=302.35330871631254&y=-0.7131838795242622&body=MoonPlusEMinusI&doneAngle=302.333554210675",
+    // "https://www.standingstones.org/viewer.html?name=brwyno-canol_sn71569666&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=237.9681732235157&y=-0.6315785915974992&body=MoonMinusEPlusI&doneAngle=238.881308396347",
+    // "https://www.standingstones.org/viewer.html?name=garn-lwyd-standing-stone_sn752834&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=311.1190838418457&y=5.235986657303373&body=MoonPlusEPlusI&doneAngle=311.711062256416",
+    // "https://www.standingstones.org/viewer.html?name=llech-gron_sn5424664851&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=322.76274431196873&y=-0.62997191011236&body=MoonPlusEPlusI&doneAngle=323.386825346346",
+    // "https://www.standingstones.org/viewer.html?name=llech-gron_sn5424664851&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=147.35955863913733&y=0.9437166432584263&body=MoonMinusEMinusI&doneAngle=146.980339405795",
+    // "https://www.standingstones.org/viewer.html?name=maesnant-stones_sn76918755&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=213.74546074887365&y=0.6624113412921346&body=MoonMinusEMinusI&doneAngle=214.545177367377",
+    // "https://www.standingstones.org/viewer.html?name=moel-y-llyn-stone-circle_sn7010091160&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=146.61538246327538&y=0.2842264747191017&body=MoonMinusEMinusI&doneAngle=145.733863141219",
+    // "https://www.standingstones.org/viewer.html?name=moel-y-llyn-stone-circle_sn7010091160&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=126.49780223717006&y=1.8244446980337088&body=MoonMinusEPlusI&doneAngle=125.542365325553",
+    // "https://www.standingstones.org/viewer.html?name=moel-y-llyn-stone-circle_sn7010091160&country=uk&year=4500&grid=None&res=Med&label=None&zoom=60&x=302.17684663767704&y=-0.6321760884831455&body=MoonPlusEMinusI&doneAngle=302.705860666821",
+    // "https://www.standingstones.org/viewer.html?name=allgreave_sj969665&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=132.25251915182213&y=4.316564877144659&body=MoonMinusEPlusI&doneAngle=130.742739294336",
+    // "https://www.standingstones.org/viewer.html?name=bosley-minn-1_sj93886585&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=236.76244765341426&y=-0.40182352335473936&body=MoonMinusEPlusI&doneAngle=237.41783435426",
+    // "https://www.standingstones.org/viewer.html?name=bosley-minn-2-3_sj940660&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=237.0703604565096&y=-0.9770153038240217&body=MoonMinusEPlusI&doneAngle=238.105866901539",
+    // "https://www.standingstones.org/viewer.html?name=bullstones_sj9556867627&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=134.08629530979775&y=-0.0744633364653211&body=WinterSolsticeSun&doneAngle=132.930874566833",
+    // "https://www.standingstones.org/viewer.html?name=delamere_sj536688&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=65.12221578375483&y=3.524757635823047&body=MoonPlusEMinusI&doneAngle=63.7179540146031",
+    // "https://www.standingstones.org/viewer.html?name=golden-stone-alderley-edge_sj861776&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=125.19770543391199&y=1.2691631163682686&body=MoonMinusEPlusI&doneAngle=124.918848538595",
+    // "https://www.standingstones.org/viewer.html?name=new-farm-henbury_sj887728&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=136.19649395995043&y=1.694234229595974&body=WinterSolsticeSun&doneAngle=135.122231719317",
+    // "https://www.standingstones.org/viewer.html?name=ringstone-whaley-bridge_sk000820&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=41.21882339744806&y=1.0513400177622145&body=MoonPlusEPlusI&doneAngle=38.7421167775021",
+    // "https://www.standingstones.org/viewer.html?name=annaside_sd098853&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=43.913968146317586&y=3.194764972391333&body=MoonPlusEPlusI&doneAngle=42.6913451424488",
+    // "https://www.standingstones.org/viewer.html?name=askham-fell-stone-row_ny4914322307&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=218.1174010407695&y=3.631903775114875&body=WinterSolsticeSun&doneAngle=218.452948781596",
+    // "https://www.standingstones.org/viewer.html?name=aughertree-fell-standing-stones_ny2627837699&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=134.8097919898501&y=3.919255531386355&body=MoonMinusEPlusI&doneAngle=132.532390511773",
+    // "https://www.standingstones.org/viewer.html?name=banishead-stone-circle_sd2846796700&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=223.24965153333582&y=1.1159720952981615&body=WinterSolsticeSun&doneAngle=223.978680355579",
+    // "https://www.standingstones.org/viewer.html?name=beckstones-rock-art_ny404150&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=290.9959569619221&y=7.0669972198267565&body=MoonPlusEMinusI&doneAngle=292.774230416702",
+    // "https://www.standingstones.org/viewer.html?name=beckstones-rock-art_ny404150&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=312.61222299698534&y=5.897788410796339&body=MoonPlusEPlusI&doneAngle=313.178874633369",
+    // "https://www.standingstones.org/viewer.html?name=beckstones-rock-art_ny404150&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=186.1754433921648&y=4.5053160516391415&body=MoonMinusEMinusI&doneAngle=194.235394973765",
+    // "https://www.standingstones.org/viewer.html?name=blakeley-raise_ny06011403&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=40.76553767787707&y=2.695072271633226&body=MoonPlusEPlusI&doneAngle=39.7993117755051",
+    // "https://www.standingstones.org/viewer.html?name=bleaberry-haws_sd26449466&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=234.08169920239723&y=0.6689827912424562&body=MoonMinusEPlusI&doneAngle=234.724313288989",
+    // "https://www.standingstones.org/viewer.html?name=borrowdale-stone-monument_ny235125&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=195.6250731986188&y=9.444337263331317&body=WinterSolsticeSun&doneAngle=201.748821386149",
+    // "https://www.standingstones.org/viewer.html?name=brats-hill_ny17370234&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=209.14205162561612&y=1.1831445561376164&body=MoonMinusEMinusI&doneAngle=211.242244626427",
+    // "https://www.standingstones.org/viewer.html?name=broomrigg-d_ny550466&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=208.99780021213166&y=0.3939141878933725&body=MoonMinusEMinusI&doneAngle=210.110195243928",
+    // "https://www.standingstones.org/viewer.html?name=broomrigg-multiple-stone-rows_ny548467&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=209.29997824955328&y=0.26750318561517616&body=MoonMinusEMinusI&doneAngle=209.999820058993",
+    // "https://www.standingstones.org/viewer.html?name=brown-how-ring-cairn_ny3208017008&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=323.12087569230874&y=0.9785550821824387&body=MoonPlusEPlusI&doneAngle=323.588605550233",
+    // "https://www.standingstones.org/viewer.html?name=carlatton-demesne_ny5252352810&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=208.8676651449209&y=0.5839650933803568&body=MoonMinusEMinusI&doneAngle=209.391322843679",
+    // "https://www.standingstones.org/viewer.html?name=carlatton-stone-row_ny534510&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=68.20770804726469&y=4.835329566370202&body=MoonPlusEMinusI&doneAngle=67.2248256054241",
+    // "https://www.standingstones.org/viewer.html?name=castlehowe-scar-stone-circle_ny5874815472&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=149.98704446305027&y=0.6865586989818908&body=MoonMinusEMinusI&doneAngle=149.714390846364",
+    // "https://www.standingstones.org/viewer.html?name=castlerigg_ny29132363&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=156.12016426653744&y=2.3657816019461215&body=MoonMinusEMinusI&doneAngle=155.740254606326",
+    // "https://www.standingstones.org/viewer.html?name=castlerigg_ny29132363&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=194.82332581061652&y=2.8056223855430993&body=MoonMinusEMinusI&doneAngle=201.792727495087",
+    // "https://www.standingstones.org/viewer.html?name=castlerigg_ny29132363&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=58.85951318117132&y=-0.012430720914366589&body=MoonPlusEMinusI&doneAngle=57.603344075977",
+    // "https://www.standingstones.org/viewer.html?name=castlerigg-w_ny293236&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=191.27312410644663&y=3.6851562560333626&body=MoonMinusEMinusI&doneAngle=195.549257255969",
+    // "https://www.standingstones.org/viewer.html?name=clifton-stones_ny53132593&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=61.23582786371259&y=2.2054576988917916&body=MoonPlusEMinusI&doneAngle=60.5755722713404",
+    // "https://www.standingstones.org/viewer.html?name=cop-stone_ny49592160&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=227.89914673680855&y=3.771390279690575&body=MoonMinusEPlusI&doneAngle=228.226515031379",
+    // "https://www.standingstones.org/viewer.html?name=dacre-parish_ny49342771&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=201.95506682901345&y=2.6013717452022718&body=MoonMinusEMinusI&doneAngle=203.165567269389",
+    // "https://www.standingstones.org/viewer.html?name=devoke-water-and-water-crag_sd1563397273&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=141.6830189337285&y=3.5782829212412963&body=WinterSolsticeSun&doneAngle=141.263810175058",
+    // "https://www.standingstones.org/viewer.html?name=egremont_nx995107&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=150.12029293115194&y=0.41671682133525323&body=MoonMinusEMinusI&doneAngle=149.672455949576",
+    // "https://www.standingstones.org/viewer.html?name=elvaplain_ny1770131716&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=299.91395872033854&y=1.6233398118234597&body=MoonPlusEMinusI&doneAngle=299.288797814975",
+    // "https://www.standingstones.org/viewer.html?name=elvaplain_ny1770131716&country=uk&year=4000&grid=None&res=Med&label=None&zoom=40&x=207.4048587623077&y=1.0663685917650199&body=MoonMinusEMinusI&doneAngle=208.838705954749",
+    // "https://www.standingstones.org/viewer.html?name=faulds-brow-standing-stones-alignment_ny2919339540&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=207.34265861153918&y=0.8504707631318134&body=MoonMinusEMinusI&doneAngle=208.367590357635",
+    // "https://www.standingstones.org/viewer.html?name=four-stones-hill-standing-stones_ny48951620&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=203.11115656527693&y=2.2605624702354135&body=MoonMinusEMinusI&doneAngle=202.736785303578",
+    // "https://www.standingstones.org/viewer.html?name=gamelands_ny64010816&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=153.71068889532475&y=1.469710913467111&body=MoonMinusEMinusI&doneAngle=151.947150539871",
+    // "https://www.standingstones.org/viewer.html?name=gamelands_ny64010816&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=208.19493301781438&y=0.978271852033&body=MoonMinusEMinusI&doneAngle=209.907437707133",
+    // "https://www.standingstones.org/viewer.html?name=giants-grave-cumbria_sd256880&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=188.31342850901513&y=5.469168232659316&body=MoonMinusEMinusI&doneAngle=201.396404072266",
+    // "https://www.standingstones.org/viewer.html?name=giants-grave-kirksanton_sd1361581103&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=41.8714923280778&y=1.9850194998262367&body=MoonPlusEPlusI&doneAngle=38.8411106521935",
+    // "https://www.standingstones.org/viewer.html?name=gillalees_ny571708&country=uk&year=4500&grid=None&res=Med&label=None&zoom=60&x=210.20966817961485&y=0.385316502130177&body=MoonMinusEMinusI&doneAngle=210.062307047541",
+    // "https://www.standingstones.org/viewer.html?name=glassonby_ny57283935&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=323.85501053235333&y=0.3022553511899382&body=MoonPlusEPlusI&doneAngle=324.946059111868",
+    // "https://www.standingstones.org/viewer.html?name=goggleby-stone_ny5592215093&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=324.1329515497606&y=0.22435663444582943&body=MoonPlusEPlusI&doneAngle=324.043434496839",
+    // "https://www.standingstones.org/viewer.html?name=great-burney_sd2640185541&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=196.8653689764164&y=3.6394293565700906&body=MoonMinusEMinusI&doneAngle=204.865630597995",
+    // "https://www.standingstones.org/viewer.html?name=gretigate-a_ny057036&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=128.25981580222975&y=0.9480510563045357&body=MoonMinusEPlusI&doneAngle=126.570495962469",
+    // "https://www.standingstones.org/viewer.html?name=grey-yauds_ny5448748668&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=128.80816459456153&y=1.5350762616966769&body=MoonMinusEPlusI&doneAngle=127.664610356692",
+    // "https://www.standingstones.org/viewer.html?name=hazelslack-stone_sd473783&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=204.88761900004027&y=2.1911450194998245&body=MoonMinusEMinusI&doneAngle=205.624602815786",
+    // "https://www.standingstones.org/viewer.html?name=heathwaite-how_sd2876396672&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=38.608733028230105&y=1.154964025073042&body=MoonPlusEPlusI&doneAngle=37.1547319920339",
+    // "https://www.standingstones.org/viewer.html?name=high-ireby-standing-stone_ny234369&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=166.2556924076802&y=4.18806353210714&body=MoonMinusEMinusI&doneAngle=162.645904114742",
+    // "https://www.standingstones.org/viewer.html?name=kemp-howe_ny56761327&country=uk&year=4000&grid=None&res=Med&label=None&zoom=40&x=230.76520616619274&y=2.2098886000025715&body=MoonMinusEPlusI&doneAngle=231.980501219389",
+    // "https://www.standingstones.org/viewer.html?name=kirkstones_sd106843&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=74.99066502874571&y=9.68544257526418&body=MoonPlusEMinusI&doneAngle=73.3065765358787",
+    // "https://www.standingstones.org/viewer.html?name=kopstone_ny49592160&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=227.3274347127233&y=3.778253832391595&body=MoonMinusEPlusI&doneAngle=228.226515031379",
+    // "https://www.standingstones.org/viewer.html?name=lamplugh_ny065177&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=64.582284202224&y=4.224384757957603&body=MoonPlusEMinusI&doneAngle=63.8819772151095",
+    // "https://www.standingstones.org/viewer.html?name=long-meg_ny57063716&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=234.69690552176212&y=0.6734727710347137&body=MoonMinusEPlusI&doneAngle=233.445056115759",
+    // "https://www.standingstones.org/viewer.html?name=long-meg-and-her-daughters_ny57113721&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=224.04758988319094&y=0.435920868031868&body=WinterSolsticeSun&doneAngle=224.549494971242",
+    // "https://www.standingstones.org/viewer.html?name=lowther-woodhouse_ny525265&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=152.4177198038171&y=0.8726252686857237&body=MoonMinusEMinusI&doneAngle=150.944571351305",
+    // "https://www.standingstones.org/viewer.html?name=moor-divock_ny491227&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=59.599385331904045&y=1.0508083096289234&body=MoonPlusEMinusI&doneAngle=58.94181461778",
+    // "https://www.standingstones.org/viewer.html?name=moor-divock-3_ny49312219&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=300.2899761074995&y=1.3854803521552768&body=MoonPlusEMinusI&doneAngle=300.595747473665",
+    // "https://www.standingstones.org/viewer.html?name=moor-divock-4_ny4940021961&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=313.1614370941969&y=1.0034671720747035&body=SummerSolsticeSun&doneAngle=313.178523599331",
+    // "https://www.standingstones.org/viewer.html?name=moor-divock-8_ny490227&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=59.19367695897177&y=0.8323944242081005&body=MoonPlusEMinusI&doneAngle=58.908263385126",
+    // "https://www.standingstones.org/viewer.html?name=moor-divock-centre_ny493222&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=300.0001498730674&y=1.3463407256767042&body=MoonPlusEMinusI&doneAngle=300.361400970308",
+    // "https://www.standingstones.org/viewer.html?name=motherby_ny419282&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=219.9066988312493&y=2.4688739011236542&body=WinterSolsticeSun&doneAngle=221.649832673644",
+    // "https://www.standingstones.org/viewer.html?name=oddendale_ny59201291&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=210.52457128879766&y=0.530359877981283&body=MoonMinusEMinusI&doneAngle=210.203240708942",
+    // "https://www.standingstones.org/viewer.html?name=penruddock_ny419282&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=221.0809175530818&y=2.266824810471988&body=WinterSolsticeSun&doneAngle=221.649832673644",
+    // "https://www.standingstones.org/viewer.html?name=rawthey-bridge_sd710970&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=306.86045662741765&y=4.150666726732139&body=SummerSolsticeSun&doneAngle=308.596734479487",
+    // "https://www.standingstones.org/viewer.html?name=ring-bank-enclosure-lead-pike-seathwaite-tarn_sd246981&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=213.46898322670592&y=-0.4393332732678594&body=MoonMinusEMinusI&doneAngle=214.434746374936",
+    // "https://www.standingstones.org/viewer.html?name=ring-bank-enclosure-lead-pike-seathwaite-tarn_sd246981&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=170.2359591204713&y=4.1462949043028345&body=MoonMinusEMinusI&doneAngle=166.707201735483",
+    // "https://www.standingstones.org/viewer.html?name=ring-cairn-lead-pike-seathwaite-tarn_sd247981&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=171.52198032279736&y=4.6019096958541965&body=MoonMinusEMinusI&doneAngle=167.64372961799",
+    // "https://www.standingstones.org/viewer.html?name=rusland_sd33098867&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=154.0415746946395&y=1.0550028960138&body=MoonMinusEMinusI&doneAngle=152.576309256852",
+    // "https://www.standingstones.org/viewer.html?name=shapbeck-plantation_ny55261886&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=150.87639124505637&y=0.5054686393883614&body=MoonMinusEMinusI&doneAngle=150.059335788567",
+    // "https://www.standingstones.org/viewer.html?name=snuff-mill-stainton_ny4890927405&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=207.07621257562286&y=1.6860865843769695&body=MoonMinusEMinusI&doneAngle=208.022089037465",
+    // "https://www.standingstones.org/viewer.html?name=studfold_ny03992234&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=129.01767017603723&y=1.6389974000231682&body=MoonMinusEPlusI&doneAngle=127.968014277714",
+    // "https://www.standingstones.org/viewer.html?name=swarth-fell_ny45711908&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=233.64611151263165&y=0.8941316463516671&body=MoonMinusEPlusI&doneAngle=234.116613898192",
+    // "https://www.standingstones.org/viewer.html?name=swinside_sd17168817&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=41.05007028245654&y=2.26501422264554&body=MoonPlusEPlusI&doneAngle=39.2386018917416",
+    // "https://www.standingstones.org/viewer.html?name=tarn-hill-cairn_sd211925&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=148.3411836814622&y=-0.10947093045705358&body=MoonMinusEMinusI&doneAngle=147.028774240845",
+    // "https://www.standingstones.org/viewer.html?name=tarn-plantation_ny4051&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=206.02274630142256&y=1.4747569279085653&body=MoonMinusEMinusI&doneAngle=206.184611208942",
+    // "https://www.standingstones.org/viewer.html?name=the-cockpit_ny48282224&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=59.784049876625716&y=1.0329196323993166&body=MoonPlusEMinusI&doneAngle=58.8813025075383",
+    // "https://www.standingstones.org/viewer.html?name=thwaites-fell_sd1824089813&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=44.58893649270158&y=2.979372787767236&body=MoonPlusEPlusI&doneAngle=42.8233644735144",
+    // "https://www.standingstones.org/viewer.html?name=white-moss-sw_ny17250239&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=151.71940179908952&y=0.5045129548350573&body=MoonMinusEMinusI&doneAngle=151.218027574887",
+    // "https://www.standingstones.org/viewer.html?name=winderwath-stone-circle_ny5960729085&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=151.73528268864743&y=0.2970425263537244&body=MoonMinusEMinusI&doneAngle=149.837688749538",
+    // "https://www.standingstones.org/viewer.html?name=abney-moor-i_sk202803&country=uk&year=4500&grid=None&res=High&label=None&zoom=30&x=151.19632366869243&y=0.8202370992570778&body=MoonMinusEMinusI&doneAngle=148.782788810057",
+    // "https://www.standingstones.org/viewer.html?name=arbor-low-2_sk157633&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=122.60263572096665&y=-0.7261910180041475&body=MoonMinusEPlusI&doneAngle=122.047570712362",
+    // "https://www.standingstones.org/viewer.html?name=bamford-moor-north_sk209853&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=236.07069305095135&y=0.2903297972023289&body=MoonMinusEPlusI&doneAngle=236.584504479859",
+    // "https://www.standingstones.org/viewer.html?name=bradbourne-stone_sk209530&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=299.71240761816307&y=0.8654554581353331&body=MoonPlusEMinusI&doneAngle=299.694954643363",
+    // "https://www.standingstones.org/viewer.html?name=bullring_sk07857824&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=210.709531570337&y=1.3619131918880925&body=MoonMinusEMinusI&doneAngle=211.285654359729",
+    // "https://www.standingstones.org/viewer.html?name=eyam-moor-ii_sk232790&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=147.53740303762984&y=-0.05261863329094041&body=MoonMinusEMinusI&doneAngle=145.990062965816",
+    // "https://www.standingstones.org/viewer.html?name=eyam-moor-iii_sk232788&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=147.1804841693362&y=-0.46055066595274496&body=MoonMinusEMinusI&doneAngle=145.490907182489",
+    // "https://www.standingstones.org/viewer.html?name=foufinside-stones_sk1818655507&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=315.6702427564604&y=3.456971091305892&body=MoonPlusEPlusI&doneAngle=315.675176841394",
+    // "https://www.standingstones.org/viewer.html?name=foxlowe-edge_sk0038675907&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=58.70478331675248&y=-0.053951375409944546&body=MoonPlusEMinusI&doneAngle=58.0283326604213",
+    // "https://www.standingstones.org/viewer.html?name=foxlowe-edge_sk0038675907&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=207.081916674908&y=2.410040325279436&body=MoonMinusEMinusI&doneAngle=208.639785070257",
+    // "https://www.standingstones.org/viewer.html?name=hawkhurst-head_sj99838149&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=39.938283864091325&y=0.16656097316110063&body=MoonPlusEPlusI&doneAngle=39.0785162324541",
+    // "https://www.standingstones.org/viewer.html?name=nine-ladies_sk24916349&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=131.52025029707588&y=-0.7045102402784273&body=WinterSolsticeSun&doneAngle=130.710861376329",
+    // "https://www.standingstones.org/viewer.html?name=stanton-moor-3_sk248633&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=131.58252694764116&y=-0.6615869085067914&body=WinterSolsticeSun&doneAngle=130.300429429046",
+    // "https://www.standingstones.org/viewer.html?name=the-bradstone_sk2740054207&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=61.34015706191113&y=1.3928644334381914&body=MoonPlusEMinusI&doneAngle=60.1672682113852",
+    // "https://www.standingstones.org/viewer.html?name=tunstead_sk026792&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=211.1233699579645&y=1.1356497222408173&body=MoonMinusEMinusI&doneAngle=211.094030043763",
+    // "https://www.standingstones.org/viewer.html?name=white-lady-standing-stone_sk055863&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=305.83661307778664&y=3.754548975972156&body=SummerSolsticeSun&doneAngle=307.514326579585",
+    // "https://www.standingstones.org/viewer.html?name=brockhampton-green_st718062&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=147.3269469503377&y=2.268697500253012&body=MoonMinusEMinusI&doneAngle=146.982405836274",
+    // "https://www.standingstones.org/viewer.html?name=brockhampton-green_st718062&country=uk&year=3750&grid=None&res=High&label=None&zoom=20&x=226.04408428238804&y=2.591107175387105&body=WinterSolsticeSun&doneAngle=225.950393653886",
+    // "https://www.standingstones.org/viewer.html?name=giants-grave-sarsen-stone_st757017&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=314.80396583589095&y=2.350673008804776&body=MoonPlusEPlusI&doneAngle=314.404835112383",
+    // "https://www.standingstones.org/viewer.html?name=kingston-russell-stone-3_sy580905&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=238.74030549666938&y=-0.31762979455520934&body=MoonMinusEPlusI&doneAngle=239.387181757058",
+    // "https://www.standingstones.org/viewer.html?name=lulworth-stone-circle_sy870810&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=309.9602634708695&y=0.4474476267584251&body=SummerSolsticeSun&doneAngle=309.658845563149",
+    // "https://www.standingstones.org/viewer.html?name=mount-pleasant-dorset_sy710900&country=uk&year=3750&grid=None&res=High&label=None&zoom=60&x=141.9121255041514&y=0.3791620281348038&body=MoonMinusEMinusI&doneAngle=141.15932154673",
+    // "https://www.standingstones.org/viewer.html?name=verwood-stone_su09371005&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=50.595151691101755&y=4.648320228146787&body=MoonPlusEPlusI&doneAngle=49.5452060823561",
+    // "https://www.standingstones.org/viewer.html?name=whitcombe_sy717883&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=309.229387429235&y=5.584930795017515&body=MoonPlusEPlusI&doneAngle=309.541136114367",
+    // "https://www.standingstones.org/viewer.html?name=wyke-down-henge_su006153&country=uk&year=3750&grid=None&res=High&label=None&zoom=80&x=215.76652997532295&y=1.3653633690041183&body=MoonMinusEMinusI&doneAngle=216.746781595034",
+    // "https://www.standingstones.org/viewer.html?name=arthog-standing-stones_sh65261393&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=174.23868003162482&y=6.100709849157054&body=MoonMinusEMinusI&doneAngle=167.991140196287",
+    // "https://www.standingstones.org/viewer.html?name=bedd-gorfal_sh61293114&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=57.43074977170069&y=4.968243123336292&body=SummerSolsticeSun&doneAngle=56.5741210441348",
+    // "https://www.standingstones.org/viewer.html?name=bedd-gorfal_sh61293114&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=131.46798140509796&y=2.46756876663709&body=MoonMinusEPlusI&doneAngle=127.650730227423",
+    // "https://www.standingstones.org/viewer.html?name=bodfan-standing-stone_sh4420555327&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=139.81476805403187&y=3.06999112688554&body=WinterSolsticeSun&doneAngle=138.933500450821",
+    // "https://www.standingstones.org/viewer.html?name=bryn-seward-stone-row_sh6258811760&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=320.7726414689605&y=-0.19923691215616657&body=MoonPlusEPlusI&doneAngle=323.472662287112",
+    // "https://www.standingstones.org/viewer.html?name=bryniaur-tyddyn_sh50784240&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=62.52976471381378&y=2.2378172138420567&body=MoonPlusEMinusI&doneAngle=62.4658074372479",
+    // "https://www.standingstones.org/viewer.html?name=cader-elwa_sh542683&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=131.14099550755992&y=3.4152440106477364&body=MoonMinusEPlusI&doneAngle=129.374895975793",
+    // "https://www.standingstones.org/viewer.html?name=caerberllan-farm_sh6622507979&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=135.6980994465657&y=6.337622005323867&body=MoonMinusEPlusI&doneAngle=134.352075165855",
+    // "https://www.standingstones.org/viewer.html?name=caerberllan-farm_sh6622507979&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=168.4441126358304&y=12.260271517302574&body=WinterSolsticeSun&doneAngle=163.398640208431",
+    // "https://www.standingstones.org/viewer.html?name=capel-tan-y-foel_sh22612767&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=238.08136648627448&y=-1.260816326530609&body=MoonMinusEPlusI&doneAngle=238.185900797234",
+    // "https://www.standingstones.org/viewer.html?name=carnfadryn-standing-stone-west_sh2759034311&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=212.56993006993008&y=0.29473636024876626&body=MoonMinusEMinusI&doneAngle=214.939772467847",
+    // "https://www.standingstones.org/viewer.html?name=cefn-coch-gwynedd_sh548427&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=212.54554954248206&y=0.6197870452528846&body=MoonMinusEMinusI&doneAngle=212.767866782953",
+    // "https://www.standingstones.org/viewer.html?name=cerrig-arthur_sh63161889&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=151.19534453276785&y=2.107914818101154&body=MoonMinusEMinusI&doneAngle=150.372916143334",
+    // "https://www.standingstones.org/viewer.html?name=coed-y-bedo_sh96664003&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=211.5288277673247&y=1.1447008826413878&body=MoonMinusEMinusI&doneAngle=211.695239836889",
+    // "https://www.standingstones.org/viewer.html?name=cwm-mawr_sh553414&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=72.64025709845617&y=8.87502492370295&body=MoonPlusEMinusI&doneAngle=74.1981443587179",
+    // "https://www.standingstones.org/viewer.html?name=dolddeuli_sh826236&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=223.7071918275928&y=1.8175441020068455&body=WinterSolsticeSun&doneAngle=224.229655493975",
+    // "https://www.standingstones.org/viewer.html?name=dyffryn-mymbyr-stone-circle_sh6505656464&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=170.74223717676983&y=5.900510246229585&body=MoonMinusEMinusI&doneAngle=168.745453169469",
+    // "https://www.standingstones.org/viewer.html?name=eglwys-gwyddelod_sh66260016&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=214.36587292573847&y=0.27190615462868806&body=MoonMinusEMinusI&doneAngle=215.949536882201",
+    // "https://www.standingstones.org/viewer.html?name=fach-goch_sh56844115&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=62.80589181566082&y=2.241878641450107&body=MoonPlusEMinusI&doneAngle=61.1663854939806",
+    // "https://www.standingstones.org/viewer.html?name=ffridd-newydd_sh616213&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=312.20785599381264&y=-0.12155773143438253&body=SummerSolsticeSun&doneAngle=314.25291435222",
+    // "https://www.standingstones.org/viewer.html?name=four-crosses-standing-stone_sh4008638806&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=51.55434568845429&y=1.5735815106815885&body=SummerSolsticeSun&doneAngle=50.2364975648012",
+    // "https://www.standingstones.org/viewer.html?name=four-crosses-standing-stone_sh4008638806&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=62.12430330832408&y=1.9060172939979658&body=MoonPlusEMinusI&doneAngle=61.6098136100867",
+    // "https://www.standingstones.org/viewer.html?name=graianog-standing-stone_sh45524918&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=62.46058274116638&y=1.3988402848423185&body=MoonPlusEMinusI&doneAngle=60.7562477372905",
+    // "https://www.standingstones.org/viewer.html?name=hengwm-ring-cairn_sh61602032&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=313.01073591629785&y=-0.2334683367243109&body=SummerSolsticeSun&doneAngle=313.19842448699",
+    // "https://www.standingstones.org/viewer.html?name=llandegai-henge-complex_sh59407100&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=159.3259244776879&y=4.131457273652087&body=MoonMinusEMinusI&doneAngle=155.540271629761",
+    // "https://www.standingstones.org/viewer.html?name=llanfair-standing-stone_sh58432901&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=53.1100724688726&y=3.114991734486267&body=SummerSolsticeSun&doneAngle=52.6371198506884",
+    // "https://www.standingstones.org/viewer.html?name=llangwnnadl_sh20843253&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=51.76358586504775&y=2.0731848238231763&body=SummerSolsticeSun&doneAngle=51.2086005096512",
+    // "https://www.standingstones.org/viewer.html?name=llech-idris_sh73113108&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=214.49267476412757&y=6.2102362896513466&body=WinterSolsticeSun&doneAngle=217.138964752164",
+    // "https://www.standingstones.org/viewer.html?name=llecheiddior_sh611217&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=312.4225865392772&y=-0.4296166073245189&body=SummerSolsticeSun&doneAngle=314.219497815571",
+    // "https://www.standingstones.org/viewer.html?name=llwyndyrys_sh3795241690&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=236.8827832877378&y=0.5055405530380064&body=MoonMinusEPlusI&doneAngle=236.643729587102",
+    // "https://www.standingstones.org/viewer.html?name=llyn-eiddew-ring-cairn_sh64603498&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=39.170194750211685&y=0.3636363636363633&body=MoonPlusEPlusI&doneAngle=38.6823208484018",
+    // "https://www.standingstones.org/viewer.html?name=madryn-castle-standing-stone_sh2932436498&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=42.179526285600105&y=1.4208153958198473&body=MoonPlusEPlusI&doneAngle=40.8643541739835",
+    // "https://www.standingstones.org/viewer.html?name=madryn-castle-standing-stone_sh2932436498&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=61.083268042822915&y=0.6059899542217693&body=MoonPlusEMinusI&doneAngle=59.6465593003711",
+    // "https://www.standingstones.org/viewer.html?name=maen-llwyd-bronaber_sh707330&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=207.90961445294698&y=2.5628547812817892&body=MoonMinusEMinusI&doneAngle=208.111287109762",
+    // "https://www.standingstones.org/viewer.html?name=maen-twrog_sh66404060&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=216.2224482431941&y=5.535078666882457&body=WinterSolsticeSun&doneAngle=221.485444071612",
+    // "https://www.standingstones.org/viewer.html?name=maen-twrog_sh66404060&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=303.7538717871678&y=9.115884063164712&body=MoonPlusEPlusI&doneAngle=305.135575154978",
+    // "https://www.standingstones.org/viewer.html?name=maenhir-penygroeslon_sh21093079&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=236.40110320596773&y=-0.04351729399796511&body=MoonMinusEPlusI&doneAngle=236.625210016123",
+    // "https://www.standingstones.org/viewer.html?name=meillionen_sh2960237370&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=215.54305795353426&y=6.001854307315268&body=WinterSolsticeSun&doneAngle=215.688035283997",
+    // "https://www.standingstones.org/viewer.html?name=meyllteyrn_sh23713283&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=292.3147299704288&y=5.449561291963379&body=MoonPlusEMinusI&doneAngle=293.217365249127",
+    // "https://www.standingstones.org/viewer.html?name=moel-goedog-1_sh60673203&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=137.60472621832093&y=2.943958545269581&body=WinterSolsticeSun&doneAngle=137.221680796542",
+    // "https://www.standingstones.org/viewer.html?name=moel-goedog-3_sh60813216&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=138.0217536000828&y=2.5569322227873883&body=WinterSolsticeSun&doneAngle=137.13969947928",
+    // "https://www.standingstones.org/viewer.html?name=moel-goedog-4_sh60893216&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=138.00744383698313&y=2.3799764750762975&body=WinterSolsticeSun&doneAngle=137.05088009822",
+    // "https://www.standingstones.org/viewer.html?name=moel-goedog-5_sh60943229&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=227.88859905492885&y=-0.09987601729399387&body=WinterSolsticeSun&doneAngle=229.193920764336",
+    // "https://www.standingstones.org/viewer.html?name=moel-goedog-7_sh60133130&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=129.14970047828592&y=3.106597151576807&body=MoonMinusEPlusI&doneAngle=127.999923553869",
+    // "https://www.standingstones.org/viewer.html?name=pabell-llywarch-hen_sh940366&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=208.30313293818799&y=2.2930436164801655&body=MoonMinusEMinusI&doneAngle=208.980824646121",
+    // "https://www.standingstones.org/viewer.html?name=pen-y-stryd_sh725312&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=322.09283591787914&y=-0.08787639877924391&body=MoonPlusEPlusI&doneAngle=323.035658919584",
+    // "https://www.standingstones.org/viewer.html?name=penbryn-mawr-standing-stone_sh4537253927&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=205.9220905709961&y=2.960232706002035&body=MoonMinusEMinusI&doneAngle=206.347854404718",
+    // "https://www.standingstones.org/viewer.html?name=penllech_sh22273450&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=48.70670283161948&y=0.7455048321464943&body=SummerSolsticeSun&doneAngle=46.3276346196531",
+    // "https://www.standingstones.org/viewer.html?name=planwydd-helyg-standing-stone_sh65161325&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=39.5080293670726&y=0.5402753051881994&body=MoonPlusEPlusI&doneAngle=38.9871363331495",
+    // "https://www.standingstones.org/viewer.html?name=pont-scethin-b_sh62792367&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=46.18016083748198&y=3.691539928789421&body=MoonPlusEPlusI&doneAngle=45.4089043027152",
+    // "https://www.standingstones.org/viewer.html?name=rhos-hafotty-carneddau-stone-setting_sh66591362&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=67.58368494369682&y=4.611162662998243&body=MoonPlusEMinusI&doneAngle=60.7586711585034",
+    // "https://www.standingstones.org/viewer.html?name=rhyd-y-gwystl-standing-stone_sh40013899&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=50.9855837115391&y=1.9060172939979658&body=SummerSolsticeSun&doneAngle=50.1185611795062",
+    // "https://www.standingstones.org/viewer.html?name=rhyd-y-gwystl-standing-stone_sh40013899&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=62.53213155666474&y=1.6402231688708042&body=MoonPlusEMinusI&doneAngle=60.6874830686164",
+    // "https://www.standingstones.org/viewer.html?name=tal-y-braich_sh705608&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=222.67283919558255&y=6.897017421159715&body=MoonMinusEPlusI&doneAngle=224.686928246269",
+    // "https://www.standingstones.org/viewer.html?name=tir-gwyn_sh34423913&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=306.56316551395975&y=3.483014369277722&body=SummerSolsticeSun&doneAngle=307.671668101931",
+    // "https://www.standingstones.org/viewer.html?name=tir-gwyn_sh34423913&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=316.647459995486&y=2.3108112919633754&body=MoonPlusEPlusI&doneAngle=319.732065328715",
+    // "https://www.standingstones.org/viewer.html?name=trefllys_sh52663968&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=48.62785616632332&y=5.295955562748544&body=MoonPlusEPlusI&doneAngle=47.8837395915176",
+    // "https://www.standingstones.org/viewer.html?name=tyddyn-mawr_sh431444&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=301.70272380029587&y=6.264989133450479&body=SummerSolsticeSun&doneAngle=302.220281931857",
+    // "https://www.standingstones.org/viewer.html?name=tyddyn-mawr_sh431444&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=236.80492058038354&y=-0.44399305234439623&body=MoonMinusEPlusI&doneAngle=236.676853730777",
+    // "https://www.standingstones.org/viewer.html?name=waun-fach_sh594048&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=53.14492696327966&y=2.5507521617497453&body=SummerSolsticeSun&doneAngle=52.3045758927355",
+    // "https://www.standingstones.org/viewer.html?name=waun-hir_sh609240&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=322.0488845026445&y=-0.1413854272634829&body=MoonPlusEPlusI&doneAngle=323.629742123137",
+    // "https://www.standingstones.org/viewer.html?name=waun-oer_sh61741128&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=321.99011226134223&y=-0.4922068921668341&body=MoonPlusEPlusI&doneAngle=323.843489836543",
+    // "https://www.standingstones.org/viewer.html?name=morfa-abererch_sh420355&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=42.13712554754839&y=1.4524491879986883&body=MoonPlusEPlusI&doneAngle=41.3458933416377",
+    // "https://www.standingstones.org/viewer.html?name=twyford-stone-circle_su481250&country=uk&year=3750&grid=None&res=High&label=None&zoom=60&x=309.12745282334083&y=1.0513611982592863&body=SummerSolsticeSun&doneAngle=309.366660758687",
+    // "https://www.standingstones.org/viewer.html?name=picts-cross-stone-sellack_so560266&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=319.22805045329426&y=0.9885269709543572&body=MoonPlusEPlusI&doneAngle=318.981954135447",
+    // "https://www.standingstones.org/viewer.html?name=wern-derys_so30363726&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=229.2651813083834&y=4.329015281854062&body=MoonMinusEPlusI&doneAngle=229.957724733047",
+    // "https://www.standingstones.org/viewer.html?name=yeld-wood_so26995724&country=uk&year=3750&grid=None&res=High&label=None&zoom=10&x=165.87135787257884&y=12.097560975609756&body=WinterSolsticeSun&doneAngle=153.447367834967",
+    // "https://www.standingstones.org/viewer.html?name=yeld-wood_so26995724&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=309.2084892860267&y=1.828079141787267&body=SummerSolsticeSun&doneAngle=308.854993016412",
+    // "https://www.standingstones.org/viewer.html?name=bradnor-hill-1_so27945860&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=38.374791964845734&y=-0.43649428195526596&body=MoonPlusEPlusI&doneAngle=37.0943518830553",
+    // "https://www.standingstones.org/viewer.html?name=stanford-bishop-church-stone_so682515&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=125.61148283326106&y=1.186620787369698&body=MoonMinusEPlusI&doneAngle=123.741720829395",
+    // "https://www.standingstones.org/viewer.html?name=the-wergins-stone_so5297543981&country=uk&year=3750&grid=None&res=High&label=None&zoom=60&x=132.5275819903255&y=0.8942414735350681&body=WinterSolsticeSun&doneAngle=132.240984723815",
+    // "https://www.standingstones.org/viewer.html?name=boreray_na15060499&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=204.90711234659977&y=-0.48748761149652964&body=MoonMinusEMinusI&doneAngle=205.314151743917",
+    // "https://www.standingstones.org/viewer.html?name=clach-an-teampuill-taransay_nb01280077&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=164.9962370330192&y=0.3814763878341694&body=MoonMinusEMinusI&doneAngle=158.577763791326",
+    // "https://www.standingstones.org/viewer.html?name=gleann-mor_nf08869943&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=319.43513119533526&y=0.28816161044109734&body=SummerSolsticeSun&doneAngle=322.810515105064",
+    // "https://www.standingstones.org/viewer.html?name=loch-seaforth_nb2782216637&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=223.7521187877144&y=2.5750382917379966&body=MoonMinusEPlusI&doneAngle=227.040405585701",
+    // "https://www.standingstones.org/viewer.html?name=achmore_nb31742926&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=197.19431825886502&y=0.2394807769039673&body=MoonMinusEMinusI&doneAngle=200.529300000567",
+    // "https://www.standingstones.org/viewer.html?name=aird-sleitenish_nb031198&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=171.8274967794427&y=7.305881868379389&body=WinterSolsticeSun&doneAngle=169.492920358517",
+    // "https://www.standingstones.org/viewer.html?name=benside-newmarket_nb4129735652&country=uk&year=4000&grid=None&res=Med&label=None&zoom=60&x=129.27157773408368&y=0.138190377511485&body=MoonMinusEPlusI&doneAngle=128.472905773595",
+    // "https://www.standingstones.org/viewer.html?name=callanish_nb2129833013&country=uk&year=4000&grid=None&res=Med&label=None&zoom=20&x=166.26374669469118&y=0.1376882087189344&body=MoonMinusEMinusI&doneAngle=162.778719816295",
+    // "https://www.standingstones.org/viewer.html?name=callanish_nb2129833013&country=uk&year=4000&grid=None&res=Med&label=None&zoom=20&x=191.0229591836735&y=0.5281392146010582&body=MoonMinusEMinusI&doneAngle=195.479096747882",
+    // "https://www.standingstones.org/viewer.html?name=callanish-10_nb22973362&country=uk&year=4000&grid=None&res=Med&label=None&zoom=20&x=195.75167807986983&y=-0.10991054535157474&body=MoonMinusEMinusI&doneAngle=198.090175361702",
+    // "https://www.standingstones.org/viewer.html?name=callanish-10_nb22973362&country=uk&year=4000&grid=None&res=Med&label=None&zoom=40&x=307.5902010305783&y=-0.6682040853101299&body=MoonPlusEMinusI&doneAngle=308.053117927766",
+    // "https://www.standingstones.org/viewer.html?name=callanish-11_nb22233569&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=194.81190250186455&y=0.18678259302640043&body=MoonMinusEMinusI&doneAngle=195.752833142444",
+    // "https://www.standingstones.org/viewer.html?name=callanish-11_nb22233569&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=161.63410231202116&y=-0.5517009254372987&body=MoonMinusEMinusI&doneAngle=159.183922189833",
+    // "https://www.standingstones.org/viewer.html?name=callanish-12_nb2155634967&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=192.6242202861211&y=0.7776875651603099&body=MoonMinusEMinusI&doneAngle=194.829645448811",
+    // "https://www.standingstones.org/viewer.html?name=callanish-13_nb215341&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=166.1854871516713&y=0.30505811334354505&body=MoonMinusEMinusI&doneAngle=163.498028226802",
+    // "https://www.standingstones.org/viewer.html?name=callanish-14_nb228329&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=194.23121059054853&y=0.7106923403652843&body=MoonMinusEMinusI&doneAngle=198.240875968161",
+    // "https://www.standingstones.org/viewer.html?name=callanish-15_nb177345&country=uk&year=4000&grid=None&res=Med&label=None&zoom=20&x=175.80149501661128&y=1.1061945735137009&body=MoonMinusEMinusI&doneAngle=167.955595635719",
+    // "https://www.standingstones.org/viewer.html?name=callanish-16_nb213338&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=192.25989897620178&y=0.7851314790264254&body=MoonMinusEMinusI&doneAngle=195.057580063372",
+    // "https://www.standingstones.org/viewer.html?name=callanish-16_nb213338&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=165.35918536849957&y=0.5236492348088007&body=MoonMinusEMinusI&doneAngle=162.996997940518",
+    // "https://www.standingstones.org/viewer.html?name=callanish-17_nb237320&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=163.71184487083872&y=0.46457055333170416&body=MoonMinusEMinusI&doneAngle=160.206827383459",
+    // "https://www.standingstones.org/viewer.html?name=callanish-18_nb24402923&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=168.14802698488035&y=1.0522852766658488&body=MoonMinusEMinusI&doneAngle=163.061431202869",
+    // "https://www.standingstones.org/viewer.html?name=callanish-19_nb218331&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=167.06149569462337&y=0.35084409148829465&body=MoonMinusEMinusI&doneAngle=163.507857261569",
+    // "https://www.standingstones.org/viewer.html?name=callanish-19_nb218331&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=192.82421689606076&y=0.6813302356711688&body=MoonMinusEMinusI&doneAngle=196.297727273776",
+    // "https://www.standingstones.org/viewer.html?name=callanish-2_nb2221432614&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=167.14512000813616&y=0.8426741147851153&body=MoonMinusEMinusI&doneAngle=163.378253742503",
+    // "https://www.standingstones.org/viewer.html?name=callanish-2_nb2221432614&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=193.18269035188828&y=0.6122672570244454&body=MoonMinusEMinusI&doneAngle=197.1540968021",
+    // "https://www.standingstones.org/viewer.html?name=callanish-3_nb2251532710&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=167.68429215540036&y=0.02000347521655854&body=MoonMinusEMinusI&doneAngle=162.960968508943",
+    // "https://www.standingstones.org/viewer.html?name=callanish-3_nb2251532710&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=194.9434792189301&y=0.26518000334650793&body=MoonMinusEMinusI&doneAngle=197.865436714861",
+    // "https://www.standingstones.org/viewer.html?name=callanish-4_nb2298830412&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=168.13983998915182&y=1.3506326181251858&body=MoonMinusEMinusI&doneAngle=163.651675656857",
+    // "https://www.standingstones.org/viewer.html?name=callanish-6_nb24653034&country=uk&year=3750&grid=None&res=Med&label=None&zoom=80&x=194.34114177232354&y=0.8726391695519524&body=MoonMinusEMinusI&doneAngle=196.276305064924",
+    // "https://www.standingstones.org/viewer.html?name=callanish-9_nb233297&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=167.24862702556106&y=0.8746356814642269&body=MoonMinusEMinusI&doneAngle=163.565219334744",
+    // "https://www.standingstones.org/viewer.html?name=callanish-9_nb233297&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=334.8484714950145&y=0.0805591237305805&body=MoonPlusEPlusI&doneAngle=336.148297923829",
+    // "https://www.standingstones.org/viewer.html?name=callanish-i_nb2128633009&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=193.3675945679025&y=1.015538336787099&body=MoonMinusEMinusI&doneAngle=195.490539591084",
+    // "https://www.standingstones.org/viewer.html?name=callanish-i_nb2128633009&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=165.6615163902459&y=-0.030154325357493406&body=MoonMinusEMinusI&doneAngle=162.709327871647",
+    // "https://www.standingstones.org/viewer.html?name=clach-an-tursa_nb2042242952&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=180.44569139674397&y=0.6080778834644036&body=MoonMinusEMinusI&doneAngle=196.080945180964",
+    // "https://www.standingstones.org/viewer.html?name=clach-stei-lin_nb3969454546&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=196.2748153627435&y=0.18323787213777365&body=MoonMinusEMinusI&doneAngle=199.29826141379",
+    // "https://www.standingstones.org/viewer.html?name=cnoc-fillibhir-mhor_nb22683207&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=167.52577333678008&y=0.7244576731494448&body=MoonMinusEMinusI&doneAngle=163.514988061509",
+    // "https://www.standingstones.org/viewer.html?name=cnoc-fillibhir-mhor_nb22683207&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=192.81947482686243&y=0.8879283847965702&body=MoonMinusEMinusI&doneAngle=194.060825617768",
+    // "https://www.standingstones.org/viewer.html?name=druim-dubh_nb382305&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=197.891561180142&y=0.21242274078745638&body=MoonMinusEMinusI&doneAngle=200.757648873184",
+    // "https://www.standingstones.org/viewer.html?name=priests-glen_nb41103516&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=219.16289293666614&y=0.4351823845134071&body=WinterSolsticeSun&doneAngle=219.681704305965",
+    // "https://www.standingstones.org/viewer.html?name=loch-seaforth_nb2782216637&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=225.70761114905744&y=2.3106194690265482&body=MoonMinusEPlusI&doneAngle=227.040405585701",
+    // "https://www.standingstones.org/viewer.html?name=ardnacross-north_nm5417949181&country=uk&year=3750&zoom=20&x=131.97907657558758&y=1.6153225806451594&body=MoonMinusEPlusI&doneAngle=128.997883643549",
+    // "https://www.standingstones.org/viewer.html?name=balliscate_nm49965413&country=uk&year=3750&zoom=20&x=58.32992994969136&y=0.6390243902439003&body=MoonPlusEMinusI&doneAngle=57.1980689584101",
+    // "https://www.standingstones.org/viewer.html?name=calgary_nm38495231&country=uk&year=3750&zoom=20&x=32.068839679038&y=0.4758170731707345&body=MoonPlusEPlusI&doneAngle=31.5091437769557",
+    // "https://www.standingstones.org/viewer.html?name=cillchriosd_nm3772553502&country=uk&year=3750&zoom=30&x=32.510088035561154&y=0.7643800157356431&body=MoonPlusEPlusI&doneAngle=30.9391661106275",
+    // "https://www.standingstones.org/viewer.html?name=dervaig-3_nm43935189&country=uk&year=3750&zoom=30&x=160.40889957907396&y=1.274193548387096&body=MoonMinusEMinusI&doneAngle=160.390557334812",
+    // "https://www.standingstones.org/viewer.html?name=dervaig-centre_nm43905203&country=uk&year=3750&zoom=20&x=199.88197813100712&y=0.5912804878048803&body=MoonMinusEMinusI&doneAngle=203.661635908978",
+    // "https://www.standingstones.org/viewer.html?name=dervaig-centre_nm43905203&country=uk&year=3750&zoom=20&x=228.39255317643293&y=1.9835365853658544&body=MoonMinusEPlusI&doneAngle=228.918232852035",
+    // "https://www.standingstones.org/viewer.html?name=dervaig-d_nm43935189&country=uk&year=3750&zoom=30&x=160.56188309513274&y=1.2813418568056605&body=MoonMinusEMinusI&doneAngle=160.390557334812",
+    // "https://www.standingstones.org/viewer.html?name=dervaig-sse_nm4385951655&country=uk&year=3750&zoom=20&x=193.30981411972965&y=1.9564516129032263&body=MoonMinusEMinusI&doneAngle=194.97564506687",
+    // "https://www.standingstones.org/viewer.html?name=duart-standing-stone_nm72653421&country=uk&year=4500&zoom=30&x=56.770558910955934&y=0.7993780487804862&body=MoonPlusEMinusI&doneAngle=56.9293077197063",
+    // "https://www.standingstones.org/viewer.html?name=glengorm_nm43475713&country=uk&year=3750&zoom=30&x=161.34149806702084&y=1.1711538158929997&body=MoonMinusEMinusI&doneAngle=159.563083223683",
+    // "https://www.standingstones.org/viewer.html?name=gruline-1_nm54553959&country=uk&year=3750&zoom=10&x=158.5902770040982&y=4.5580195121951235&body=WinterSolsticeSun&doneAngle=153.788241756579",
+    // "https://www.standingstones.org/viewer.html?name=gruline-1_nm54553959&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=187.35820698122077&y=12.32954514242116&body=MoonMinusEPlusI&doneAngle=228.936725639018",
+    // "https://www.standingstones.org/viewer.html?name=gruline-2_nm543397&country=uk&year=3750&zoom=30&x=134.13688751342272&y=1.9571915814319425&body=MoonMinusEPlusI&doneAngle=132.439647594753",
+    // "https://www.standingstones.org/viewer.html?name=lag-standing-stones_nm3626753307&country=uk&year=4500&zoom=30&x=57.611682140056345&y=0.44146341463414984&body=MoonPlusEMinusI&doneAngle=56.7888729323082",
+    // "https://www.standingstones.org/viewer.html?name=loch-buie-stone-circle_nm61772510&country=uk&year=3750&zoom=10&x=193.52492122379553&y=2.450000000000003&body=MoonMinusEMinusI&doneAngle=208.819000365878",
+    // "https://www.standingstones.org/viewer.html?name=poit-na-h-i-stone_nm3251022174&country=uk&year=3750&zoom=30&x=46.34830800361882&y=1.7117804878048801&body=SummerSolsticeSun&doneAngle=43.3331561764624",
+    // "https://www.standingstones.org/viewer.html?name=quinish-stone-row_nm41355524&country=uk&year=3750&zoom=20&x=231.41811248476276&y=0.7951612903225787&body=MoonMinusEPlusI&doneAngle=231.01494925633",
+    // "https://www.standingstones.org/viewer.html?name=scallastle_nm6998438286&country=uk&year=3750&zoom=10&x=171.6411870992466&y=7.352563414634146&body=WinterSolsticeSun&doneAngle=155.101278477358",
+    // "https://www.standingstones.org/viewer.html?name=tenga-mull_nm50394631&country=uk&year=3750&zoom=30&x=130.29342162897177&y=1.825441778127459&body=MoonMinusEPlusI&doneAngle=130.596579858071",
+    // "https://www.standingstones.org/viewer.html?name=tirghoil_nm35322242&country=uk&year=3750&zoom=20&x=36.44870940571369&y=1.4101707317073213&body=MoonPlusEPlusI&doneAngle=32.0813281017421",
+    // "https://www.standingstones.org/viewer.html?name=tirghoil_nm35322242&country=uk&year=3750&zoom=30&x=48.68548198916312&y=2.044776947285605&body=SummerSolsticeSun&doneAngle=47.6647934023016",
+    // "https://www.standingstones.org/viewer.html?name=tostarie_nm3918145614&country=uk&year=3750&zoom=20&x=63.200266657860325&y=3.142121951219515&body=MoonPlusEMinusI&doneAngle=61.8892600301673",
+    // "https://www.standingstones.org/viewer.html?name=uluvalt-standing-stone_nm54692997&country=uk&year=3750&zoom=15&x=70.17573754595657&y=6.2387096774193544&body=MoonPlusEMinusI&doneAngle=68.5469906785729",
+    // "https://www.standingstones.org/viewer.html?name=uluvalt-standing-stone_nm54692997&country=uk&year=3750&zoom=15&x=185.12375893229435&y=1.9927419354838705&body=MoonMinusEMinusI&doneAngle=195.721716622649",
+    // "https://www.standingstones.org/viewer.html?name=uluvalt-standing-stones_nm54633002&country=uk&year=3750&zoom=15&x=69.92182802164763&y=5.846774193548388&body=MoonPlusEMinusI&doneAngle=67.4903595639336",
+    // "https://www.standingstones.org/viewer.html?name=allt-na-cille_ng53501453&country=uk&year=4500&grid=None&res=Med&label=None&zoom=60&x=129.22294858426244&y=0.32314589821691087&body=MoonMinusEPlusI&doneAngle=128.057120989844",
+    // "https://www.standingstones.org/viewer.html?name=clach-ard_ng195525&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=129.50391700756663&y=0.5546219925390972&body=MoonMinusEPlusI&doneAngle=129.082961892511",
+    // "https://www.standingstones.org/viewer.html?name=clach-na-hannait_ng58952029&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=293.75824175824175&y=5.408234915637085&body=MoonPlusEMinusI&doneAngle=294.316101322436",
+    // "https://www.standingstones.org/viewer.html?name=clach-na-hannait_ng58952029&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=306.51606908906183&y=5.559735788356891&body=SummerSolsticeSun&doneAngle=306.131446881768",
+    // "https://www.standingstones.org/viewer.html?name=drumuie-standing-stone_ng4606746524&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=133.01409053233874&y=1.3978602963824898&body=MoonMinusEPlusI&doneAngle=131.291302360188",
+    // "https://www.standingstones.org/viewer.html?name=dun-boreraig-stone_ng61951638&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=171.20130477794712&y=1.3903939217632342&body=MoonMinusEMinusI&doneAngle=162.390178241838",
+    // "https://www.standingstones.org/viewer.html?name=ravens-stone-elgol_ng520144&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=307.1596214004973&y=4.887543995345492&body=SummerSolsticeSun&doneAngle=308.735949688723",
+    // "https://www.standingstones.org/viewer.html?name=standing-stones-below-dun-cruinn_ng411518&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=165.91762252346197&y=0.4441603066497848&body=MoonMinusEMinusI&doneAngle=163.292296684657",
+    // "https://www.standingstones.org/viewer.html?name=kensalyre-stone_ng426507&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=167.39172749391724&y=1.510576679557822&body=MoonMinusEMinusI&doneAngle=164.545606275386",
+    // "https://www.standingstones.org/viewer.html?name=bolton-le-sands-barrow_sd4901467624&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=211.6765717390385&y=0.19744100790003571&body=MoonMinusEMinusI&doneAngle=211.875304198398",
+    // "https://www.standingstones.org/viewer.html?name=cocker-cobb_sd7385225360&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=36.489423198557866&y=-0.04296793514741637&body=MoonPlusEPlusI&doneAngle=35.4138035623921",
+    // "https://www.standingstones.org/viewer.html?name=coffin-stone-sabden_sd77173830&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=56.121837302968274&y=4.891611504104921&body=SummerSolsticeSun&doneAngle=54.8834813029066",
+    // "https://www.standingstones.org/viewer.html?name=delf-hill_sd9006433732&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=35.84656695805073&y=-0.33051685857386204&body=MoonPlusEPlusI&doneAngle=35.8349488095971",
+    // "https://www.standingstones.org/viewer.html?name=great-moss-emmott-moor_sd969384&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=319.5117216366145&y=1.8951246966489421&body=MoonPlusEPlusI&doneAngle=319.103455900108",
+    // "https://www.standingstones.org/viewer.html?name=great-stone-downham_sd782443&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=309.7467795091622&y=1.8455558424123524&body=SummerSolsticeSun&doneAngle=310.729888454983",
+    // "https://www.standingstones.org/viewer.html?name=hellclough-saucer-barrow_sd9020034124&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=63.46788102273084&y=2.828258377652709&body=MoonPlusEMinusI&doneAngle=62.5001812860547",
+    // "https://www.standingstones.org/viewer.html?name=mosley-height_sd881302&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=61.77488137826652&y=2.1457324314555706&body=MoonPlusEMinusI&doneAngle=61.2272012386042",
+    // "https://www.standingstones.org/viewer.html?name=newchurch-in-pendle_sd822387&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=47.33233377080599&y=0.48244952754685855&body=SummerSolsticeSun&doneAngle=46.6073145082936",
+    // "https://www.standingstones.org/viewer.html?name=ring-stones-worsthorne_sd8864933006&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=211.67921540446935&y=0.6881478804151406&body=MoonMinusEMinusI&doneAngle=211.790188596685",
+    // "https://www.standingstones.org/viewer.html?name=stump-cross-mereclough_sd8781130029&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=61.12339347769189&y=1.8778003820932518&body=MoonPlusEMinusI&doneAngle=60.9300084360563",
+    // "https://www.standingstones.org/viewer.html?name=thirteen-stone-hill_sd7665324273&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=212.6963795443563&y=0.254445190272115&body=MoonMinusEMinusI&doneAngle=213.051100441321",
+    // "https://www.standingstones.org/viewer.html?name=walton-spire-cross_sd8941637328&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=57.695652621951574&y=0.022686012288943402&body=MoonPlusEMinusI&doneAngle=56.8824661758461",
+    // "https://www.standingstones.org/viewer.html?name=bedd-morris_sn0381836502&country=uk&year=3750&grid=None&res=High&label=None&zoom=60&x=38.720786132812506&y=-0.09675104384133704&body=MoonPlusEPlusI&doneAngle=37.6263008842104",
+    // "https://www.standingstones.org/viewer.html?name=blaenfos-2_sn193372&country=uk&year=3750&grid=None&res=High&label=None&zoom=20&x=156.25303185322417&y=4.119551814942945&body=MoonMinusEMinusI&doneAngle=155.510438903589",
+    // "https://www.standingstones.org/viewer.html?name=bryngwyn-stone_sm9223728297&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=61.82368750929708&y=1.4441720452315785&body=MoonPlusEMinusI&doneAngle=61.2852793066983",
+    // "https://www.standingstones.org/viewer.html?name=carn-ferched-standing-stones_sn155329&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=313.5967698119564&y=-0.6873878246501803&body=SummerSolsticeSun&doneAngle=313.782080208855",
+    // "https://www.standingstones.org/viewer.html?name=carn-sian-linear-feature_sn1286831525&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=47.99232576996927&y=-0.3490803944854619&body=SummerSolsticeSun&doneAngle=46.8940699862242",
+    // "https://www.standingstones.org/viewer.html?name=carn-wnda-standing-stone_sm9327239010&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=226.93408929885518&y=1.6770465224350701&body=WinterSolsticeSun&doneAngle=226.803645435296",
+    // "https://www.standingstones.org/viewer.html?name=cerrig-y-derwyddon_sn13593790&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=150.78965998840442&y=2.3782723188929644&body=MoonMinusEMinusI&doneAngle=147.028632065135",
+    // "https://www.standingstones.org/viewer.html?name=cilgerran-churchyard_sn191432&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=297.283912104458&y=2.571789125832602&body=MoonPlusEMinusI&doneAngle=297.1153993652",
+    // "https://www.standingstones.org/viewer.html?name=cilmoor-stone_sn08002688&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=51.40690622502413&y=1.3846150668663206&body=SummerSolsticeSun&doneAngle=50.5485957441746",
+    // "https://www.standingstones.org/viewer.html?name=crn-llwyd-stone_sn0613537828&country=uk&year=3750&grid=None&res=High&label=None&zoom=20&x=166.23205541906052&y=12.718531109619455&body=WinterSolsticeSun&doneAngle=163.765045307691",
+    // "https://www.standingstones.org/viewer.html?name=fagwyr-fran_sn005315&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=127.12946445918436&y=2.048366809521351&body=MoonMinusEPlusI&doneAngle=125.890482708942",
+    // "https://www.standingstones.org/viewer.html?name=skomer-stone_sm73360952&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=49.965825711512146&y=0.3758888831517524&body=SummerSolsticeSun&doneAngle=49.5327672499003",
+    // "https://www.standingstones.org/viewer.html?name=skomer-stone_sm73360952&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=131.33280622072758&y=-0.26374761191717866&body=WinterSolsticeSun&doneAngle=129.597788607631",
+    // "https://www.standingstones.org/viewer.html?name=st-davids-head_sm72952822&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=216.59245836406683&y=-0.12475654463778696&body=MoonMinusEMinusI&doneAngle=216.554394705381",
+    // "https://www.standingstones.org/viewer.html?name=st-davids-head_sm72952822&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=306.4279071375714&y=7.899945267723446&body=MoonPlusEPlusI&doneAngle=309.948902583394",
+    // "https://www.standingstones.org/viewer.html?name=st-justinians-east_sm7252725278&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=235.4432718594961&y=1.0261331130273135&body=MoonMinusEPlusI&doneAngle=235.859547633975",
+    // "https://www.standingstones.org/viewer.html?name=standing-stone-near-tyconel-farm_sn038393&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=299.24608495642417&y=0.5319812051427704&body=MoonPlusEMinusI&doneAngle=299.301091969484",
+    // "https://www.standingstones.org/viewer.html?name=the-lady-stone_sm9957537625&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=44.39876546781358&y=1.8877389373676863&body=MoonPlusEPlusI&doneAngle=43.6114063441234",
+    // "https://www.standingstones.org/viewer.html?name=trecenny-stone_sm7665725755&country=uk&year=3750&grid=None&res=High&label=None&zoom=40&x=318.5588558769261&y=0.987865957556668&body=MoonPlusEPlusI&doneAngle=318.751330982162",
+    // "https://www.standingstones.org/viewer.html?name=trefarchan_sm7531126407&country=uk&year=3750&grid=None&res=High&label=None&zoom=30&x=314.9958789014991&y=2.9980812722672603&body=MoonPlusEPlusI&doneAngle=316.138898425515",
+    // "https://www.standingstones.org/viewer.html?name=troed-y-rhiw_sn0879235756&country=uk&year=3750&grid=None&res=High&label=None&zoom=20&x=299.5317672074906&y=1.535775287860794&body=MoonPlusEMinusI&doneAngle=298.214516646187",
+    // "https://www.standingstones.org/viewer.html?name=ty-newydd-grug_sm9247228708&country=uk&year=3750&grid=None&res=High&label=None&zoom=60&x=144.60319941032773&y=0.6534248980224078&body=MoonMinusEMinusI&doneAngle=143.068063751298",
+    // "https://www.standingstones.org/viewer.html?name=waun-llwyd_sn1578131265&country=uk&year=3750&grid=None&res=High&label=None&zoom=20&x=167.53222117024134&y=6.793816285433985&body=MoonMinusEMinusI&doneAngle=166.212452792186",
+    // "https://www.standingstones.org/viewer.html?name=abbots-deuglie_no109110&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=176.14731570749788&y=3.752797202797204&body=MoonMinusEMinusI&doneAngle=173.01424476297",
+    // "https://www.standingstones.org/viewer.html?name=abbots-deuglie_no109110&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=128.43279903787385&y=0.6405594405594393&body=MoonMinusEPlusI&doneAngle=128.314500268106",
+    // "https://www.standingstones.org/viewer.html?name=abernethy-circle_no189168&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=223.6839179038268&y=4.095804195804195&body=MoonMinusEPlusI&doneAngle=227.181447558641",
+    // "https://www.standingstones.org/viewer.html?name=acharn-falls_nn7678742495&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=322.34380236982713&y=1.9590909090909108&body=MoonPlusEPlusI&doneAngle=322.8375108389",
+    // "https://www.standingstones.org/viewer.html?name=airlich-stone-circle_nn9590838678&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=225.07442676603375&y=3.1328671328671334&body=MoonMinusEPlusI&doneAngle=225.323196133619",
+    // "https://www.standingstones.org/viewer.html?name=allt-ghaordaidh_nn51013807&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=187.98746081504703&y=2.802416083916082&body=MoonMinusEMinusI&doneAngle=192.110314460245",
+    // "https://www.standingstones.org/viewer.html?name=arthurstone_no261429&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=201.55817117170406&y=0.9513796791443845&body=MoonMinusEMinusI&doneAngle=204.403410900838",
+    // "https://www.standingstones.org/viewer.html?name=auchingarrich-farm_nn78731958&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=322.08670964689185&y=2.437823529411766&body=MoonPlusEPlusI&doneAngle=323.410163647733",
+    // "https://www.standingstones.org/viewer.html?name=bandirran_no20913099&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=48.17854537568265&y=6.298601398601399&body=MoonPlusEPlusI&doneAngle=45.5241412315109",
+    // "https://www.standingstones.org/viewer.html?name=blackfaulds_no14133167&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=327.64795646773524&y=0.5535508021390392&body=MoonPlusEPlusI&doneAngle=327.697726687324",
+    // "https://www.standingstones.org/viewer.html?name=blackfaulds_no14133167&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=159.04796829715502&y=0.7475561497326204&body=MoonMinusEMinusI&doneAngle=156.740174342864",
+    // "https://www.standingstones.org/viewer.html?name=bridge-of-lyon-standing-stones_nn73144641&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=47.77628201336724&y=6.749160427807487&body=MoonPlusEPlusI&doneAngle=46.8739801338075",
+    // "https://www.standingstones.org/viewer.html?name=broad-moss_no197487&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=154.39238185367006&y=-0.37826203208555853&body=MoonMinusEMinusI&doneAngle=153.108519068449",
+    // "https://www.standingstones.org/viewer.html?name=broadmoss_no198475&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=155.2865282624554&y=-0.0391608391608429&body=MoonMinusEMinusI&doneAngle=152.576643879918",
+    // "https://www.standingstones.org/viewer.html?name=brownies-knowe_no16063092&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=327.0280948719465&y=0.47765240641711415&body=MoonPlusEPlusI&doneAngle=328.382665142751",
+    // "https://www.standingstones.org/viewer.html?name=callarfountain_no09752058&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=159.79684943120205&y=1.3769230769230738&body=MoonMinusEMinusI&doneAngle=156.922949907604",
+    // "https://www.standingstones.org/viewer.html?name=callarfountain_no09752058&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=231.99905364641864&y=0.5517219251336876&body=MoonMinusEPlusI&doneAngle=231.77471038801",
+    // "https://www.standingstones.org/viewer.html?name=cally_no118519&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=325.6345892233986&y=1.6133368983957226&body=MoonPlusEPlusI&doneAngle=325.818436808424",
+    // "https://www.standingstones.org/viewer.html?name=clach-a-mharsain_nn65385892&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=227.8497663689596&y=2.1521818181818198&body=MoonMinusEPlusI&doneAngle=229.091748975202",
+    // "https://www.standingstones.org/viewer.html?name=clach-glas_nn98535112&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=161.93056130596796&y=-0.15870979020978737&body=MoonMinusEMinusI&doneAngle=159.651217329379",
+    // "https://www.standingstones.org/viewer.html?name=clach-na-croiche_nn94625211&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=147.83367835807653&y=7.897202797202798&body=MoonMinusEPlusI&doneAngle=143.55253399151",
+    // "https://www.standingstones.org/viewer.html?name=clach-na-h-iobairte_nn6170158973&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=53.79925474655468&y=5.300882352941176&body=SummerSolsticeSun&doneAngle=52.8541810002237",
+    // "https://www.standingstones.org/viewer.html?name=clach-na-tiompan_nn82963286&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=256.58579286685983&y=8.709090909090909&body=EquinoxSun&doneAngle=259.054328762003",
+    // "https://www.standingstones.org/viewer.html?name=clachan-an-diridh_nn92515574&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=57.73230023067368&y=0.9839144385026728&body=MoonPlusEMinusI&doneAngle=57.3650770604489",
+    // "https://www.standingstones.org/viewer.html?name=clachan-an-diridh_nn92515574&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=157.49216300940438&y=-0.17540106951871692&body=MoonMinusEMinusI&doneAngle=155.717607289125",
+    // "https://www.standingstones.org/viewer.html?name=clathick-house_nn81212315&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=160.66497111650008&y=1.26048951048951&body=MoonMinusEMinusI&doneAngle=156.80990350361",
+    // "https://www.standingstones.org/viewer.html?name=cluan-glasdale_nn7423&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=177.31732418524874&y=3.3562937062937053&body=MoonMinusEMinusI&doneAngle=171.351036876872",
+    // "https://www.standingstones.org/viewer.html?name=cnoc-dubh_nn94245871&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=156.45811399617514&y=0.5650349650349646&body=MoonMinusEMinusI&doneAngle=154.393290627035",
+    // "https://www.standingstones.org/viewer.html?name=commonbank_no1748824837&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=32.590083003095366&y=0.4517482517482527&body=MoonPlusEPlusI&doneAngle=31.9318589885875",
+    // "https://www.standingstones.org/viewer.html?name=commonbank-se_no177247&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=34.09118905384358&y=0.15594405594405814&body=MoonPlusEPlusI&doneAngle=35.2815059913417",
+    // "https://www.standingstones.org/viewer.html?name=craggish_nn763207&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=299.1508842491276&y=2.6477112299465233&body=MoonPlusEMinusI&doneAngle=299.981096670031",
+    // "https://www.standingstones.org/viewer.html?name=craggish-comrie_nn763214&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=174.20003548825932&y=3.079402097902097&body=MoonMinusEMinusI&doneAngle=169.420715441784",
+    // "https://www.standingstones.org/viewer.html?name=craigiedun_nn930595&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=193.0157528439897&y=1.9874125874125852&body=MoonMinusEMinusI&doneAngle=190.872864734186",
+    // "https://www.standingstones.org/viewer.html?name=craigneich-stones_nn7894816756&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=35.98238205082707&y=0.5776223776223794&body=MoonPlusEPlusI&doneAngle=33.603223934445",
+    // "https://www.standingstones.org/viewer.html?name=dalchirla-east-muthill_nn8244615893&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=321.6586423769248&y=1.7660000000000018&body=MoonPlusEPlusI&doneAngle=322.436377325086",
+    // "https://www.standingstones.org/viewer.html?name=dalginross_nn7802521264&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=317.6013091224542&y=4.114685314685312&body=MoonPlusEPlusI&doneAngle=318.316230258906",
+    // "https://www.standingstones.org/viewer.html?name=danes-stone_nn9425559414&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=161.29082628497073&y=0.7098216783216778&body=MoonMinusEMinusI&doneAngle=154.590288612372",
+    // "https://www.standingstones.org/viewer.html?name=devils-stone-perth-kinross_no3458131019&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=300.6659963328799&y=1.8441604278074877&body=MoonPlusEMinusI&doneAngle=301.107577053731",
+    // "https://www.standingstones.org/viewer.html?name=devils-stone-perth-kinross_no3458131019&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=202.33654699237002&y=0.6957219251336895&body=MoonMinusEMinusI&doneAngle=205.685890612515",
+    // "https://www.standingstones.org/viewer.html?name=dowally_no001480&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=314.18371088898095&y=1.6682994652406435&body=SummerSolsticeSun&doneAngle=314.967641343201",
+    // "https://www.standingstones.org/viewer.html?name=drumend_no20184582&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=158.39971609392558&y=0.47548663101604305&body=MoonMinusEMinusI&doneAngle=155.20195983863",
+    // "https://www.standingstones.org/viewer.html?name=dunkeld-park_no0142642993&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=132.74123144259775&y=1.634996503496506&body=MoonMinusEPlusI&doneAngle=131.109367593576",
+    // "https://www.standingstones.org/viewer.html?name=dunruchan-c-muthill_nn7910817137&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=173.06819660495654&y=3.0541958041958033&body=MoonMinusEMinusI&doneAngle=166.698019297512",
+    // "https://www.standingstones.org/viewer.html?name=dunruchan-e-muthill_nn7899716819&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=35.22801206600816&y=0.3636363636363633&body=MoonPlusEPlusI&doneAngle=33.6236525924668",
+    // "https://www.standingstones.org/viewer.html?name=enochdhu_no060630&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=319.57792630271484&y=3.2744440559440555&body=MoonPlusEPlusI&doneAngle=322.769669103123",
+    // "https://www.standingstones.org/viewer.html?name=faskally-cottages_nn930589&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=174.4987677687743&y=3.1643356643356633&body=WinterSolsticeSun&doneAngle=206.393406121091",
+    // "https://www.standingstones.org/viewer.html?name=fincastle-farm_nn87376274&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=168.69982847341336&y=1.9307692307692292&body=MoonMinusEMinusI&doneAngle=164.658647377367",
+    // "https://www.standingstones.org/viewer.html?name=fowlis-wester-west_nn9240124916&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=32.000515038065174&y=-0.023046251240135263&body=MoonPlusEPlusI&doneAngle=30.9234808427635",
+    // "https://www.standingstones.org/viewer.html?name=fowlis-wester-east_nn9242624917&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=31.81474362328&y=0.18191241082817555&body=MoonPlusEPlusI&doneAngle=30.8959956050824",
+    // "https://www.standingstones.org/viewer.html?name=gleann-beag_no12127318&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=186.03418702312652&y=2.4468531468531474&body=MoonMinusEMinusI&doneAngle=187.579092005224",
+    // "https://www.standingstones.org/viewer.html?name=glendelvine-house_no09954130&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=129.32063642278345&y=0.6235294117647072&body=MoonMinusEPlusI&doneAngle=128.018651606271",
+    // "https://www.standingstones.org/viewer.html?name=glenhead-standing-stone-doune_nn75520100&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=323.551980442026&y=1.7321713286713312&body=MoonPlusEPlusI&doneAngle=324.183763869197",
+    // "https://www.standingstones.org/viewer.html?name=glenshervie-burn_nn82593299&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=146.90499004357173&y=8.13006993006993&body=MoonMinusEPlusI&doneAngle=143.544791803759",
+    // "https://www.standingstones.org/viewer.html?name=grave-of-diarmid_no117701&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=143.28676485085074&y=2.3146853146853132&body=WinterSolsticeSun&doneAngle=140.531048555368",
+    // "https://www.standingstones.org/viewer.html?name=kirkton-hill_no109205&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=156.94684652099016&y=0.5504842443426092&body=MoonMinusEMinusI&doneAngle=155.227878067495",
+    // "https://www.standingstones.org/viewer.html?name=lawers_nn80102267&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=193.0638750328862&y=2.102205083384515&body=MoonMinusEMinusI&doneAngle=196.377580501937",
+    // "https://www.standingstones.org/viewer.html?name=leadketty_no01921581&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=177.50392018340233&y=3.3357773893324527&body=MoonMinusEMinusI&doneAngle=168.119236502421",
+    // "https://www.standingstones.org/viewer.html?name=leadketty_no020162&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=179.0971989441795&y=2.142396182737283&body=MoonMinusEMinusI&doneAngle=188.620428358936",
+    // "https://www.standingstones.org/viewer.html?name=loak-stone_no07573305&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=312.3615232992246&y=2.168596400056689&body=SummerSolsticeSun&doneAngle=312.690905394128",
+    // "https://www.standingstones.org/viewer.html?name=loanhead-aberuthven_nn974158&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=324.3577790733606&y=1.6866008409316393&body=MoonPlusEPlusI&doneAngle=325.357418282514",
+    // "https://www.standingstones.org/viewer.html?name=lynedoch-cottage-2_no03582902&country=uk&year=3750&grid=None&res=Med&label=None&zoom=80&x=136.9348761390663&y=0.04748429158595968&body=WinterSolsticeSun&doneAngle=136.486054029789",
+    // "https://www.standingstones.org/viewer.html?name=macbeths-stone_no27994346&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=200.76190404499096&y=1.0320652430670378&body=MoonMinusEMinusI&doneAngle=202.4578161621",
+    // "https://www.standingstones.org/viewer.html?name=machuinn_nn6820140156&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=190.36459079427797&y=1.8984135682902625&body=MoonMinusEMinusI&doneAngle=201.328762478456",
+    // "https://www.standingstones.org/viewer.html?name=mains-of-huntingtower_no079251&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=32.55956770526153&y=0.3005362120281596&body=MoonPlusEPlusI&doneAngle=30.8548066591769",
+    // "https://www.standingstones.org/viewer.html?name=monzie-circle_nn88162417&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=168.32203955676013&y=3.133354986535643&body=MoonMinusEMinusI&doneAngle=156.194796066422",
+    // "https://www.standingstones.org/viewer.html?name=muirheadston_no05053790&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=155.41662793091623&y=-0.21025535030944198&body=MoonMinusEMinusI&doneAngle=153.914228478866",
+    // "https://www.standingstones.org/viewer.html?name=muirheadstone_nn050383&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=48.13329579572516&y=2.335691878868051&body=SummerSolsticeSun&doneAngle=47.1732315239524",
+    // "https://www.standingstones.org/viewer.html?name=muirheadstone_nn050383&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=151.3670376391053&y=5.124522605943213&body=WinterSolsticeSun&doneAngle=149.875615670582",
+    // "https://www.standingstones.org/viewer.html?name=murrayshall_no1519926265&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=183.1459491563636&y=2.2561515566683994&body=MoonMinusEMinusI&doneAngle=200.889034666888",
+    // "https://www.standingstones.org/viewer.html?name=orwell-standing-stones_no14940432&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=63.27329325007167&y=3.548141948677724&body=MoonPlusEMinusI&doneAngle=62.913870209813",
+    // "https://www.standingstones.org/viewer.html?name=aber-rhaeadr_sj1369624820&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=153.5233578287307&y=7.993820819315259&body=WinterSolsticeSun&doneAngle=148.858059841646",
+    // "https://www.standingstones.org/viewer.html?name=bailey-bach_so0304639278&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=215.7922074079758&y=0.0124818919453773&body=MoonMinusEMinusI&doneAngle=217.374154277811",
+    // "https://www.standingstones.org/viewer.html?name=banc-du-powys_so042792&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=37.27919672539999&y=-0.9048501880071242&body=MoonPlusEPlusI&doneAngle=37.2789883207664",
+    // "https://www.standingstones.org/viewer.html?name=banc-du-powys_so042792&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=59.81977523529427&y=-0.7906465466059771&body=MoonPlusEMinusI&doneAngle=58.6417320952866",
+    // "https://www.standingstones.org/viewer.html?name=banc-paderau_sn8757652484&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=319.4321326944328&y=0.9341634672471812&body=MoonPlusEPlusI&doneAngle=319.467993764196",
+    // "https://www.standingstones.org/viewer.html?name=banc-y-celyn_so05174634&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=144.82458011770086&y=-0.005541262616269194&body=MoonMinusEMinusI&doneAngle=143.426475175192",
+    // "https://www.standingstones.org/viewer.html?name=bryntwppa_so08905410&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=181.46460826125056&y=6.316676786067685&body=MoonMinusEMinusI&doneAngle=193.459882137487",
+    // "https://www.standingstones.org/viewer.html?name=cae-garreg_sn963777&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=219.30543494566254&y=4.080200474965366&body=WinterSolsticeSun&doneAngle=220.131446553027",
+    // "https://www.standingstones.org/viewer.html?name=camlo-hill-stone_so048696&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=321.2866058569371&y=-0.14838798276839782&body=MoonPlusEPlusI&doneAngle=322.025019344118",
+    // "https://www.standingstones.org/viewer.html?name=capel-rhos_sn94865584&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=295.14039484642046&y=3.35095468038789&body=MoonPlusEMinusI&doneAngle=295.617116201134",
+    // "https://www.standingstones.org/viewer.html?name=careg-lwyd_sn91949569&country=uk&year=4000&grid=None&res=Med&label=None&zoom=60&x=37.680089478736434&y=-0.503314466653471&body=MoonPlusEPlusI&doneAngle=36.5757282435491",
+    // "https://www.standingstones.org/viewer.html?name=castle-farm-stone_so1507319635&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=66.67321080962974&y=3.713325905542426&body=MoonPlusEMinusI&doneAngle=65.568520891247",
+    // "https://www.standingstones.org/viewer.html?name=castle-farm-stone_so1507319635&country=uk&year=4000&grid=None&res=Med&label=None&zoom=15&x=214.83513427617987&y=6.244706128675261&body=WinterSolsticeSun&doneAngle=216.361920943972",
+    // "https://www.standingstones.org/viewer.html?name=cefn-car-standing-stones_so01491299&country=uk&year=4000&grid=None&res=Med&label=None&zoom=40&x=298.32078677973163&y=1.330749757451322&body=MoonPlusEMinusI&doneAngle=299.218157763761",
+    // "https://www.standingstones.org/viewer.html?name=cefn-clawdd-near-twyn-y-post_so032405&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=229.19525149770018&y=-0.5586593262787396&body=WinterSolsticeSun&doneAngle=229.540051864293",
+    // "https://www.standingstones.org/viewer.html?name=cefn-moel_so15932421&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=235.79716145829696&y=0.7275684212901332&body=MoonMinusEPlusI&doneAngle=235.731955492681",
+    // "https://www.standingstones.org/viewer.html?name=cerrig-gaerau_sh903005&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=213.03704519010913&y=0.441329392387356&body=MoonMinusEMinusI&doneAngle=213.328633375116",
+    // "https://www.standingstones.org/viewer.html?name=cerrig-gaerau_sh903005&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=321.27035370727066&y=0.4884402427743062&body=MoonPlusEPlusI&doneAngle=321.485880825555",
+    // "https://www.standingstones.org/viewer.html?name=coed-ynys-faen_so237188&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=151.86547083447988&y=2.7317614674759163&body=MoonMinusEMinusI&doneAngle=150.257255196158",
+    // "https://www.standingstones.org/viewer.html?name=court-standing-stone_so08495680&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=221.85712086779313&y=3.1098179192707747&body=WinterSolsticeSun&doneAngle=222.565302369773",
+    // "https://www.standingstones.org/viewer.html?name=court-stone-row_so08865695&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=234.24362180154236&y=1.6290426660048283&body=MoonMinusEPlusI&doneAngle=234.158920580429",
+    // "https://www.standingstones.org/viewer.html?name=craig-y-fan-ddu_so05631806&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=123.29732111055395&y=-0.17377586245797616&body=MoonMinusEPlusI&doneAngle=122.210955587464",
+    // "https://www.standingstones.org/viewer.html?name=craig-y-llyn-mawr-stone-circle_sn996981&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=301.02555246245794&y=-0.19807856320931094&body=MoonPlusEMinusI&doneAngle=301.497456363668",
+    // "https://www.standingstones.org/viewer.html?name=crossfoot-farm-standing-stone_so21874573&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=48.52528123520284&y=-0.5702705263870413&body=SummerSolsticeSun&doneAngle=47.1108930302841",
+    // "https://www.standingstones.org/viewer.html?name=cryn-fryn_sn977623&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=61.39275734672755&y=0.26633695088107245&body=MoonPlusEMinusI&doneAngle=59.7602297805697",
+    // "https://www.standingstones.org/viewer.html?name=cryn-fryn_sn977623&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=313.74024815240574&y=3.5646813023171866&body=MoonPlusEPlusI&doneAngle=314.653735727801",
+    // "https://www.standingstones.org/viewer.html?name=cwm-maerdy_so14205879&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=66.2537778640679&y=3.835649917646265&body=MoonPlusEMinusI&doneAngle=65.2176167096127",
+    // "https://www.standingstones.org/viewer.html?name=cwm-maerdy_so14205879&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=130.74632834728484&y=3.354534419349747&body=MoonMinusEPlusI&doneAngle=129.202820331607",
+    // "https://www.standingstones.org/viewer.html?name=cwm-rhiwiau_sj059305&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=150.3271371123753&y=1.5621127682137157&body=MoonMinusEMinusI&doneAngle=148.807837772472",
+    // "https://www.standingstones.org/viewer.html?name=cwm-saesan_sn964776&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=290.747607800193&y=12.133602603731866&body=SummerSolsticeSun&doneAngle=291.039754281875",
+    // "https://www.standingstones.org/viewer.html?name=cwm-saesan_sn964776&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=229.03432202265301&y=4.693262336138627&body=MoonMinusEPlusI&doneAngle=229.43344252914",
+    // "https://www.standingstones.org/viewer.html?name=cwm-stone_so10185630&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=43.50172013783451&y=2.053637327677624&body=MoonPlusEPlusI&doneAngle=43.0405019099614",
+    // "https://www.standingstones.org/viewer.html?name=cwm-y-saeson-standing-stone_sn9507776977&country=uk&year=3750&grid=None&res=Med&label=None&zoom=5&x=175.96573571974048&y=5.996610169491525&body=WinterSolsticeSun&doneAngle=143.457873823997",
+    // "https://www.standingstones.org/viewer.html?name=cwmdu_so166239&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=130.21894384825185&y=-0.6228914819136513&body=WinterSolsticeSun&doneAngle=129.101261653235",
+    // "https://www.standingstones.org/viewer.html?name=cwrt-y-gollen_so2324116860&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=124.61917081260366&y=0.22971295215869247&body=MoonMinusEPlusI&doneAngle=122.309799714571",
+    // "https://www.standingstones.org/viewer.html?name=cwrt-y-gollen_so2324116860&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=218.83987226402425&y=9.397843640606768&body=MoonMinusEPlusI&doneAngle=219.431566161024",
+    // "https://www.standingstones.org/viewer.html?name=darren-esgob_so242315&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=128.65897180762852&y=3.6350805134189024&body=MoonMinusEPlusI&doneAngle=123.517583384412",
+    // "https://www.standingstones.org/viewer.html?name=darren-standing-stones_sn91125658&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=123.4056932966024&y=-0.41009801633605747&body=MoonMinusEPlusI&doneAngle=122.025439445669",
+    // "https://www.standingstones.org/viewer.html?name=dolmaengwyn_so02056506&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=185.3492537313433&y=6.322274679113185&body=MoonMinusEMinusI&doneAngle=190.669185095183",
+    // "https://www.standingstones.org/viewer.html?name=dyffryn-lane-berriew_sj2044101409&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=125.14117018214714&y=1.277369894982499&body=MoonMinusEPlusI&doneAngle=124.872384329129",
+    // "https://www.standingstones.org/viewer.html?name=dyffryn-lane-berriew_sj2044101409&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=212.88191549141348&y=0.8771901983663959&body=MoonMinusEMinusI&doneAngle=213.416150495633",
+    // "https://www.standingstones.org/viewer.html?name=fennifach_so017302&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=151.30053314693748&y=2.5805764294049034&body=MoonMinusEMinusI&doneAngle=148.301337890422",
+    // "https://www.standingstones.org/viewer.html?name=four-stones-powys_so24576080&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=152.37601524060142&y=2.989351225204203&body=MoonMinusEMinusI&doneAngle=148.410912116436",
+    // "https://www.standingstones.org/viewer.html?name=four-stones-powys_so24576080&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=293.7383715033647&y=4.560630105017504&body=MoonPlusEMinusI&doneAngle=293.707723685922",
+    // "https://www.standingstones.org/viewer.html?name=garn-ddu-standing-stone_so09111200&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=123.02297877006156&y=-0.6890128354725782&body=MoonMinusEPlusI&doneAngle=121.39117482456",
+    // "https://www.standingstones.org/viewer.html?name=garn-wen-maescar_sn87723677&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=231.11187862341188&y=-1.0449894982497092&body=WinterSolsticeSun&doneAngle=230.639264151431",
+    // "https://www.standingstones.org/viewer.html?name=gelli-hill-standing-stone_so09425837&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=49.965908200046606&y=0.7592952158693116&body=SummerSolsticeSun&doneAngle=48.1464901728066",
+    // "https://www.standingstones.org/viewer.html?name=gileston_so11672374&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=150.79021421816537&y=1.9882590431738656&body=MoonMinusEMinusI&doneAngle=148.605772218597",
+    // "https://www.standingstones.org/viewer.html?name=golden-grove_so2396217829&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=154.775456053068&y=3.901124854142356&body=MoonMinusEMinusI&doneAngle=152.532823593812",
+    // "https://www.standingstones.org/viewer.html?name=golden-grove_so2396217829&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=134.03931307649083&y=5.489509918319721&body=MoonMinusEPlusI&doneAngle=132.847235802783",
+    // "https://www.standingstones.org/viewer.html?name=great-oak-stone_so22181846&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=316.4291709496594&y=1.5905157526254392&body=MoonPlusEPlusI&doneAngle=316.998276469039",
+    // "https://www.standingstones.org/viewer.html?name=gwar-y-felin_sn925349&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=147.60199004975127&y=0.5574795799299892&body=MoonMinusEMinusI&doneAngle=146.259829028309",
+    // "https://www.standingstones.org/viewer.html?name=gwaun-nant-ddu-stone_so0834815158&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=308.3044282718638&y=1.7978109684947512&body=SummerSolsticeSun&doneAngle=308.695868331683",
+    // "https://www.standingstones.org/viewer.html?name=hafen-stone-pair-alignment_sn96195958&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=144.38386579499198&y=-0.16298716452742212&body=MoonMinusEMinusI&doneAngle=142.63333412213",
+    // "https://www.standingstones.org/viewer.html?name=kerry-hill_so15768607&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=237.81263380069353&y=0.634700116686119&body=MoonMinusEPlusI&doneAngle=236.204346520989",
+    // "https://www.standingstones.org/viewer.html?name=kinnerton_so24566274&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=149.11947151295865&y=0.6393022170361746&body=MoonMinusEMinusI&doneAngle=145.86794851542",
+    // "https://www.standingstones.org/viewer.html?name=llanerch-stone-alignment_so15775871&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=321.11500897715285&y=0.014837806301049028&body=MoonPlusEPlusI&doneAngle=321.278400024224",
+    // "https://www.standingstones.org/viewer.html?name=llanwrthwl_sn9757263720&country=uk&year=4000&grid=None&res=Med&label=None&zoom=20&x=140.7827857955402&y=3.4774632438739808&body=WinterSolsticeSun&doneAngle=136.238790951095",
+    // "https://www.standingstones.org/viewer.html?name=lled-croen-yr-ych_sh90400055&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=319.38540904293956&y=0.32270478413068915&body=MoonPlusEPlusI&doneAngle=321.280854538673",
+    // "https://www.standingstones.org/viewer.html?name=lled-croen-yr-ych_sh90400055&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=298.8964050272056&y=0.7833208868144723&body=MoonPlusEMinusI&doneAngle=300.490035428075",
+    // "https://www.standingstones.org/viewer.html?name=lled-croen-yr-ych_sh90400055&country=uk&year=4000&grid=None&res=Med&label=None&zoom=30&x=213.20964324383593&y=0.44472812135355966&body=MoonMinusEMinusI&doneAngle=213.482821407279",
+    // "https://www.standingstones.org/viewer.html?name=llidiardau-mawr_sj025025&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=46.03110179131889&y=-0.7076919486581055&body=SummerSolsticeSun&doneAngle=46.283071823529",
+    // "https://www.standingstones.org/viewer.html?name=lluest-uchaf_so00049832&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=321.81460740375263&y=-0.3364784130688463&body=MoonPlusEPlusI&doneAngle=321.787006364214",
+    // "https://www.standingstones.org/viewer.html?name=llyn-mawr-east_so01369700&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=297.3320066334992&y=1.4402147024504082&body=MoonPlusEMinusI&doneAngle=298.060910902805",
+    // "https://www.standingstones.org/viewer.html?name=llyn-y-fan-fawr_sn82882180&country=uk&year=3750&grid=None&res=Med&label=None&zoom=20&x=143.6493674876307&y=-1.4857502917152807&body=MoonMinusEMinusI&doneAngle=140.928804486796",
+    // "https://www.standingstones.org/viewer.html?name=maen-beuno_sj2029201303&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=40.124110028370545&y=0.23959626604434092&body=MoonPlusEPlusI&doneAngle=39.4752243399819",
+    // "https://www.standingstones.org/viewer.html?name=maen-llwyd-commins-coch_sh8359303171&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=53.29936762468649&y=3.238203033838971&body=SummerSolsticeSun&doneAngle=53.4530592129108",
+    // "https://www.standingstones.org/viewer.html?name=maen-llwyd-machynlleth_sh7529600819&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=294.0485999753299&y=4.451467911318552&body=MoonPlusEMinusI&doneAngle=294.790599359818",
+    // "https://www.standingstones.org/viewer.html?name=maen-madoc_sn91821577&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=313.53151597384976&y=3.5023617269544935&body=MoonPlusEPlusI&doneAngle=314.870982803122",
+    // "https://www.standingstones.org/viewer.html?name=maen-serth_sn944698&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=144.7583569754533&y=-0.5433278879813344&body=MoonMinusEMinusI&doneAngle=143.143846681376",
+    // "https://www.standingstones.org/viewer.html?name=meusydd-henge-complex_sj134252&country=uk&year=4500&grid=None&res=Med&label=None&zoom=20&x=142.8252127790798&y=4.525218203033843&body=WinterSolsticeSun&doneAngle=139.272990120754",
+    // "https://www.standingstones.org/viewer.html?name=mynydd-illtud-standing-stone-1_sn97602651&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=207.60549867741184&y=2.9550385064177362&body=MoonMinusEMinusI&doneAngle=209.218000270741",
+    // "https://www.standingstones.org/viewer.html?name=mynydd-illtud-standing-stone-1_sn97602651&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=297.1701492537313&y=1.6608331388564785&body=MoonPlusEMinusI&doneAngle=298.669015519117",
+    // "https://www.standingstones.org/viewer.html?name=mynydd-illtud-standing-stone-2_sn963255&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=130.82958759919413&y=4.6034025670945145&body=MoonMinusEPlusI&doneAngle=130.030927929493",
+    // "https://www.standingstones.org/viewer.html?name=mynydd-illtud-standing-stone-2_sn963255&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=210.74499677918945&y=2.211122520420073&body=MoonMinusEMinusI&doneAngle=212.078552281352",
+    // "https://www.standingstones.org/viewer.html?name=mynydd-llangorse-1_so166261&country=uk&year=4500&grid=None&res=Med&label=None&zoom=30&x=54.306829488919035&y=2.666189031505251&body=SummerSolsticeSun&doneAngle=53.2838117997719",
+    // "https://www.standingstones.org/viewer.html?name=nant-tarw-stone-row_sn8176325873&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=207.27272727272728&y=3.0666656494140625&body=MoonMinusEMinusI&doneAngle=210.384105964661",
+    // "https://www.standingstones.org/viewer.html?name=nant-tarw-wnw_sn81872583&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=207.80572070775597&y=3.0003990665110827&body=MoonMinusEMinusI&doneAngle=209.355800744697",
+    // "https://www.standingstones.org/viewer.html?name=pigwn-stone-circle-3_sn83203117&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=145.9552266217124&y=0.39478179696616067&body=MoonMinusEMinusI&doneAngle=144.290535624495",
+    // "https://www.standingstones.org/viewer.html?name=rhos-maen_so143579&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=161.5457341000096&y=5.013373577479253&body=MoonMinusEMinusI&doneAngle=159.715686715594",
+    // "https://www.standingstones.org/viewer.html?name=rhos-y-beddau-circle_sj058302&country=uk&year=3750&grid=None&res=Med&label=None&zoom=10&x=164.36629692914119&y=5.219582698725079&body=MoonMinusEMinusI&doneAngle=151.742871244583",
+    // "https://www.standingstones.org/viewer.html?name=rhyd-wen-fach_sn82252306&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=124.07820413890785&y=0.24998630957473722&body=MoonMinusEPlusI&doneAngle=123.064435675794",
+    // "https://www.standingstones.org/viewer.html?name=rhyd-wen-fach_sn82252306&country=uk&year=3750&grid=None&res=Med&label=None&zoom=15&x=191.18674534206008&y=12.742241978266449&body=WinterSolsticeSun&doneAngle=224.543161093779",
+    // "https://www.standingstones.org/viewer.html?name=saith-maen-cairn_sn833154&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=291.2986430828988&y=6.20082142551553&body=MoonPlusEMinusI&doneAngle=291.160720499984",
+    // "https://www.standingstones.org/viewer.html?name=saith-maen-nw_sn8330615399&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=41.77123109543331&y=0.3976118764439107&body=MoonPlusEPlusI&doneAngle=39.3999758798326",
+    // "https://www.standingstones.org/viewer.html?name=the-beacon-powys_so0744660403&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=61.13834899377845&y=0.09023188157782158&body=MoonPlusEMinusI&doneAngle=59.8317680795132",
+    // "https://www.standingstones.org/viewer.html?name=the-temple-llandrindod-wells_so0598261105&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=45.35756151433146&y=2.689273551809702&body=MoonPlusEPlusI&doneAngle=43.3341652181636",
+    // "https://www.standingstones.org/viewer.html?name=trannon-circles_sn91899577&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=38.20356393351103&y=-0.6900812868999715&body=MoonPlusEPlusI&doneAngle=36.6395479248705",
+    // "https://www.standingstones.org/viewer.html?name=tretower_so180219&country=uk&year=3750&grid=None&res=Med&label=None&zoom=30&x=133.68298752567378&y=0.9565791049884496&body=WinterSolsticeSun&doneAngle=130.689698752873",
+    // "https://www.standingstones.org/viewer.html?name=tyn-y-pant-stone_sn93086332&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=293.7183329294792&y=4.533768375117651&body=MoonPlusEMinusI&doneAngle=293.616792130216",
+    // "https://www.standingstones.org/viewer.html?name=waun-lydan_sn88136136&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=210.86308291854715&y=1.8821775477025753&body=MoonMinusEMinusI&doneAngle=211.976671408025",
+    // "https://www.standingstones.org/viewer.html?name=all-saints-church-stone_su0908262340&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=64.52049246387044&y=2.507720665032508&body=MoonPlusEMinusI&doneAngle=63.9583704737452",
+    // "https://www.standingstones.org/viewer.html?name=all-saints-church-stone_su0908262340&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=47.72877334630664&y=3.3199996802728364&body=MoonPlusEPlusI&doneAngle=46.9179538279576",
+    // "https://www.standingstones.org/viewer.html?name=broome-circle_su16748251&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=124.79482589830837&y=1.6101771288500508&body=MoonMinusEPlusI&doneAngle=124.142938859586",
+    // "https://www.standingstones.org/viewer.html?name=bulford-stone_su17364318&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=236.5738311485377&y=0.1386238942768827&body=MoonMinusEPlusI&doneAngle=238.008969703994",
+    // "https://www.standingstones.org/viewer.html?name=coate-circle_su18168239&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=135.48142260180688&y=1.886758073110947&body=WinterSolsticeSun&doneAngle=133.731590690075",
+    // "https://www.standingstones.org/viewer.html?name=conkwell-stone-circle_st79456280&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=216.83354513139844&y=0.20207375039965925&body=MoonMinusEMinusI&doneAngle=217.39965365727",
+    // "https://www.standingstones.org/viewer.html?name=marden-henge_su09085820&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=50.886642821932675&y=0.2941666844292854&body=SummerSolsticeSun&doneAngle=50.2106217313826",
+    // "https://www.standingstones.org/viewer.html?name=pickledean_su13196988&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=144.58982439554705&y=-0.03806884791644549&body=MoonMinusEMinusI&doneAngle=142.89113324799",
+    // "https://www.standingstones.org/viewer.html?name=stonehenge_su12224219&country=uk&year=3750&grid=None&res=Med&label=None&zoom=60&x=122.16358972635935&y=-0.001932644143661122&body=MoonMinusEPlusI&doneAngle=121.814246181474",
+    // "https://www.standingstones.org/viewer.html?name=the-sanctuary_su11836802&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=285.7531927350118&y=-0.009365341575186648&body=MoonPlusEMinusI&doneAngle=299.864992977717",
+    // "https://www.standingstones.org/viewer.html?name=tisbury-circle_st951299&country=uk&year=3750&grid=None&res=Med&label=None&zoom=40&x=125.31363342840848&y=1.6153135457742742&body=MoonMinusEPlusI&doneAngle=124.371142504198",
+    // "https://www.standingstones.org/viewer.html?name=weatherhill-henge_su20635259&country=uk&year=4500&grid=None&res=Med&label=None&zoom=40&x=123.11148095865586&y=-0.17904838537781131&body=MoonMinusEPlusI&doneAngle=121.309703316817",
+    // "https://www.standingstones.org/viewer.html?name=winterbourne-bassett_su094755&country=uk&year=4000&grid=None&res=Med&label=None&zoom=40&x=143.69290093695903&y=0.3305446019396818&body=MoonMinusEMinusI&doneAngle=143.021828417725",
+    // "https://www.standingstones.org/viewer.html?name=woodhenge-wiltshire_su15054338&country=uk&year=4000&grid=None&res=Med&label=None&zoom=60&x=217.4895646686768&y=-0.12017094745816692&body=MoonMinusEMinusI&doneAngle=218.302412741788",
+    // "https://www.standingstones.org/viewer.html?name=woodhenge-wiltshire_su15054338&country=uk&year=4000&grid=None&res=Med&label=None&zoom=60&x=60.26160474660866&y=0.07960545667696906&body=MoonPlusEMinusI&doneAngle=59.6580766485056",
+    // "https://www.standingstones.org/viewer.html?name=woodhenge-wiltshire_su15054338&country=uk&year=4000&grid=None&res=Med&label=None&zoom=60&x=41.30510566046246&y=0.4666697218373663&body=MoonPlusEPlusI&doneAngle=40.4858464820519",
+ ];
+
+
+
+mathPI = 3.1415926535897931;
+ 
+nameIndex = 0;
+countryIndex=1;
+yearIndex = 2;
+zoomIndex=3;
+xIndex=4;
+yIndex=5;
+bodyIndex = 6;
+doneAngleIndex=7;
+lastIndex = 8;
+
+allStartDates = [
+[3750,"WinterSolsticeSun","-1750-01-04T02:00:00",true],
+[3750,"WinterSolsticeSun","-1750-01-04T11:00:00",false],
+[4000,"WinterSolsticeSun","-2000-01-06T02:00:00",true],
+[4000,"WinterSolsticeSun","-2000-01-06T13:00:00",false],
+[4500,"WinterSolsticeSun","-2500-01-09T02:00:00",true],
+[4500,"WinterSolsticeSun","-2500-01-09T13:00:00",false],
+[5000,"WinterSolsticeSun","-3000-01-13T02:00:00",true],
+[5000,"WinterSolsticeSun","-3000-01-13T13:00:00",false],
+
+[3750,"SummerSolsticeSun","-1750-07-09T02:00:00",true],
+[3750,"SummerSolsticeSun","-1750-07-09T13:00:00",false],
+[4000,"SummerSolsticeSun","-2000-07-08T02:00:00",true],
+[4000,"SummerSolsticeSun","-2000-07-08T13:00:00",false],
+[4500,"SummerSolsticeSun","-2500-07-14T02:00:00",true],
+[4500,"SummerSolsticeSun","-2500-07-14T13:00:00",false],
+[5000,"SummerSolsticeSun","-3000-07-17T02:00:00",true],
+[5000,"SummerSolsticeSun","-3000-07-17T13:00:00",false],
+
+[3750,"MoonPlusEPlusI","-1754-04-11T07:00:00",true],
+[3750,"MoonPlusEPlusI","-1754-09-22T12:00:00",false],
+[3750,"MoonPlusEMinusI","-1763-08-08T00:00:00",true],
+[3750,"MoonPlusEMinusI","-1727-11-16T01:00:00",false],
+[3750,"MoonMinusEPlusI","-1727-11-04T05:00:00",true],
+[3750,"MoonMinusEPlusI","-1726-01-24T06:00:00",false],
+[3750,"MoonMinusEMinusI","-1736-09-19T14:00:00",true], 
+[3750,"MoonMinusEMinusI","-1753-04-16T02:00:00",false],
+
+[4000,"MoonPlusEPlusI","-1996-06-11T02:00:00",true],
+[4000,"MoonPlusEPlusI","-1996-09-28T09:00:00",false],
+[4000,"MoonPlusEMinusI","-2005-05-24T04:00:00",true],
+[4000,"MoonPlusEMinusI","-2006-12-11T03:00:00",false],
+[4000,"MoonMinusEPlusI","-2006-10-29T07:00:00",true],
+[4000,"MoonMinusEPlusI","-2005-02-16T08:00:00",false],
+[4000,"MoonMinusEMinusI","-1995-01-28T03:00:00",true],
+[4000,"MoonMinusEMinusI","-1995-03-24T08:00:00",false],
+
+[4500,"MoonPlusEPlusI","-2498-07-08T01:00:00",true],
+[4500,"MoonPlusEPlusI","-2498-08-04T12:00:00",false],
+[4500,"MoonPlusEMinusI","-2488-03-19T06:00:00",true],
+[4500,"MoonPlusEMinusI","-2489-09-19T12:00:00",false],
+[4500,"MoonMinusEPlusI","-2489-09-06T14:00:00",true],
+[4500,"MoonMinusEPlusI","-2489-06-16T03:00:00",false],
+[4500,"MoonMinusEMinusI","-2498-08-18T16:00:00",true],
+[4500,"MoonMinusEMinusI","-2498-04-04T04:00:00",false],
+
+[5000,"MoonPlusEPlusI","-3001-10-08T12:00:00",true],
+[5000,"MoonPlusEPlusI","-3001-10-08T12:00:00",false],
+[5000,"MoonPlusEMinusI","-1752-01-04T06:00:00",true],
+[5000,"MoonPlusEMinusI","-1752-01-04T06:00:00",false],
+[5000,"MoonMinusEPlusI","-1752-01-04T06:00:00",true],
+[5000,"MoonMinusEPlusI","-1752-01-04T06:00:00",false],
+[5000,"MoonMinusEMinusI","-3001-11-19T15:00:00",true],
+[5000,"MoonMinusEMinusI","-3001-11-19T15:00:00",false],
+];
+
+dateYearIndex = 0;
+dateBodyIndex = 1;
+dateIndex = 2;
+dateRiseIndex = 3;
+
+function getStartDate( year, body, rise )
+{
+	datetime = "";
+	for (d=0; d < allStartDates.length; d++ )
+	{
+		if ( allStartDates[d][dateYearIndex] == year && 
+			 allStartDates[d][dateBodyIndex] == body &&
+			 allStartDates[d][dateRiseIndex] == rise )
+		{
+			datetime = allStartDates[d][dateIndex];
+			core.debug( "getStartDate " + year + " " + body + " " + rise + " " + datetime );
+		}
+	}
+	
+	return datetime;
+}
+
+
+function parseViews(MyViews)
+{
+	core.debug( "parseViews");
+
+	MyLandscapes = [MyViews.length];
+	
+	for ( i=0; i< MyViews.length; i++ )
+	{
+		MyLandscapes[i] = [lastIndex];
+		
+		for( j=0; j < MyLandscapes[i].length; j++ )
+		{
+			MyLandscapes[i][j] = 0;
+		}
+
+		aview = MyViews[i];
+		aview = aview.replace("https://www.standingstones.org/viewer.html?","");
+		// core.debug( "View " + aview );
+		nvps = aview.split( "&" );
+		for( j=0; j < nvps.length; j++ )
+		{
+			nv = nvps[j].split("=");
+			val = -1;
+			
+			switch(nv[0])
+			{
+				case "name":
+					val = nameIndex;
+					break;
+				case "country":
+					val = countryIndex;
+					break;
+				case "year":
+					val = yearIndex;
+					break;
+				case "zoom":
+					val = zoomIndex;
+					break;
+				case "x":
+					val = xIndex;
+					break;
+				case "y":
+					val = yIndex;
+					break;
+				case "body":
+					val = bodyIndex;
+					break;
+				case "doneAngle":
+					val = doneAngleIndex;
+					break;
+				case "label":
+					break;					
+				case "grid":
+					break;					
+				case "res":
+					break;					
+				default:
+					core.debug( "Bad Name NV " + nv[0] + " Val " + nv[1] );
+					break;
+			}
+			if ( val >= 0)
+			{
+				MyLandscapes[i][val] = nv[1];
+				// core.debug( "NV " + nv[0] + " " + val + " " + MyLandscapes[i][val]  );
+			}
+		}
+	}
+	
+	return MyLandscapes;
+}
+
+
+
+function LoadLandscape( landscape )
+{
+	landscapeId = landscape;
+	landok = LandscapeMgr.loadLandscapeName(landscape);
+	
+	if ( landok.length == 0 )
+	{
+		landscapeId = LandscapeMgr.installLandscapeFromArchive("C:\\Users\\david\\Stellarium\\" + landscape + ".zip", true, false );
+		if ( landscapeId != null && landscapeId.length > 0 )
+		{
+			// core.debug( "LoadLandscape " + landscape + " " + landscapeId);
+		}
+		else
+		{
+			// core.debug( "LoadLandscape " + landscape + " *** Failed ***");
+		}
+	}
+	else
+	{
+		core.debug( "loadLandscapeName " + landscape + " OK ");
+	}
+
+	LandscapeMgr.setFlagLandscapeSetsLocation( true	);
+	LandscapeMgr.setCurrentLandscapeID(landscapeId);
+	
+	// core.setObserverLocation(  	double  	longitude,
+		// double  	latitude,
+		// double  	altitude,
+		// double  	duration = 1.,
+		// const QString &  	name = "",
+		// const QString &  	planet = "" 
+	// ) 		
+		
+	return landscapeId;
+}
+
+
+function removeLandscape( landscape )
+{
+	if ( LandscapeMgr.removeLandscape( landscape ))
+	{
+		core.debug ( "LandscapeMgr.removeLandscape " + landscape + " OK" );
+	}
+	else
+	{
+		core.debug ( "LandscapeMgr.removeLandscape " + landscape + " Failed" );
+	}
+}
+
+
+function GetDegDiff( az1, az2 )
+{
+	diff = az1 - az2;
+	if ( diff > 180 )
+	{
+		diff -= 360;
+	}
+	
+	if ( diff < -180  )
+	{
+		diff += 360;
+	}
+	
+	return diff;
+}
+
+
+function ShowXY(x,y,displayDegrees)
+{
+	// [0.7011580302432817, 0.5948930754512481, 0.39303898713473306]
+	// pos = StelMovementMgr.getViewDirectionJ2000();
+	core.debug( "ShowXY called " + x + " " + y + " " + displayDegrees );
+	core.debug( "ShowXY Current " + core.getViewAzimuthAngle() + " " + core.getViewAltitudeAngle() );
+	
+	core.moveToAltAzi( y , x , 0.01 );
+	
+	StelMovementMgr.zoomTo( displayDegrees * 1.2, 0.01 );
+	
+	core.wait(0.5);
+	
+	core.debug( "ShowXY New " + core.getViewAzimuthAngle() + " " + core.getViewAltitudeAngle() );
+}
+
+
+function pad(num, size) {
+    num = num.toString();
+    while (num.length < size) num = "0" + num;
+    return num;
+}
+
+
+
+//
+// addTime - take a time string and add some seconds to it.
+// It has known limitation in that it does not cope with wraparound for days.
+//
+function addTime( baseTime, seconds )
+{
+	//	"-3001-11-19T15:00:00"	
+	dateTimeParts = baseTime.split( "T" );
+	dateParts = dateTimeParts[0].split("-");
+	datePartsInt = [3];
+	if ( dateParts[0].length == 0 )
+	{
+		// Negative.
+		datePartsInt[0] = -parseInt(dateParts[1],10);
+		datePartsInt[1] = parseInt(dateParts[2],10);
+		datePartsInt[2] = parseInt(dateParts[3],10);
+		
+		// core.debug( "addTime Negative " + dateParts[1] + "-" + dateParts[2] + "-" + dateParts[3] + " = " + datePartsInt[0] + "-" + datePartsInt[1] + "-" + datePartsInt[2] );
+		// core.debug( "addTime Negative parseInt( " + dateParts[3] + " ) = " + parseInt(dateParts[3],10) + " " + parseInt("9",10) + " " +  parseInt("09",10));
+	}
+	else
+	{
+		datePartsInt[0] = parseInt(dateParts[0],10);
+		datePartsInt[1] = parseInt(dateParts[1],10);
+		datePartsInt[2] = parseInt(dateParts[2],10);
+		
+		// core.debug( "addTime Positive " + dateParts[0] + "-" + dateParts[1] + "-" + dateParts[2] );
+	}
+	timeParts = dateTimeParts[1].split(":");
+	timePartsInt = [3];
+	timePartsInt[0] = parseInt(timeParts[0],10);
+	timePartsInt[1] = parseInt(timeParts[1],10);
+	timePartsInt[2] = parseInt(timeParts[2],10);
+	
+	// We only handle seonds up to one day.
+	minutes = Math.floor(seconds/60);
+	hours = Math.floor(minutes/60);
+	seconds = seconds % 60;
+	minutes = minutes % 60;
+	hours = hours % 24;
+	
+	timePartsInt[2] += seconds;
+	if ( timePartsInt[2] >= 60 )
+	{
+		timePartsInt[2] = timePartsInt[2] % 60;
+		timePartsInt[1] += 1;
+	}
+	
+	timePartsInt[1] += minutes;
+	if ( timePartsInt[1] >= 60 )
+	{
+		timePartsInt[1] = timePartsInt[1] % 60;
+		timePartsInt[0] += 1;
+	}
+	
+	timePartsInt[0] += hours;
+	if ( timePartsInt[0] >= 24 )
+	{
+		timePartsInt[0] = timePartsInt[0] % 24;
+		datePartsInt[2] += 1;
+	}
+
+	datestr = pad(datePartsInt[0], 4) + "-" + pad(datePartsInt[1], 2) + "-" + pad(datePartsInt[2], 2) + "T" + pad(timePartsInt[0], 2) + ":" + pad(timePartsInt[1], 2) + ":" + pad(timePartsInt[2], 2);
+
+	// core.debug( "addTime " + baseTime + " + " + seconds + " = " + datestr );
+	
+	return datestr
+}
+
+
+
+function DoAnimation(name, year, body, x, y, displayDegrees, doneAngle )
+{
+	x = -(-x);
+	
+	rise = x < 180;
+	loopDelay = 0.1;
+	
+	core.debug( "DoAnimation " + name + " Year " + year + " " + body + " " + x + " " + y + " " + displayDegrees + " " + doneAngle )
+	
+	datetime = getStartDate( year, body, rise);
+	if ( datetime.length == 0 )
+	{
+		core.debug( "DoAnimation Cannot Find Date for " + year + " " + body );
+		return;
+	}
+
+	datetimeparts = datetime.split( "T" );
+	datepart = datetimeparts[0];
+
+	core.debug( "DoAnimation " + datetime + " " + datepart);
+	
+	displayDegLimits = displayDegrees;
+
+	azStart = x - displayDegLimits;
+	azEnd = -(-x - displayDegLimits);
+	
+	doneAngle = -(-doneAngle);
+	if ( rise )
+	{
+		doneAngle -= 0.5;
+	}
+	else
+	{
+		doneAngle += 0.5;
+	}
+
+	core.debug( "azStart " + rise + " " + azStart +  " azEnd " + azEnd + " displayDegLimits " + displayDegLimits );
+	
+	if ( rise )
+	{
+		if ( doneAngle > azStart )
+		{
+			azStart = doneAngle;
+		}
+	}
+	else
+	{
+		if ( doneAngle > 0 && doneAngle < azEnd )
+		{
+			azEnd = doneAngle;
+		}
+	}
+
+	bodyshort = "Sun";
+	if (body.indexOf( "Moon" ) >= 0 )
+	{
+		bodyshort = "Moon";
+	}
+	
+	curtime = addTime( datetime, 0 );
+	core.setDate(datetime, "local");
+	core.wait( 0.3 );
+	
+	totalSec = 0;
+	RecInterval = Math.floor(20 * displayDegrees);
+	
+	core.debug( "DoAnimation From " + azStart + " To " + azEnd + " " + RecInterval);
+
+	imagedone = false;
+	
+
+	for ( totalSec=0; totalSec < 60 * 60 * 12 && !imagedone; totalSec++ )
+	{
+		curtime = addTime( datetime, totalSec );
+		core.setDate(curtime, "local");
+		
+		if ( (totalSec % 20) == 0 )
+		{
+			core.wait( 0.001 );
+		}
+		
+		var info = core.getObjectInfo(bodyshort);
+		var az = info.azimuth;
+		var alt = info.altitude;
+
+		var azStartDiff = GetDegDiff( az, azStart );
+		var azEndDiff = GetDegDiff( az, azEnd  );
+		
+		
+		if ( (azStartDiff >= 0) && (azEndDiff <= 0) && ((totalSec % RecInterval) == 0))
+		{
+			// core.debug( "Info " + curtime + " " + az + " " + alt );
+			core.wait( loopDelay );
+			// Save Image here.
+			core.screenshot(name);
+		}
+		
+		if (azStartDiff >= 0 && azEndDiff > 0)
+		{
+			core.debug( "Info azEndDiff " + azEndDiff + " " + az + " " + azEnd + " " + azStartDiff );
+			imagedone = true;
+		}
+	}
+	core.debug( "DoAnimation Completed From " + azStart + " To " + azEnd );
+}
+
+
+core.debug( "Starting");
+
+// core.setDate("-1752-01-04T08:49:00", "local");
+// core.selectObjectByName("Sun", false); 
+
+LandscapeMgr.setFlagAtmosphere(true);
+StelSkyDrawer.setAtmospherePressure( 1030 );
+StelSkyDrawer.setAtmosphereTemperature( 4 );
+
+
+allLandscapes = parseViews(AllViews);
+
+
+for( i = 0; i < allLandscapes.length; i++ )
+{
+	landscapeId = LoadLandscape( allLandscapes[i][nameIndex] );
+	if ( landscapeId.length > 0 )
+	{
+		core.debug( "landscapeId " + landscapeId + " " + landscapeId.length );
+		
+		displayDegrees = 360 / ( allLandscapes[i][zoomIndex] * 2 );
+		
+		ShowXY(allLandscapes[i][xIndex],allLandscapes[i][yIndex],displayDegrees)
+
+		DoAnimation(allLandscapes[i][nameIndex] + "_" + parseInt(allLandscapes[i][xIndex],10) + "_",
+					allLandscapes[i][yearIndex],
+					allLandscapes[i][bodyIndex],
+					allLandscapes[i][xIndex],
+					allLandscapes[i][yIndex],
+					displayDegrees,
+					allLandscapes[i][doneAngleIndex]);
+		
+		core.wait(0.1);
+	}
+}
+
+
+// Clean up - not sure we should do this.
+for( i = 0; i < allLandscapes.length; i++ )
+{
+	landscapeId = allLandscapes[i][nameIndex];
+	// removeLandscape( landscapeId );
+}
+
+// core.quitStellarium();
+
+// core.wait(1);
+// core.setDate("2019-12-22T12:00:00", "UTC");
+// core.setDate("-1752-01-04T08:49:00", "local");
+// StartDate = "-1750-01-4T14:"
+// core.wait(5);
+// for (var i = 25; i < 55; i += 1) {
+    // CurDate = StartDate + i + ':0'
+    // core.setDate(CurDate, 'utc');
+    // core.setDate('+1 minutes');
+    // core.wait(0.5);
+    // core.screenshot('uj');
+    // core.wait(0.5);
+// }
+
+// core.wait(10);
+    // var info = core.getObjectInfo("Sun");
+    // var az = info.azimuth;
+    // var alt = info.altitude;
+	
+	
+	//isAboveRealHorizon
+	
+// core.selectObjectByName("Moon", false); 
+// LabelMgr.labelScreen("Hello Universe", 200, 200, true, 20, "#ff0000");
+// LabelMgr.deleteAllLabels();
+

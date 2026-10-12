@@ -154,20 +154,23 @@ namespace OpenPanoramaLib
             byte[] tmpdata = null;
 
 
-            if (failedtileCacheLines.ContainsKey(filesearcher))
+            lock (failedtileCacheLines)
             {
-                // If the file has not been found in the last 10 mins, return fail...
-                if (failedtileCacheLines[filesearcher] > DateTime.Now - TimeSpan.FromMinutes(10))
+                if (failedtileCacheLines.ContainsKey(filesearcher))
                 {
+                    // If the file has not been found in the last 10 mins, return fail...
+                    if (failedtileCacheLines[filesearcher] > DateTime.Now - TimeSpan.FromMinutes(10))
+                    {
+                        return null;
+                    }
+                    else
+                    {
+                        // If the failure is old, evict the cache line and continue...
+                        failedtileCacheLines.Remove(filesearcher);
+                    }
+
                     return null;
                 }
-                else
-                {
-                    // If the failure is old, evict the cache line and continue...
-                    failedtileCacheLines.Remove(filesearcher);
-                }
-
-                return null;
             }
 
             if (tileCacheLines.ContainsKey(fileprefix) && laty < 0 && longy < 0)
@@ -347,8 +350,11 @@ namespace OpenPanoramaLib
             }
 
             // If we get here, there is no NGT data.
-            failedtileCacheLines[filesearcher] = DateTime.Now;
-            Console.WriteLine("Failed File Access Cache Entry Added " + filesearcher);
+            lock (failedtileCacheLines)
+            {
+                failedtileCacheLines[filesearcher] = DateTime.Now;
+                Console.WriteLine("Failed File Access Cache Entry Added " + filesearcher);
+            }
 
             return null;
         }
@@ -509,20 +515,26 @@ namespace OpenPanoramaLib
             // C:\Users\David\Desktop\OS Terrain 50\terr50_cgml_gb\data\sn\sn34_OST50CONT_*.zip
             XDocument doc = null;
 
-
-            if (xdocCacheLines.ContainsKey(filesearcher))
+            //Console.WriteLine("filesearcher " + filesearcher);
+            lock (xdocCacheLines)
             {
-                // Cache hit - good
-                if (!quiet) OutputStr(".");
-                xdocCacheLines[filesearcher].lastAccess = lastAccessTicker++;
-                return xdocCacheLines[filesearcher].xdoc;
+                if (xdocCacheLines.ContainsKey(filesearcher))
+                {
+                    // Cache hit - good
+                    if (!quiet) OutputStr(".");
+                    xdocCacheLines[filesearcher].lastAccess = lastAccessTicker++;
+                    return xdocCacheLines[filesearcher].xdoc;
+                }
             }
 
-            if (BadOSGrids.Contains(filesearcher))
+            lock (BadOSGrids)
             {
-                if (!quiet) OutputStr("#");
-                //Console.WriteLine("GetOSVectorData Bad GridRef " + filesearcher);
-                return null;
+                if (BadOSGrids.Contains(filesearcher))
+                {
+                    if (!quiet) OutputStr("#");
+                    //Console.WriteLine("GetOSVectorData Bad GridRef " + filesearcher);
+                    return null;
+                }
             }
 
             if (!quiet) OutputStr(" @ " + gridy);
@@ -577,29 +589,23 @@ namespace OpenPanoramaLib
                                             }
                                             if (oldest != null)
                                             {
-                                                lock (xdocCacheLines)
+                                                if (xdocCacheLines.ContainsKey(oldest))
                                                 {
-                                                    if (xdocCacheLines.ContainsKey(oldest))
-                                                    {
-                                                        xdocCacheLines.Remove(oldest);
-                                                    }
+                                                    xdocCacheLines.Remove(oldest);
                                                 }
                                                 
                                                 //Console.WriteLine("Evicted Cache Item " + oldest + " Time " + oldestTime);
                                                 Console.Write(" -");
-                                                GeneralUtilClasses.RunGC();
+                                                //GeneralUtilClasses.RunGC();
                                             }
                                         }
 
                                         XDocCacheLine alin = new XDocCacheLine();
                                         alin.lastAccess = lastAccessTicker++;
                                         alin.xdoc = doc;
-                                        lock (xdocCacheLines)
+                                        if (!xdocCacheLines.ContainsKey(filesearcher))
                                         {
-                                            if (!xdocCacheLines.ContainsKey(filesearcher))
-                                            {
-                                                xdocCacheLines.Add(filesearcher, alin);
-                                            }
+                                            xdocCacheLines.Add(filesearcher, alin);
                                         }
                                         //Console.WriteLine("Added Cache Item " + filesearcher + " Time " + alin.lastAccess);
                                         if (!quiet) OutputStr(" +");
@@ -976,14 +982,16 @@ namespace OpenPanoramaLib
             // LIDAR case
             if (LIDAR)
             {
-               
                 ProjCoordinate ll = new ProjCoordinate(lon, lat);
                 ProjCoordinate ne = new ProjCoordinate();
+
+                //float latitude = 0;
+                //float longitude = 0;
 
                 rjParams.FromLLtrans.Transform(ll, ne);
                 if (ne != null)
                 {
-                    double z = LidarBlockReader.GetHeight(minecraft, ne.X, ne.Y, true, eCountry, rjParams);
+                    double z = LidarBlockReader.GetHeight(minecraft, ne.X, ne.Y, true, eCountry, rjParams); //, ref latitude, ref longitude);
                     if (z != LidarBlock.NODATA_const ) // && z != LidarBlock.NODATA2_const)
                     {
                         return z;

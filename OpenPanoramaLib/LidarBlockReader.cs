@@ -197,30 +197,40 @@ namespace OpenPanoramaLib
 
         public static void CacheLidarFileEvictOldest()
         {
-            if (cachelines.Count > maxlines)
+            Console.WriteLine("CacheLidarFileEvictOldest" );
+
+            lock (cachelines)
             {
-                ulong oldesttick = 0xffffffff;
-                int oldest = -1;
-                bool found = false;
-                try
+                if (cachelines.Count > maxlines)
                 {
-                    foreach (int key in cachelines.Keys)
+                    ulong oldesttick = ulong.MaxValue;
+                    int oldest = -1;
+                    bool found = false;
+                    try
                     {
-                        if (cachelines[key].lastAccess < oldesttick)
+                        foreach (int key in cachelines.Keys)
                         {
-                            oldesttick = cachelines[key].lastAccess;
-                            oldest = key;
-                            found = true;
+                            if (cachelines[key].lastAccess < oldesttick)
+                            {
+                                oldesttick = cachelines[key].lastAccess;
+                                oldest = key;
+                                found = true;
+                            }
+                        }
+                        if (found)
+                        {
+                            Console.WriteLine("CacheLidarFileEvictOldest Found " + oldest);
+                            CacheLidarFileEvict(oldest);
+                        }
+                        else
+                        {
+                            Console.WriteLine("CacheLidarFileEvictOldest *** NOTHING Found ***");
                         }
                     }
-                    if (found)
+                    catch (Exception ex)
                     {
-                        CacheLidarFileEvict(oldest);
+                        Console.WriteLine("CacheLidarFileEvictOldest Failed " + oldest + " Exception " + ex.Message + " " + ex.StackTrace);
                     }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("CacheLidarFileEvictOldest Failed " + oldest + " Exception " + ex.Message + " " + ex.StackTrace);
                 }
             }
         }
@@ -244,6 +254,7 @@ namespace OpenPanoramaLib
 
         public static void CacheLidarFileEvict(int evictLine)
         {
+            Console.WriteLine("CacheLidarFileEvict " + evictLine);
             if (cachelines.ContainsKey(evictLine))
             {
                 // Do we need to flush this LIDAR Cache line to disk?
@@ -251,7 +262,14 @@ namespace OpenPanoramaLib
                 {
                     SaveFileCache(cachelines[evictLine].asc.filename, cachelines[evictLine].asc, cachelines[evictLine].asc.unset_points);
                 }
-                cachelines.Remove(evictLine);
+                if (cachelines.Remove(evictLine))
+                {
+                    Console.WriteLine("CacheLidarFileEvict " + evictLine + " Removed from cache");
+                }
+                else
+                {
+                    Console.WriteLine("CacheLidarFileEvict " + evictLine + " Failed to remove from cache");
+                }
             }
             else
             {
@@ -262,13 +280,10 @@ namespace OpenPanoramaLib
 
         public static LidarBlock GetCachedASC(int lookup)
         {
-            lock (cachelines)
+            if (cachelines.TryGetValue(lookup, out var value))
             {
-                if (cachelines.ContainsKey(lookup))
-                {
-                    cachelines[lookup].lastAccess = lastAccessTicker++;
-                    return cachelines[lookup].asc;
-                }
+                value.lastAccess = lastAccessTicker++;
+                return value.asc;
             }
             return null;
         }
@@ -2194,7 +2209,7 @@ namespace OpenPanoramaLib
         }
 
 
-        public static double GetHeight(bool stepped, double xll, double yll, bool infillandcache, countryEnum eCountry, RunJobParams rjParams)
+        public static double GetHeight(bool stepped, double xll, double yll, bool infillandcache, countryEnum eCountry, RunJobParams rjParams ) //, ref float latitude, ref float longitude)
         {
             double xll2 = xll;
             double yll2 = yll;
@@ -2211,6 +2226,9 @@ namespace OpenPanoramaLib
 
             if (ixll >= 0 && ixll < asc.ncols && iyll >= 0 && iyll < asc.nrows)
             {
+                //latitude = asc.latitudes[iyll][ixll];
+                //longitude = asc.longitudes[iyll][ixll];
+
                 // Get the height for the lat lon... 
                 return asc.values[iyll][ixll];
             }
@@ -2292,12 +2310,20 @@ namespace OpenPanoramaLib
                         asc.NODATA_value = reader.ReadInt32();
 
                         asc.values = new float[asc.nrows][];
+                        //asc.latitudes = new float[asc.nrows][];
+                        //asc.longitudes = new float[asc.nrows][];
+
                         for (int y = 0; y < asc.values.Length; y++)
                         {
                             asc.values[y] = new float[asc.ncols];
+                            //asc.latitudes[y] = new float[asc.nrows];
+                            //asc.longitudes[y] = new float[asc.nrows];
+
                             for (int x = 0; x < asc.values[y].Length; x++)
                             {
                                 asc.values[y][x] = reader.ReadSingle();
+                                //asc.latitudes[y][x] = asc.NODATA_value;
+                                //asc.longitudes[y][x] = asc.NODATA_value;
                             }
                         }
 
@@ -2463,6 +2489,26 @@ namespace OpenPanoramaLib
 
 
 
+        //public static void GetLLforBlock(LidarBlock asc, countryEnum eCountry, RunJobParams rjParams)
+        //{
+        //    for (int x = 0; x < asc.ncols; x++)
+        //    {
+        //        for (int y = 0; y < asc.nrows; y++)
+        //        {
+        //            double n = asc.yllcorner + asc.cellsize * y;
+        //            double e = asc.xllcorner + asc.cellsize * x;
+        //            ProjCoordinate ne = new ProjCoordinate(e, n);
+        //            ProjCoordinate ll = new ProjCoordinate();
+        //            rjParams.ToLLTrans.Transform(ne, ll);
+
+        //            //asc.latitudes[y][x] = (float)ll.Y;
+        //            //asc.longitudes[y][x] = (float)ll.X;
+        //        }
+        //    }
+        //    Console.WriteLine("GetLLforBlock Completed");
+        //}
+
+
         public static LidarBlock ProcessZIPs(bool stepped, int xllcorner, int yllcorner, bool infillandcache, countryEnum eCountry, RunJobParams rjParams)
         {
             LidarBlock ascComposite = GetCachedASC(xllcorner, yllcorner, (int)LidarBlockReader.GetLidarSiz());
@@ -2485,6 +2531,7 @@ namespace OpenPanoramaLib
                 //ascComposite = ReadFileCache(binASC);
                 if (ascComposite != null)
                 {
+                    //GetLLforBlock(ascComposite, eCountry, rjParams);
                     return ascComposite;
                 }
             }
@@ -2517,6 +2564,8 @@ namespace OpenPanoramaLib
                     SaveFileCache(binASC, ascComposite, ascComposite.unset_points);
                 }
             }
+
+            //GetLLforBlock(ascComposite, eCountry, rjParams);
 
             return ascComposite;
         }

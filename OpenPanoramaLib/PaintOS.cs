@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Contracts;
+
 //using System.Drawing;
 //using System.Drawing;
 //using System.Drawing;
@@ -13,14 +15,23 @@ using PanaGraph;
 
 namespace OpenPanoramaLib
 {
+    public class CrackOS
+    {
+        public int[] CrackedHeights;
+        public int[][] CrackedXs;
+        public int[][] CrackedYs;
+        public int CrackedCountourLength = 0;
+    }
+
+
     public class PaintOS
     {
-        int[] CrackedHeights;
-        int[][] CrackedXs;
-        int[][] CrackedYs;
-        int CrackedCountourLength = 0;
+        //int[] CrackedHeights;
+        //int[][] CrackedXs;
+        //int[][] CrackedYs;
+        //int CrackedCountourLength = 0;
 
-        public void CrackOSContours(XDocument xdoc)
+        public void CrackOSContours(XDocument xdoc, CrackOS cracker)
         {
             XNamespace xsiNameSpace = "http://www.w3.org/2001/XMLSchema-instance";
             XNamespace osNameSpace = "http://namespaces.ordnancesurvey.co.uk/elevation/contours/v1.0";
@@ -33,11 +44,11 @@ namespace OpenPanoramaLib
             XElement[] contours = allContourLines.ToArray();
             XElement[] seacontours = allSeaContourLines.ToArray();
 
-            CrackedCountourLength = contours.Length;
+            cracker.CrackedCountourLength = contours.Length;
 
-            CrackedHeights = new int[contours.Length + seacontours.Length];
-            CrackedXs = new int[contours.Length + seacontours.Length][];
-            CrackedYs = new int[contours.Length + seacontours.Length][];
+            cracker.CrackedHeights = new int[contours.Length + seacontours.Length];
+            cracker.CrackedXs = new int[contours.Length + seacontours.Length][];
+            cracker.CrackedYs = new int[contours.Length + seacontours.Length][];
 
             ContourHint chint = new ContourHint();
             chint.valid = false;
@@ -46,15 +57,15 @@ namespace OpenPanoramaLib
             for (int i = 0; i < contours.Length; i++)
             {
                 var posList = contours[i].Element(osNameSpace + "geometry").Value.ToString();
-                CrackedHeights[i] = (int)Convert.ToDouble(contours[i].Element(osNameSpace + "propertyValue").Value.ToString());
+                cracker.CrackedHeights[i] = (int)Convert.ToDouble(contours[i].Element(osNameSpace + "propertyValue").Value.ToString());
                 string[] ptStrs = posList.Split(splitter);
-                CrackedXs[i] = new int[ptStrs.Length / 2];
-                CrackedYs[i] = new int[ptStrs.Length / 2];
+                cracker.CrackedXs[i] = new int[ptStrs.Length / 2];
+                cracker.CrackedYs[i] = new int[ptStrs.Length / 2];
 
-                for (int j = 0; j < CrackedXs[i].Length; j++)
+                for (int j = 0; j < cracker.CrackedXs[i].Length; j++)
                 {
-                    CrackedXs[i][j] = (int)Convert.ToDouble(ptStrs[j * 2]);
-                    CrackedYs[i][j] = (int)Convert.ToDouble(ptStrs[j * 2 + 1]);
+                    cracker.CrackedXs[i][j] = (int)Convert.ToDouble(ptStrs[j * 2]);
+                    cracker.CrackedYs[i][j] = (int)Convert.ToDouble(ptStrs[j * 2 + 1]);
                 }
             }
 
@@ -62,15 +73,15 @@ namespace OpenPanoramaLib
             for (int i = 0; i < seacontours.Length; i++)
             {
                 var posList = seacontours[i].Element(osNameSpace + "geometry").Value.ToString();
-                CrackedHeights[i + contours.Length] = 0;
+                cracker.CrackedHeights[i + contours.Length] = 0;
                 string[] ptStrs = posList.Split(splitter);
-                CrackedXs[i + contours.Length] = new int[ptStrs.Length / 2];
-                CrackedYs[i + contours.Length] = new int[ptStrs.Length / 2];
+                cracker.CrackedXs[i + contours.Length] = new int[ptStrs.Length / 2];
+                cracker.CrackedYs[i + contours.Length] = new int[ptStrs.Length / 2];
 
-                for (int j = 0; j < CrackedXs[i + contours.Length].Length; j++)
+                for (int j = 0; j < cracker.CrackedXs[i + contours.Length].Length; j++)
                 {
-                    CrackedXs[i + contours.Length][j] = (int)Convert.ToDouble(ptStrs[j * 2]);
-                    CrackedYs[i + contours.Length][j] = (int)Convert.ToDouble(ptStrs[j * 2 + 1]);
+                    cracker.CrackedXs[i + contours.Length][j] = (int)Convert.ToDouble(ptStrs[j * 2]);
+                    cracker.CrackedYs[i + contours.Length][j] = (int)Convert.ToDouble(ptStrs[j * 2 + 1]);
                 }
             }
         }
@@ -99,33 +110,48 @@ namespace OpenPanoramaLib
             int GridSiz = 10000;
             int max_rad_squares = (int)((pi.rjParams.maxDistance + GridSiz - 1) / GridSiz);
 
-            LatLon_OsGridRef ll2 = new LatLon_OsGridRef(lat, lon, 0);
-            OsGridRef ne2 = ll.toGrid(pi.rjParams.eCountry);
 
-            for (int m = max_rad_squares; m >= 0; m--)
+            //            for (int m = max_rad_squares; m >= 0; m--)
+
+            //Parallel.For(-max_rad_squares, 1, Negm =>
             {
-                for (int x = -m; x <= m; x++)
+                //int m = -Negm;
+                //if ( m == 0)
+                //{
+                //    Console.WriteLine("m == 0");
+                //}
+                //                for (int x = -m; x <= m; x++)
+                //Parallel.For(-m, m + 1, x =>
+
+                Parallel.For(-max_rad_squares, max_rad_squares + 1, x =>
                 {
-                    for (int y = -m; y <= m; y++)
+                    //for (int y = -m; y <= m; y++)
+                    Parallel.For(-max_rad_squares, max_rad_squares + 1, y =>
                     {
-                        if (x == -m || x == m || y == -m || y == m)
+                        //if (x == -m || x == m || y == -m || y == m)
                         {
+                            LatLon_OsGridRef ll2 = new LatLon_OsGridRef(lat, lon, 0);
+                            OsGridRef ne2 = ll.toGrid(pi.rjParams.eCountry);
+
                             ne2.east = ne.east + x * GridSiz;
                             ne2.north = ne.north + y * GridSiz;
 
+                            //Console.WriteLine("Inner Loop x " + x + " y " + y);
+
                             XDocument xdoc = GetGridXDoc(ne2);
+                            CrackOS cracker = new CrackOS();
                             if (xdoc != null)
                             {
                                 if (pi.rjParams.drwContours)
                                 {
-                                    DrawContours(pi, profGraph, xdoc, lat, lon, hght, eCountry);
-                                    pi.UpdateWorkInProgress();
+                                    DrawContours(pi, profGraph, xdoc, cracker, lat, lon, hght, eCountry);
+                                    //pi.UpdateWorkInProgress();
                                 }
 
                                 if (pi.rjParams.drwContours)
                                 {
-                                    DrawSpotHeights(pi, profGraph, xdoc, lat, lon, hght, eCountry);
-                                    pi.UpdateWorkInProgress();
+                                    DrawSpotHeights(pi, profGraph, xdoc, cracker, lat, lon, hght, eCountry);
+                                    //pi.UpdateWorkInProgress();
                                 }
 
                                 if (pi.rjParams.drwSpots)
@@ -133,18 +159,22 @@ namespace OpenPanoramaLib
                                     DrawSpotHeightLabels(pi, profGraph, xdoc, lat, lon, hght, eCountry);
                                 }
                             }
+                            else
+                            {
+                                //Console.WriteLine("Null OS Map Grid");
+                            }
                         }
-                    }
-                }
+                    });
+                });
             }
 
             profGraph.me.Flush();
         }
 
 
-        public void DrawContours(PaintImage pi, Graphics profGraph, XDocument xdoc, double lat, double lon, double hght, countryEnum eCountry)
+        public void DrawContours(PaintImage pi, Graphics profGraph, XDocument xdoc, CrackOS cracker, double lat, double lon, double hght, countryEnum eCountry)
         {
-            CrackOSContours(xdoc);
+            CrackOSContours(xdoc, cracker);
 
             //XNamespace xsiNameSpace = "http://www.w3.org/2001/XMLSchema-instance";
             XNamespace osNameSpace = "http://namespaces.ordnancesurvey.co.uk/elevation/contours/v1.0";
@@ -217,29 +247,29 @@ namespace OpenPanoramaLib
             chint.valid = false;
 
 
-            for (int hi = 0; hi < CrackedHeights.Length; hi++)
+            for (int hi = 0; hi < cracker.CrackedHeights.Length; hi++)
             {
                 //string infostuff = "";
 
-                double z = CrackedHeights[hi];
+                double z = cracker.CrackedHeights[hi];
 
                 // If this is sea then we have already drawn it so skip - don't draw it again...
-                if (hi >= CrackedCountourLength)
+                if (hi >= cracker.CrackedCountourLength)
                 {
                     continue;
                 }
 
                 chint.valid = false;
 
-                for (int i = 0; i < CrackedXs[hi].Length; i += 1)
+                for (int i = 0; i < cracker.CrackedXs[hi].Length; i += 1)
                 {
                     int nearest_X = 0;
                     int nearest_y = 0;
                     int nearest_z = 0;
 
 
-                    double x = CrackedXs[hi][i];
-                    double y = CrackedYs[hi][i];
+                    double x = cracker.CrackedXs[hi][i];
+                    double y = cracker.CrackedYs[hi][i];
 
                     OsGridRef osgr = new OsGridRef(x, y);
                     var ll = osgr.toLatLon(eCountry);
@@ -266,7 +296,7 @@ namespace OpenPanoramaLib
                     if (ElevationInt > 0 && distance >= pi.rjParams.minDistance && drawMe)
                     {
                         double min_dist = 0;
-                        bool nearest = GetNearestLowerPoint(CrackedHeights, CrackedXs, CrackedYs, CrackedHeights[hi], CrackedXs[hi][i], CrackedYs[hi][i], ref nearest_X, ref nearest_y, ref nearest_z, ref min_dist, chint);
+                        bool nearest = GetNearestLowerPoint(cracker.CrackedHeights, cracker.CrackedXs, cracker.CrackedYs, cracker.CrackedHeights[hi], cracker.CrackedXs[hi][i], cracker.CrackedYs[hi][i], ref nearest_X, ref nearest_y, ref nearest_z, ref min_dist, chint);
                         if (nearest)
                         {
                             OsGridRef osgr2 = new OsGridRef(nearest_X, nearest_y);
@@ -281,7 +311,7 @@ namespace OpenPanoramaLib
                             int Angle2Int = (int)(Angle2 * pi.rjParams.pixels);
                             int Elevation2Int = (int)(Elevation2 * pi.rjParams.pixels + pi.rjParams.pixels * pi.rjParams.negativeRange);
 
-                            Gradient = min_dist / (CrackedHeights[hi] - nearest_z);
+                            Gradient = min_dist / (cracker.CrackedHeights[hi] - nearest_z);
                             if (distance >= pi.rjParams.minDistance && distance2 >= pi.rjParams.minDistance && !pi.rjParams.proximalInterpolation)
                             {
                                 hv.setHVContext(HorizonVector.HorizonSource.OSContourDiagonal, Azimuth, Elevation, ll.lat, ll.lon, distance, z, Angle2, Elevation2, ll2.lat, ll2.lon, distance2, nearest_z);
@@ -446,7 +476,171 @@ namespace OpenPanoramaLib
 
 
 
-        public void DrawSpotHeights(PaintImage pi, Graphics profGraph, XDocument xdoc, double lat, double lon, double hght, countryEnum eCountry)
+
+
+        public void CreateNewCSV(List<SunMoonRunJob> theJobs, countryEnum eCountry, string csvFile)
+        {
+            StreamWriter tw = File.CreateText(csvFile);
+            tw.WriteLine("\"URL,C,54\",\"NAME,C,80\",\"TYPEID,N,9,0\",\"TYPE,C,60\",\"MAP_REF,C,9\",\"LONGITUDE,N,9,6\",\"LATITUDE,N,9,6\",\"COUNTY,C,35\",\"ACCURACY,N,9,0\",\"CONDITION,N,9,0\",\"AMBIENCE,N,9,0\",\"ACCESS,N,9,0\",\"IMAGE,C,9\",\"COLOUR,C,9\"");
+
+            StreamWriter gpxtw = File.CreateText(csvFile.Replace(".csv", ".gpx"));
+            gpxtw.WriteLine("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>");
+            gpxtw.WriteLine("<gpx>");
+
+            gpxtw.WriteLine("<metadata>");
+            gpxtw.WriteLine("</metadata>");
+
+
+            
+            foreach (SunMoonRunJob job in theJobs)
+            {
+                if (job.name.Contains("ill-crag"))
+                {
+                    string ssss = "";
+                }
+                double lat = job.lat;
+                double lon = job.lon;
+                double hght = -9999;
+                if (RunJobParams.accuracyAsHeight && job.accuracy > 0)
+                {
+                    hght = job.accuracy;
+                }
+                else
+                {
+                    hght = ZipMapDataHandler.GetHeightAtLatLon( false, false, lat, lon, eCountry, job.rjParams, true);
+                }
+
+                string symbol = "star";
+
+                gpxtw.WriteLine("<!--Centre Waypoint " + lat + " " + lon + "-->");
+                gpxtw.WriteLine("<wpt lat=\"" + lat + "\" lon=\"" + lon + "\">");
+                gpxtw.WriteLine("<name>" + job.name + " lat/lon " + lat + "," + lon + "</name>");
+                gpxtw.WriteLine("<symbol>" + symbol + "</symbol>");
+                gpxtw.WriteLine("</wpt>");
+
+
+                LatLon_OsGridRef ll = new LatLon_OsGridRef(lat, lon, 0);
+                OsGridRef ne = ll.toGrid(eCountry);
+                string GridRef = ne.toString().Replace(" ", "");
+                XDocument xdoc = GetGridXDoc(ne);
+
+                if (xdoc != null)
+                {
+                    double max_height_delta = 5;
+                    double max_distance_delta = 150;
+                    double nearest_latitude = -9999;
+                    double nearest_longitude = -9999;
+                    double nearest_height = -9999;
+
+                    bool found = FindNearSpotHeight(xdoc, lat, lon, hght, eCountry, max_height_delta, max_distance_delta, ref nearest_latitude, ref nearest_longitude, ref nearest_height);
+                    if (found)
+                    {
+                        job.lat = nearest_latitude;
+                        job.lon = nearest_longitude;
+                        job.accuracy = (int)nearest_height;
+
+                        LatLon_OsGridRef newll = new LatLon_OsGridRef(nearest_latitude, nearest_longitude, 0);
+                        OsGridRef newne = newll.toGrid(eCountry);
+                        string newGridRef = newne.toString().Replace(" ", "");
+                        job.mapref = newGridRef;
+
+                        symbol = "cross";
+
+                        gpxtw.WriteLine("<!--Centre Waypoint " + nearest_latitude + " " + nearest_longitude + "-->");
+                        gpxtw.WriteLine("<wpt lat=\"" + nearest_latitude + "\" lon=\"" + nearest_longitude + "\">");
+                        gpxtw.WriteLine("<name>" + job.name + " lat/lon " + nearest_latitude + "," + nearest_longitude + "</name>");
+                        gpxtw.WriteLine("<symbol>" + symbol + "</symbol>");
+                        gpxtw.WriteLine("</wpt>");
+                    }
+
+                }
+                tw.WriteLine("\"" + job.url + "\",\"" + job.name + "\"," + job.typeid + ",\"" + job.typestr + "\",\"" + job.mapref + "\"," +
+                    job.lon.ToString("0.000000") + "," +
+                    job.lat.ToString("0.000000") + ",\"" +
+                    job.county + "\"," +
+                    job.accuracy + "," +
+                    job.condition + "," +
+                    job.ambience + "," +
+                    job.access + ",\"" +
+                    job.image + "\",\"" +
+                    job.colour + "\"");
+            }
+
+
+            gpxtw.WriteLine("</gpx>");
+
+            tw.Close();
+            gpxtw.Close();
+        }
+
+
+        public bool FindNearSpotHeight( XDocument xdoc, double lat, double lon, double hght, countryEnum eCountry, double max_height_delta, double max_distance_delta, ref double nearest_latitude, ref double nearest_longitude, ref double nearest_height)
+        {
+            XNamespace xsiNameSpace = "http://www.w3.org/2001/XMLSchema-instance";
+            XNamespace osNameSpace = "http://namespaces.ordnancesurvey.co.uk/elevation/contours/v1.0";
+            XNamespace gmlNameSpace = "http://www.opengis.net/gml/3.2";
+            char[] splitter = { ' ' };
+
+            var allSpotHeights = xdoc.Descendants(osNameSpace + "SpotHeight");
+
+            // OGBLatLng ll;
+            LatLon_OsGridRef ll;
+
+
+            nearest_latitude = -999;
+            nearest_longitude = -999;
+            nearest_height = -9999;
+            bool found_near = false;
+            //double prev_height = -9999;
+
+            foreach (XElement spot in allSpotHeights)
+            {
+                var loc = spot.Element(osNameSpace + "geometry").Value.ToString();
+                string h = spot.Element(osNameSpace + "propertyValue").Value.ToString();
+
+                string[] ptStrs = loc.Split(splitter);
+                double x = Convert.ToDouble(ptStrs[0]);
+                double y = Convert.ToDouble(ptStrs[1]);
+                double z = Convert.ToDouble(h);
+
+                OsGridRef osgr = new OsGridRef(x, y);
+                ll = osgr.toLatLon(eCountry);
+
+                //double Angle = LatLonConversions.bearing(lat, lon, ll.lat, ll.lon) * 180 / Math.PI;
+                double distance_delta = LatLonConversions.distHaversine(lat, lon, ll.lat, ll.lon);
+                double height_delta = Math.Abs(z - hght);
+
+
+
+                // Have we found a nearby spot height?
+                if (distance_delta < max_distance_delta && height_delta < max_height_delta && z >= nearest_height)
+                {
+                    nearest_latitude = ll.latitude;
+                    nearest_longitude = ll.longitude;
+                    nearest_height = z;
+
+                    // max_distance_delta = distance_delta;
+                    //prev_height = z;
+
+                    found_near = true;
+                }
+                else
+                {
+                    if (distance_delta < max_distance_delta * 2 && height_delta < max_height_delta * 2)
+                    {
+                        string sshsh = "";
+                    }
+                }
+            }
+
+            return found_near;
+        }
+
+
+
+
+
+        public void DrawSpotHeights(PaintImage pi, Graphics profGraph, XDocument xdoc, CrackOS cracker, double lat, double lon, double hght, countryEnum eCountry)
         {
             XNamespace xsiNameSpace = "http://www.w3.org/2001/XMLSchema-instance";
             XNamespace osNameSpace = "http://namespaces.ordnancesurvey.co.uk/elevation/contours/v1.0";
@@ -520,7 +714,7 @@ namespace OpenPanoramaLib
                         {
                             double min_dist = 0;
                             int zint = (((int)z) / 10) * 10 + 10;
-                            bool nearest = GetNearestLowerPoint(CrackedHeights, CrackedXs, CrackedYs, zint, (int)x, (int)y, ref nearest_X, ref nearest_y, ref nearest_z, ref min_dist, chint);
+                            bool nearest = GetNearestLowerPoint(cracker.CrackedHeights, cracker.CrackedXs, cracker.CrackedYs, zint, (int)x, (int)y, ref nearest_X, ref nearest_y, ref nearest_z, ref min_dist, chint);
                             if (nearest)
                             {
                                 OsGridRef osgr2 = new OsGridRef(nearest_X, nearest_y);
@@ -550,6 +744,86 @@ namespace OpenPanoramaLib
         }
 
 
+
+        static public void DrawSpotHeightLabel(string name, PaintImage pi, Pen pn, SolidBrush txtbrsh, Graphics profGraph, double lat, double lon, double hght, double lat2, double lon2, double hght2)
+        {
+            double Angle = LatLonConversions.bearing(lat, lon, lat2, lon2) * 180 / Math.PI;
+            double distance = LatLonConversions.distHaversine(lat, lon, lat2, lon2);
+
+            double dip = PaintImage.CalculateDip(distance);
+            double Elevation = Math.Atan((hght2 - hght - dip) / distance) * 180 / Math.PI;
+            int AnglePixels = (int)(Angle * pi.rjParams.pixels);
+
+            int ElevationInt = (int)(Elevation * pi.rjParams.pixels + pi.rjParams.pixels * pi.rjParams.negativeRange);
+
+
+            // Can we see the spot or not?
+            if (ElevationInt > 0 &&
+                AnglePixels > 0 && AnglePixels < pi.ZBuffer.Count() &&
+                ElevationInt < pi.ZBuffer[0].Count())
+            {
+                int SpotSiz = 5;
+
+                profGraph.DrawLine(pn, (float)(AnglePixels - SpotSiz), (float)(pi.lowest_elevation_height - ElevationInt), (float)(AnglePixels + SpotSiz), (float)(pi.lowest_elevation_height - ElevationInt));
+                profGraph.DrawLine(pn, (float)AnglePixels, (float)((pi.lowest_elevation_height - ElevationInt) - SpotSiz), (float)AnglePixels, (float)((pi.lowest_elevation_height - ElevationInt) + SpotSiz));
+
+                // Add txt for spot heights above 1 degrees.
+                //if (pi.rjParams.drawLocations)
+                //{
+                string val = "";
+                string nameval = "";
+                if (name != null && name.Length > 0)
+                { 
+                    nameval += name + " " + (int)hght2;
+                }
+                nameval = nameval.Substring(0, Math.Min(20, nameval.Length));
+
+                val += lat2.ToString("0.00000") + ", " + lon2.ToString("0.00000");
+
+                StringFormat sf = new StringFormat();
+                sf.LineAlignment = StringAlignment.Near;
+                sf.Alignment = StringAlignment.Center;
+
+                int txtwidth = (int)(pi.rjParams.pixels * 3.5); // This should fit in about 3.5 degree of width...
+
+
+                int txtheight = (int) (48.0 * pi.rjParams.pixels / 120);
+                int yy = (int)(pi.lowest_elevation_height - ElevationInt - txtheight*2 - 2 * SpotSiz);
+                int xx = (int)(AnglePixels - txtwidth / 2);
+                int start_yy = yy;
+
+                // Make sure the label is visible.
+                if (xx < 0) xx = 0;
+                if (xx + txtwidth >= pi.ImageRawWidth) xx = pi.ImageRawWidth - txtwidth;
+
+                for (int lx = 0; lx < txtwidth; lx++)
+                {
+                    if (pi.labelStack[xx + lx] - 2 * txtheight <= yy)
+                    {
+                        yy = pi.labelStack[xx + lx] - 2 * txtheight - 1;
+                    }
+                }
+
+                if (yy > pi.rjParams.pixels * 2)
+                {
+                    for (int lx = 0; lx < txtwidth; lx++)
+                    {
+                        pi.labelStack[xx + lx] = yy;
+                    }
+
+                    profGraph.DrawLine(pn, (float)(AnglePixels), (float)(pi.lowest_elevation_height - ElevationInt), (float)(AnglePixels), (float)(yy + 2 * txtheight));
+
+                    Rectangle rct = new Rectangle(xx, yy + txtheight, txtwidth, txtheight + 1);
+                    profGraph.DrawString(val, new Font(FontFamily.GenericSansSerif, txtheight, FontStyle.Regular), txtbrsh, rct, sf);
+
+                    rct = new Rectangle(xx, yy , txtwidth, txtheight + 1);
+                    profGraph.DrawString(nameval, new Font(FontFamily.GenericSansSerif, txtheight, FontStyle.Regular), txtbrsh, rct, sf);
+                }
+                //}
+            }
+        }
+
+
         public void DrawSpotHeightLabels(PaintImage pi, Graphics profGraph, XDocument xdoc, double lat, double lon, double hght, countryEnum eCountry)
         {
             XNamespace xsiNameSpace = "http://www.w3.org/2001/XMLSchema-instance";
@@ -573,8 +847,6 @@ namespace OpenPanoramaLib
                 poly[i] = new PointF();
             }
 
-            //ContourHint chint = new ContourHint();
-            //chint.valid = false;
 
             HorizonVector hv = new HorizonVector();
 
@@ -591,69 +863,8 @@ namespace OpenPanoramaLib
                 OsGridRef osgr = new OsGridRef(x, y);
                 ll = osgr.toLatLon(eCountry);
 
-                double Angle = LatLonConversions.bearing(lat, lon, ll.lat, ll.lon) * 180 / Math.PI;
-                double distance = LatLonConversions.distHaversine(lat, lon, ll.lat, ll.lon);
 
-                double dip = PaintImage.CalculateDip(distance);
-                double Elevation = Math.Atan((z - hght - dip) / distance) * 180 / Math.PI;
-                int AnglePixels = (int) ( Angle * pi.rjParams.pixels );
-
-                int ElevationInt = (int)(Elevation * pi.rjParams.pixels + pi.rjParams.pixels * pi.rjParams.negativeRange);
-
-                // Can we see the spot or not?
-                if (ElevationInt > 0 &&
-                    AnglePixels > 0 && AnglePixels < pi.ZBuffer.Count() &&
-                    ElevationInt < pi.ZBuffer[0].Count() &&
-                    pi.ZBuffer[(int)Angle][(int)ElevationInt] > distance)
-                {
-                    //chint.valid = false;
-
-                    int SpotSiz = 5;
-
-                    profGraph.DrawLine(pn, (float)(AnglePixels - SpotSiz), (float)(pi.lowest_elevation_height - ElevationInt), (float)(AnglePixels + SpotSiz), (float)(pi.lowest_elevation_height - ElevationInt));
-                    profGraph.DrawLine(pn, (float)AnglePixels, (float)((pi.lowest_elevation_height - ElevationInt) - SpotSiz), (float)AnglePixels, (float)((pi.lowest_elevation_height - ElevationInt) + SpotSiz));
-
-                    // Add txt for spot heights above 1 degrees.
-                    if (Elevation >= 1 && pi.rjParams.drawLocations)
-                    {
-                        string val = (int) z + " " + ll.lat.ToString("0.00000") + ", " + ll.lon.ToString("0.00000");
-
-                        StringFormat sf = new StringFormat();
-                        sf.LineAlignment = StringAlignment.Near;
-                        sf.Alignment = StringAlignment.Center;
-
-                        int txtwidth = (int)pi.rjParams.pixels; // This should fit in about 1 degree of width...
-
-
-                        int txtheight = 12;
-                        int yy = (int)(pi.lowest_elevation_height - ElevationInt - txtheight - SpotSiz);
-                        int xx = (int)(AnglePixels - txtwidth / 2);
-                        int start_yy = yy;
-
-                        // Make sure the label is visible.
-                        if (xx < 0) xx = 0;
-                        if (xx + txtwidth >= pi.ImageRawWidth) xx = pi.ImageRawWidth - txtwidth;
-
-                        for (int lx = 0; lx < txtwidth; lx++)
-                        {
-                            if (pi.labelStack[xx + lx] - txtheight <= yy)
-                            {
-                                yy = pi.labelStack[xx + lx] - txtheight - 1;
-                            }
-                        }
-
-                        if (yy > start_yy - pi.rjParams.pixels)
-                        {
-                            for (int lx = 0; lx < txtwidth; lx++)
-                            {
-                                pi.labelStack[xx + lx] = yy;
-                            }
-
-                            Rectangle rct = new Rectangle(xx, yy, txtwidth, txtheight + 1);
-                            profGraph.DrawString(val, new Font(FontFamily.GenericSansSerif, txtheight, FontStyle.Regular), txtbrsh, rct, sf);
-                        }
-                    }
-                }
+                DrawSpotHeightLabel("", pi, pn, txtbrsh, profGraph, lat, lon, hght, ll.lat, ll.lon, z);
             }
         }
     }

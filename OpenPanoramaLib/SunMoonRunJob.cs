@@ -22,8 +22,8 @@ namespace OpenPanoramaLib
         public double lat;
         public double lon;
         public string county;
-        public int accuracy;
-        public int condition;
+        public double accuracy;
+        public string condition;
         public int ambience;
         public int access;
         public string image;
@@ -33,7 +33,7 @@ namespace OpenPanoramaLib
 
         public DateTime startTime;
 
-        public SunMoonRunJob(string theUrl, string theName, int theTypeID, string theTypeStr, string theMapref, double theLat, double theLon, string theCounty, int theAccuracy, int theCondition, int theAmbience, int theAccess, string theImage, string theColour, RunJobParams rjPs)
+        public SunMoonRunJob(string theUrl, string theName, int theTypeID, string theTypeStr, string theMapref, double theLat, double theLon, string theCounty, double theAccuracy, string theCondition, int theAmbience, int theAccess, string theImage, string theColour, RunJobParams rjPs)
         {
             url = theUrl;
             name = theName;

@@ -118,7 +118,7 @@ Set Flags=%Flags% -grid
 
 
 
-Rem SPecial case handling for Turkey site types.
+Rem Special case handling for Turkey site types.
 rem IF X%CC%X==XtrX Set Flags=%Flags% -SiteTypes "Stone Circle,Ring Cairn,Standing Stone (Menhir),Standing Stones,Stone Row / Alignment,Henge,Multiple Stone Rows / Avenue,Viewpoint,Ancient Temple,Passage Grave,Court Tomb,Portal Tomb,Chambered Tomb,Wedge Tomb,Chambered Cairn,Clava Cairn,Burial Chamber or Dolmen,Timber Circle,Cursus,Causewayed Enclosure,Long Barrow,Ancient Palace"
 
 

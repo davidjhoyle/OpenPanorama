@@ -71,11 +71,13 @@ namespace OpenPanoramaLib
         public string description = null;
         public string[] csvBulkFiles = null;
         public int numThreads = 1;
+        public int jobThreads = 6;
         public string dumpHeights = null;
         public string dumpMultipleHeights = null;
         public string dumpLIDAR = null;
         public bool LIDAROptim = false;
         public int maxJobs = 9999999;
+        public int totalJobs = 9999999;
         public bool proximalInterpolation = false;
         public double observerHeight = 1.5;
         public string[] siteTypes = new string[] { "Stone Circle", "Ring Cairn", "Standing Stone (Menhir)", "Standing Stones", "Stone Row / Alignment", "Henge", "Multiple Stone Rows / Avenue", "Timber Circle", "Viewpoint" };
@@ -84,6 +86,7 @@ namespace OpenPanoramaLib
         public string imageFileExtension = ".png";
         public string viewGPSURL = "https://gpsvisualizer.com/atlas/map?url=";
         public string viewImageURL = "https://www.standingstones.org/viewer.html?name=";
+        public string viewImageSrc = "Information from the Megalithic Portal";
         public string megpURL = "https://www.megalithic.co.uk/article.php?sid=";
         public string standStonesHost = "www.standingstones.org";
         public string updateJPG = "wip.jpg";
@@ -126,7 +129,14 @@ namespace OpenPanoramaLib
 
         public ICoordinateTransform FromLLtrans = null;
         public ICoordinateTransform ToLLTrans = null;
+        public bool allSiteTypes = false;
+        public bool paintHeights = false;
+        public string CreateNewCSV = null;
+        public string conditionFilter = null;
 
+
+
+        public static bool accuracyAsHeight = false;
 
         //public RunJobParams()
         //{
@@ -148,10 +158,13 @@ namespace OpenPanoramaLib
                     bool found = true;
                     param = args[i];
 
+                    //Console.WriteLine("Arg[" + i + "] = " + args[i]);
+
                     switch (args[i])
                     {
                         case "-drawJobs":
                             drwRJs = true;
+                            drawLocations = true;
                             break;
 
                         case "-lidar":
@@ -350,9 +363,11 @@ namespace OpenPanoramaLib
                         case "-Skim":
                             Skim = true;
                             break;
+
                         case "-SkimCSV":
                             SkimCSV = true;
                             break;
+
                         case "-SkimJSON":
                             SkimJSON = true;
                             break;
@@ -363,6 +378,18 @@ namespace OpenPanoramaLib
 
                         case "-CacheClean":
                             ZipMapDataHandler.SetAggressiveCacheClean(true);
+                            break;
+
+                        case "-NoCountyTypeInFilename":
+                            PaintImage.SetCountyTypeInFilename(false);
+                            break;
+
+                        case "-AllSiteTypes":
+                            allSiteTypes = true;
+                            break;
+
+                        case "-PaintHeights":
+                            paintHeights = true;
                             break;
 
                         default:
@@ -505,6 +532,10 @@ namespace OpenPanoramaLib
                                 observerHeight = Convert.ToDouble(args[++i]);
                                 break;
 
+                            case "-AccuracyAsHeight":
+                                accuracyAsHeight = true;
+                                break;
+
                             case "-a":
                                 string[] agesstr = args[++i].Split(splitterCSV);
                                 ages = new double[agesstr.Length];
@@ -534,6 +565,20 @@ namespace OpenPanoramaLib
                                 numThreads = Convert.ToInt32(args[++i]);
                                 break;
 
+                            case "-jobThreads":
+                                jobThreads = Convert.ToInt32(args[++i]);
+
+                                // Set minimum worker and I/O completion threads
+                                ThreadPool.SetMinThreads(
+                                    workerThreads: jobThreads,
+                                    completionPortThreads: jobThreads);
+
+                                // Set maximum worker and I/O completion threads
+                                ThreadPool.SetMaxThreads(
+                                    workerThreads: jobThreads,
+                                    completionPortThreads: jobThreads);
+                                break;
+                                
                             case "-ColourSea":
                                 Color col = PaintImage.GetColor(args[++i]);
                                 PaintImage.ColourSea1 = col;
@@ -550,6 +595,10 @@ namespace OpenPanoramaLib
 
                             case "-ColourSky":
                                 PaintImage.ColourSky = PaintImage.GetColor(args[++i]);
+                                break;
+
+                            case "-ColourSkyTop":
+                                PaintImage.ColourSkyTop = PaintImage.GetColor(args[++i]);
                                 break;
 
                             case "-ColourBase":
@@ -668,6 +717,10 @@ namespace OpenPanoramaLib
                                 maxJobs = Convert.ToInt32(args[++i]);
                                 break;
 
+                            case "-TotalJobs":
+                                totalJobs = Convert.ToInt32(args[++i]);
+                                break;
+
                             case "-SiteTypes":
                                 siteTypes = args[++i].Split(splitterCSV);
                                 break;
@@ -690,6 +743,10 @@ namespace OpenPanoramaLib
 
                             case "-ViewImageURL":
                                 viewImageURL = args[++i];
+                                break;
+
+                            case "-ViewImageSrc":
+                                viewImageSrc = args[++i];
                                 break;
 
                             case "-MegpURL":
@@ -761,6 +818,14 @@ namespace OpenPanoramaLib
                                 break;
                             case "-minSkimAzDelta":
                                 minSkimAzDelta = Convert.ToDouble(args[++i]);
+                                break;
+
+                            case "-CreateUpdatedTops":
+                                CreateNewCSV = args[++i];
+                                break;
+
+                            case "-ConditionFilter":
+                                conditionFilter = args[++i];
                                 break;
 
                             default:
@@ -845,12 +910,14 @@ namespace OpenPanoramaLib
             description = other.description;
             csvBulkFiles = other.csvBulkFiles;
             numThreads = other.numThreads;
+            jobThreads = other.jobThreads;
             createHorizon = other.createHorizon;
             recreateHorizon = other.recreateHorizon;
             createHorizonCSV = other.createHorizonCSV;
             createPassingPoints = other.createPassingPoints;
             LIDAROptim = other.LIDAROptim;
             maxJobs = other.maxJobs;
+            totalJobs = other.totalJobs;
             proximalInterpolation = other.proximalInterpolation;
             observerHeight = other.observerHeight;
             imageFileExtension = other.imageFileExtension;
@@ -859,6 +926,7 @@ namespace OpenPanoramaLib
             blobStoreContainerExtra = other.blobStoreContainerExtra;
             viewGPSURL = other.viewGPSURL;
             viewImageURL = other.viewImageURL;
+            viewImageSrc = other.viewImageSrc;
             megpURL = other.megpURL;
             standStonesHost = other.standStonesHost;
             updateJPG = other.updateJPG;
@@ -909,6 +977,12 @@ namespace OpenPanoramaLib
 
             ToLLTrans = other.ToLLTrans;
             FromLLtrans = other.FromLLtrans;
+
+            allSiteTypes = other.allSiteTypes;
+            paintHeights = other.paintHeights;
+
+            CreateNewCSV = other.CreateNewCSV;
+            conditionFilter = other.conditionFilter;
         }
 
 

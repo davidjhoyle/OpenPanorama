@@ -16,6 +16,8 @@ namespace OpenPanoramaLib
         public double cellsize; //     1
         public int NODATA_value; // -9999
         public float[][] values;
+        //public float[][] latitudes;
+        //public float[][] longitudes;
         public int unset_points;
 
         public const int NODATA_const = -9999;
@@ -33,6 +35,8 @@ namespace OpenPanoramaLib
             cellsize = 0;
             NODATA_value = NODATA_const;
             values = null;
+            //latitudes = null;
+            //longitudes = null;
             unset_points = 0;
         }
 
@@ -47,14 +51,22 @@ namespace OpenPanoramaLib
             cellsize = 0;
             NODATA_value = NODATA_const;
             values = null;
+            //latitudes = null;
+            //longitudes = null;
 
             values = new float[nrows][];
+            //latitudes = new float[nrows][];
+            //longitudes = new float[nrows][];
             for (int y = 0; y < nrows; y++)
             {
                 values[y] = new float[ncols];
+                //latitudes[y] = new float[ncols];
+                //longitudes[y] = new float[ncols];
                 for (int x = 0; x < ncols; x++)
                 {
                     values[y][x] = NODATA_value;
+                    //latitudes[y][x] = NODATA_value;
+                    //longitudes[y][x] = NODATA_value;
                 }
             }
         }

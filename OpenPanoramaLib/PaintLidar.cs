@@ -1,35 +1,18 @@
-﻿using Proj4Net.Core;
+﻿using PanaGraph;
+using Proj4Net.Core;
 using System;
 using System.Collections.Generic;
 //using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
-
-using PanaGraph;
+using static System.Net.WebRequestMethods;
 
 
 namespace OpenPanoramaLib
 {
-    internal class PaintLidar
+    public class PaintLidar
     {
-        //// We cache the LIDAR data to save time...
-        double[][] LIDARangleMemCache = null;
-        double[][] LIDARelevationMemCache = null;
-        double[][] LIDARdistanceMemCache = null;
-        LatLon_OsGridRef[][] LIDARllCache = null;
-        ProjCoordinate[][] NewLIDARllCache = null;
-        int[] LIDARMemCacheValues = null;
-        int LIDARcacheOffset = 0;
-        bool LIDARcacheDirection = false;
-
-        static double totalLIDARCalls = 0;
-        static double totalLIDARHits = 0;
-        static double LIDARcacheHitRatio = 0;
-
-
-
         public void NewPaintLIDAR(PaintImage pi, double lat, double lon, double hght, countryEnum eCountry)
         {
             if (!pi.rjParams.drwLIDAR)
@@ -51,8 +34,6 @@ namespace OpenPanoramaLib
 
             Graphics profGraph = Graphics.FromImage(pi.myBitmap);
 
-            // Drawing Vertically First...
-            SetCacheHint(pi, lat, lon, false, eCountry);
 
             int MinDist = pi.rjParams.minDistance;
 
@@ -69,34 +50,91 @@ namespace OpenPanoramaLib
                 {
                     dy = -dy;
                 }
-                // Draw from 50m outwards...
-                for (int x = 0; x < pi.rjParams.lidarrange; x += LIDAR_CellSize)
-                {
-                    if (x % 1000 == 0)
-                    {
-                        Console.WriteLine("LIDAR Quadrant " + (quad + 1) + " Distance " + x / 1000 + "km");
-                        pi.UpdateWorkInProgress();
-                    }
 
-                    for (int y = 0; y < pi.rjParams.lidarrange; y += LIDAR_CellSize)
+
+                LidarCache myTmpCache = new LidarCache();
+
+                // Drawing Vertically First...
+                myTmpCache.SetCacheHint(pi, lat, lon, false, eCountry);
+
+
+                // We pre cache the LIDAR here on one thread...
+                for (int x = 0; x < pi.rjParams.lidarrange+1; x += 1000)
+                {
+                    for (int y = 0; y < pi.rjParams.lidarrange+1; y += 1000)
                     {
+                        //int x = 0;
                         if (x > MinDist || y > MinDist)
                         {
-                            if (!NewDrawLIDAR(pi, profGraph, ne.X, ne.Y, lat, lon, hght, (int)(ne.X + x * dx), (int)(ne.Y + y * dy), eCountry, pi.rjParams))
+                            if (!NewNewoldDrawLIDAR(pi, profGraph, ne.X, ne.Y, lat, lon, hght, (int)(ne.X + x * dx), (int)(ne.Y + y * dy), eCountry, pi.rjParams, myTmpCache))
                             {
                                 pi.rjParams.lidarrange = Math.Min(pi.rjParams.lidarrange, (int)Math.Sqrt(x * x + y * y) - 1);
                                 Console.WriteLine("Dropped LIDAR Range to " + pi.rjParams.lidarrange);
-                            };
+                            }
                         }
                     }
                 }
+
+                // Draw from 50m outwards...
+                //for (int x = 0; x < pi.rjParams.lidarrange; x += LIDAR_CellSize)
+                //{
+
+                int XLoopSize = 20;
+
+                Parallel.For(0, (int)Math.Ceiling(pi.rjParams.lidarrange / LIDAR_CellSize/ XLoopSize), xLoop =>
+                {
+                    LidarCache myCache = new LidarCache();
+                    // Drawing Vertically First...
+                    myCache.SetCacheHint(pi, lat, lon, false, eCountry);
+
+                    for (int x = xLoop * XLoopSize * LIDAR_CellSize; x < xLoop * LIDAR_CellSize * XLoopSize + XLoopSize * LIDAR_CellSize; x += LIDAR_CellSize)
+                    {
+                        if (x % 1000 == 0)
+                        {
+                            Console.WriteLine("LIDAR Quadrant " + (quad + 1) + " Distance " + x / 1000 + "km");
+                            pi.UpdateWorkInProgress();
+                        }
+
+
+                        // Round up.
+                        //int incY = (int)Math.Ceiling(pi.rjParams.lidarrange / pi.rjParams.jobThreads / LIDAR_CellSize) * LIDAR_CellSize;
+
+                        //Parallel.For(0, pi.rjParams.jobThreads, i =>
+                        //{
+                        //    for (int y = i * incY; y < (i + 1) * incY; y += LIDAR_CellSize)
+                        //    {
+                        //        if (x > MinDist || y > MinDist)
+                        //        {
+                        //            if (!NewNewoldDrawLIDAR(pi, profGraph, ne.X, ne.Y, lat, lon, hght, (int)(ne.X + x * dx), (int)(ne.Y + y * dy), eCountry, pi.rjParams))
+                        //            {
+                        //                pi.rjParams.lidarrange = Math.Min(pi.rjParams.lidarrange, (int)Math.Sqrt(x * x + y * y) - 1);
+                        //                Console.WriteLine("Dropped LIDAR Range to " + pi.rjParams.lidarrange);
+                        //            }
+                        //        }
+                        //    }
+                        //});
+
+
+                        for (int y = 0; y < pi.rjParams.lidarrange; y += LIDAR_CellSize)
+                        {
+                            if (x > MinDist || y > MinDist)
+                            {
+                                if (!NewNewoldDrawLIDAR(pi, profGraph, ne.X, ne.Y, lat, lon, hght, (int)(ne.X + x * dx), (int)(ne.Y + y * dy), eCountry, pi.rjParams, myCache))
+                                {
+                                    pi.rjParams.lidarrange = Math.Min(pi.rjParams.lidarrange, (int)Math.Sqrt(x * x + y * y) - 1);
+                                    Console.WriteLine("Dropped LIDAR Range to " + pi.rjParams.lidarrange);
+                                }
+                            }
+                        }
+                    }
+                });
             }
 
             profGraph.me.Flush();
         }
 
 
-        public bool NewDrawLIDAR(PaintImage pi, Graphics profGraph, double orgxll, double orgyll, double lat, double lon, double hght, int xll, int yll, countryEnum eCountry, RunJobParams rjParams)
+        public bool NewNewoldDrawLIDAR(PaintImage pi, Graphics profGraph, double orgxll, double orgyll, double lat, double lon, double hght, int xll, int yll, countryEnum eCountry, RunJobParams rjParams, LidarCache myCache)
         {
             HorizonVector hv = new HorizonVector();
 
@@ -107,13 +145,18 @@ namespace OpenPanoramaLib
                 return true;
             }
 
-            double z = LidarBlockReader.GetHeight(rjParams.proximalInterpolation, xll, yll, true, eCountry, rjParams);
+            //float latitude1 = 0;
+            //float longitude1 = 0;
+            //float latitude2 = 0;
+            //float longitude2 = 0;
+
+            double z = LidarBlockReader.GetHeight(rjParams.proximalInterpolation, xll, yll, true, eCountry, rjParams);//, ref latitude1, ref longitude1);
             int LIDAR_CellSize = (int)LidarBlockReader.GetLidarRes();
             double deltadist = LIDAR_CellSize;
             double deltadistdiag = Math.Sqrt(LIDAR_CellSize * LIDAR_CellSize * 2);
             double steepest = 99999;
 
-            if (z == LidarBlock.NODATA_const ) // || z == LidarBlock.NODATA2_const)
+            if (z == LidarBlock.NODATA_const) // || z == LidarBlock.NODATA2_const)
             {
                 return false;
             }
@@ -123,6 +166,7 @@ namespace OpenPanoramaLib
             int max_y_loops = 4;
 
             double[] zs = new double[max_y_loops];
+
 
             // Get the max gradient for the point.
             for (int i = 0; i < max_y_loops; i++)
@@ -154,8 +198,8 @@ namespace OpenPanoramaLib
                         break;
                 }
 
-                zs[i] = LidarBlockReader.GetHeight(rjParams.proximalInterpolation, xIndx, yIndx, true, eCountry, rjParams);
-                if (zs[i] == LidarBlock.NODATA_const ) //|| zs[i] == LidarBlock.NODATA2_const)
+                zs[i] = LidarBlockReader.GetHeight(rjParams.proximalInterpolation, xIndx, yIndx, true, eCountry, rjParams); //, ref latitude2, ref longitude2);
+                if (zs[i] == LidarBlock.NODATA_const) //|| zs[i] == LidarBlock.NODATA2_const)
                 {
                     return false;
                 }
@@ -180,9 +224,21 @@ namespace OpenPanoramaLib
             double distance = -1;
             ProjCoordinate ll = null;
 
-            NewGetCachedLIDARValues(pi, lat, lon, hght, xll, yll, z, ref angle, ref elevation, ref distance, ref ll, LIDAR_CellSize);
+            myCache.NewGetCachedLIDARValues(pi, lat, lon, hght, xll, yll, z, ref angle, ref elevation, ref distance, ref ll, LIDAR_CellSize);
 
             bool sea = z <= 0;
+
+            // If we are far away, we only need to draw the two lines...
+            if (approxDist > 5000)
+            {
+                max_y_loops = 2;
+            }
+
+            // If we are far away, we only need to draw the one line...
+            if (approxDist > 10000)
+            {
+                max_y_loops = 1;
+            }
 
 
             // Get the max gradient for the point.
@@ -214,7 +270,7 @@ namespace OpenPanoramaLib
                 }
 
                 ProjCoordinate ll2 = null;
-                NewGetCachedLIDARValues(pi, lat, lon, hght, xIndx, yIndx, zs[i], ref angle2, ref elevation2, ref distance2, ref ll2, LIDAR_CellSize);
+                myCache.NewGetCachedLIDARValues(pi, lat, lon, hght, xIndx, yIndx, zs[i], ref angle2, ref elevation2, ref distance2, ref ll2, LIDAR_CellSize);
 
                 hv.setHVContext(HorizonVector.HorizonSource.LIDAR, angle, elevation, ll.Y, ll.X, distance, z, angle2, elevation2, ll2.Y, ll2.X, distance2, zs[i]);
                 int angleInt = (int)(angle * rjParams.pixels);
@@ -223,151 +279,9 @@ namespace OpenPanoramaLib
                 int elevation2Int = (int)(elevation2 * rjParams.pixels + rjParams.pixels * rjParams.negativeRange);
 
                 //WrappedDrawLine(steepest, null, sea, profGraph, angleInt, elevationInt, distance, angle2Int, elevation2Int, distance2, z, hv);
-                pi.WrappedDrawLineDouble(pi.myBitmap,steepest, null, sea, profGraph, angle, elevation, distance, angle2, elevation2, distance2, z, hv);
+                pi.WrappedDrawLineDouble(pi.myBitmap, steepest, null, sea, profGraph, angle, elevation, distance, angle2, elevation2, distance2, z, hv);
             }
 
-            return true;
-        }
-
-
-
-        public void SetCacheHint(PaintImage pi, double lat, double lon, bool horz, countryEnum eCountry)
-        {
-            LIDARcacheDirection = horz;
-
-            // Initialise the memory LIDAR cache.
-            if (LIDARdistanceMemCache == null)
-            {
-                LIDARMemCacheValues = new int[2];
-                LIDARangleMemCache = new double[2][];
-                LIDARelevationMemCache = new double[2][];
-                LIDARdistanceMemCache = new double[2][];
-                LIDARllCache = new LatLon_OsGridRef[2][];
-                NewLIDARllCache = new ProjCoordinate[2][];
-
-                for (int i = 0; i < LIDARMemCacheValues.Length; i++)
-                {
-                    LIDARcacheOffset = (int)(pi.rjParams.lidarrange + 2);
-                    LIDARMemCacheValues[i] = -9999;
-                    int siz = LIDARcacheOffset * 2;
-                    LIDARangleMemCache[i] = new double[siz];
-                    LIDARelevationMemCache[i] = new double[siz];
-                    LIDARdistanceMemCache[i] = new double[siz];
-                    LIDARllCache[i] = new LatLon_OsGridRef[siz];
-                    NewLIDARllCache[i] = new ProjCoordinate[siz];
-                }
-            }
-
-
-            Coordinate centrell = new Coordinate(lon, lat);
-            ProjCoordinate ne = new ProjCoordinate();
-            pi.rjParams.FromLLtrans.Transform(centrell, ne);
-
-            if (LIDARcacheDirection)
-            {
-                LIDARcacheOffset = (int)ne.Y - LIDARcacheOffset;
-            }
-            else
-            {
-                LIDARcacheOffset = (int)ne.Y - LIDARcacheOffset;
-            }
-
-            // Reset the cache line...
-            for (int oddeven = 0; oddeven < 2; oddeven++)
-            {
-                LIDARMemCacheValues[oddeven] = -9999;
-                for (int c = 0; c < LIDARangleMemCache[oddeven].Length; c++)
-                {
-                    LIDARllCache[oddeven][c] = null;
-                    NewLIDARllCache[oddeven][c] = null;
-                }
-            }
-        }
-
-
-
-        public bool NewGetCachedLIDARValues(PaintImage pi, double lat, double lon, double hght, int xll, int yll, double z, ref double angle, ref double elevation, ref double distance, ref ProjCoordinate ll, int LIDAR_CellSize)
-        {
-            totalLIDARCalls++;
-            int oddeven;
-            int cacheIndex;
-            int cacheLineValue;
-
-            if (LIDARcacheDirection)
-            {
-                cacheLineValue = yll;
-                oddeven = (yll / LIDAR_CellSize) % 2;
-                cacheIndex = (xll - LIDARcacheOffset) / LIDAR_CellSize;
-            }
-            else
-            {
-                cacheLineValue = xll;
-                oddeven = (xll / LIDAR_CellSize) % 2;
-                cacheIndex = (yll - LIDARcacheOffset) / LIDAR_CellSize;
-            }
-
-            if (oddeven < 0)
-            {
-                oddeven = -oddeven;
-            }
-
-            try
-            {
-                // Have we a cache hit or not?
-                if (LIDARMemCacheValues[oddeven] == cacheLineValue && cacheIndex >= 0 && cacheIndex < NewLIDARllCache[oddeven].Length)
-                {
-                    // Do we have a cache hit or not?
-                    if (NewLIDARllCache[oddeven][cacheIndex] != null)
-                    {
-                        angle = LIDARangleMemCache[oddeven][cacheIndex];
-                        elevation = LIDARelevationMemCache[oddeven][cacheIndex];
-                        distance = LIDARdistanceMemCache[oddeven][cacheIndex];
-                        ll = NewLIDARllCache[oddeven][cacheIndex];
-                        totalLIDARHits++;
-                        LIDARcacheHitRatio = totalLIDARHits / totalLIDARCalls * 100;
-                        return true;
-                    }
-                }
-                else
-                {
-                    // Reset the cache line...
-                    LIDARMemCacheValues[oddeven] = cacheLineValue;
-                    for (int c = 0; c < LIDARangleMemCache[oddeven].Length; c++)
-                    {
-                        NewLIDARllCache[oddeven][c] = null;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                string sgsgsg = "";
-            }
-
-            Coordinate src = new Coordinate(xll + 0.5, yll + 0.5);
-            ll = new ProjCoordinate();
-            pi.rjParams.ToLLTrans.Transform(src, ll);
-
-            // Get the distance and bearing
-            double Ddistance = LatLonConversions.distHaversine(lat, lon, ll.Y, ll.X);
-            double Dangle = LatLonConversions.bearing(lat, lon, ll.Y, ll.X) * 180 / Math.PI; // * rjParams.pixels;
-
-            double dip = PaintImage.CalculateDip(Ddistance);
-            double Delevation = Math.Atan((z - hght - dip) / Ddistance) * 180 / Math.PI; // * rjParams.pixels + rjParams.pixels * rjParams.negativeRange;
-
-            angle = Dangle;
-            elevation = Delevation;
-            distance = Ddistance;
-
-            // Have in the cache for later
-            if (cacheIndex >= 0 && cacheIndex < LIDARllCache[oddeven].Length)
-            {
-                LIDARangleMemCache[oddeven][cacheIndex] = angle;
-                LIDARelevationMemCache[oddeven][cacheIndex] = elevation;
-                LIDARdistanceMemCache[oddeven][cacheIndex] = distance;
-                NewLIDARllCache[oddeven][cacheIndex] = ll;
-            }
-
-            LIDARcacheHitRatio = totalLIDARHits / totalLIDARCalls * 100;
             return true;
         }
     }

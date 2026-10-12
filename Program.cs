@@ -1,13 +1,17 @@
 ﻿// See https://aka.ms/new-console-template for more information
-using System;
-using System.Formats.Asn1;
-using System.Runtime.CompilerServices;
 using Microsoft.VisualBasic.FileIO;
-using System.Xml.Linq;
 using OpenPanoramaLib;
-using System.Security.Cryptography;
+using SkiaSharp;
+using System;
 using System.Diagnostics;
+using System.Formats.Asn1;
 using System.Net.NetworkInformation;
+using System.Reflection.Metadata;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using System.Xml.Linq;
+using System.Threading;
+
 
 namespace OpenPanorama // Note: actual namespace depends on the project name.
 {
@@ -100,7 +104,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 try
                 {
                     SunMoonRunJob rj = new SunMoonRunJob("99999", rjParams.name, 0, null, "", rjParams.lat, rjParams.lon, rjParams.theCountyFile,
-                        0, 0, 0, 0, "", "", rjParams);
+                        0, "0", 0, 0, "", "", rjParams);
 
                     ProcessJob(false, rj);
                 }
@@ -132,7 +136,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
         {
             string[] bits = new string[4];
             bits[0] = PaintImage.cleanfilename(rj.name).Replace(" ", "-");
-            bits[1] = PaintImage.cleanfilename(rj.typestr).Replace(" ", "-");
+            bits[1] = rj.typestr.Replace(" ", "-");
             bits[2] = PaintImage.cleanfilename(rj.county).Replace(" ", "-");
             bits[3] = rj.mapref;
 
@@ -149,15 +153,15 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             if (Convert.ToInt32(rj.url) != 99999)
             {
                 srcurl = rj.rjParams.megpURL + Convert.ToInt32(rj.url);
-                srccomment = "Megalithic Portal";
+                srccomment = rj.rjParams.viewImageSrc;
             }
 
-            dumpJSONDetails(rj.rjParams.proximalInterpolation, first, outfile, bits, ll, srcurl, srccomment, rj.rjParams.eCountry, rj.rjParams.mycountry, rj.rjParams);
+            dumpJSONDetails(rj.rjParams.proximalInterpolation, first, outfile, bits, ll, srcurl, srccomment, rj.rjParams.eCountry, rj.rjParams.mycountry, rj.rjParams, rj.accuracy);
         }
 
 
 
-        static void dumpJSONDetails(bool proximalInterpolation, bool first, StreamWriter outfile, string[] bits, LatLon_OsGridRef ll, string srcurl, string srccomment, countryEnum eCountry, string cc, RunJobParams rjParams)
+        static void dumpJSONDetails(bool proximalInterpolation, bool first, StreamWriter outfile, string[] bits, LatLon_OsGridRef ll, string srcurl, string srccomment, countryEnum eCountry, string cc, RunJobParams rjParams, double accuracyHeight)
         {
             if (ll == null)
             {
@@ -165,7 +169,15 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             }
             double lat = ll.lat;
             double lon = ll.lon;
-            double height = ZipMapDataHandler.GetHeightAtLatLon(false, proximalInterpolation, lat, lon, eCountry, rjParams);
+            double height = -999;
+            if (RunJobParams.accuracyAsHeight)
+            {
+                height = accuracyHeight;
+            }
+            else
+            {
+                height = ZipMapDataHandler.GetHeightAtLatLon(false, proximalInterpolation, lat, lon, eCountry, rjParams);
+            }
 
             //    "Name": "Pennal Church",
             //    "MonType": "Possible Stone Circle",
@@ -187,7 +199,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 }
                 outfile.WriteLine("\"Name\": \"" + PaintImage.cleanfilename(bits[0]) + "\",");
                 outfile.WriteLine("\"CC\": \"" + cc + "\",");
-                outfile.WriteLine("\"MonType\": \"" + PaintImage.cleanfilename(bits[1].Replace("/","").Replace("--","-")) + "\",");
+                outfile.WriteLine("\"MonType\": \"" + bits[1] + "\",");
                 outfile.WriteLine("\"County\": \"" + PaintImage.cleanfilename(bits[2]) + "\",");
                 outfile.WriteLine("\"GridRef\": \"" + bits[3] + "\",");
                 outfile.WriteLine("\"Filename\": \"" + PaintImage.cleanfilename(bits[0] + "_" + bits[3]).ToLower() + "\",");
@@ -196,7 +208,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 outfile.WriteLine("\"Description\": \"" + PaintImage.cleanfilename(bits[0] + " " + bits[1] + " in " + bits[2]) + " " + lat + " " + lon + "\",");
 
                 outfile.WriteLine("\"SourceURL\": \"" + srcurl + "\",");
-                outfile.WriteLine("\"SourceComment\": \"" + srccomment + "\"");
+                outfile.WriteLine("\"SourceComment\": \"" + srccomment + "\""); 
 
                 outfile.WriteLine("}");
             }
@@ -218,13 +230,21 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             SortedDictionary<string, int> allCounties = new SortedDictionary<string, int>();
             foreach (SunMoonRunJob rj in rjs)
             {
-                if (allCounties.ContainsKey(rj.county))
+                string[] rjCounties = rj.county.Split(',');
+                for (int i = 0; i < rjCounties.Length; i++)
                 {
-                    allCounties[rj.county] += 1;
+                    rjCounties[i] = rjCounties[i].Trim();
                 }
-                else
+                foreach ( string c in rjCounties )
                 {
-                    allCounties[rj.county] = 1;
+                    if (allCounties.ContainsKey(c))
+                    {
+                        allCounties[c] += 1;
+                    }
+                    else
+                    {
+                        allCounties[c] = 1;
+                    }
                 }
             }
 
@@ -287,13 +307,22 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
             foreach (SunMoonRunJob rj in rjs)
             {
-                if (!allCounties.ContainsKey(rj.county))
+                string[] cList = rj.county.Split(',');
+                for (int i = 0; i < cList.Length; i++)
                 {
-                    allCounties[rj.county] = 1;
+                    cList[i] = cList[i].Trim();
                 }
-                else
+
+                foreach (string county in cList)
                 {
-                    allCounties[rj.county] += 1;
+                    if (!allCounties.ContainsKey(county))
+                    {
+                        allCounties[county] = 1;
+                    }
+                    else
+                    {
+                        allCounties[county] += 1;
+                    }
                 }
             }
 
@@ -308,8 +337,10 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
                 foreach (SunMoonRunJob rj in rjs)
                 {
-                    if (area == myCountryLong || rj.county.ToLower() == area.ToLower()) // || (country != null && country.Contains(rj.county.ToLower())))
+                    if (area == myCountryLong || rj.county.ToLower().Contains(area.ToLower())) // || (country != null && country.Contains(rj.county.ToLower())))
                     {
+                        string symbolColour = "Red";
+                        bool foundMegP = true;
                         string symbol = "circle";
                         switch (rj.typestr)
                         {
@@ -334,7 +365,52 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                                 break;
                             default:
                                 symbol = "cross";
+                                foundMegP = false;
                                 break;
+                        }
+
+
+                        //| Primary Category | Meaning | Colour |
+                        //| ---------------------------------------------------- | -------------------------------------------------- | ----------------------- |
+                        //| M | Munro | Dark Red(#C00000)      |
+                        //| MT | Munro Top | Bright Orange(#F79646) |
+                        //| C | Corbett | Dark Green(#006400)    |
+                        //| G | Graham | Teal(#008B8B)          |
+                        //| F | Furth | Royal Blue(#305496)    |
+                        //| Hu | Hump(when not already Munro / Corbett / Graham / Furth) | Purple(#7030A0)        |
+                        //| Hew | HEW only | Sky Blue(#5B9BD5)      |
+                        //| Sim | Simm only | Grey(#7F7F7F)          |
+                        //| Other special designations(SIB, CoH, CoU, CoA etc.) | handled via symbol overlay | n / a |
+
+
+                        //| Category | Shape |
+                        //| --------- | ----------------- |
+                        //| Munro | Summit / Triangle |
+                        //| Munro Top | Small Triangle |
+                        //| Corbett | Diamond |
+                        //| Graham | Square |
+                        //| Furth | Star |
+                        //| Hump | Circle |
+                        //| HEW | Pentagon |
+                        //| Simm - only | Dot |
+                        if (!foundMegP)
+                        {
+                            var types = rj.typestr.Split(',')
+                                   .Select(t => t.Trim())
+                                   .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                            (string mysymbol, string myColour) result =
+                                types.Contains("M") ? ("Triangle", "#C00000") : // Munro
+                                types.Contains("MT") ? ("Triangle", "#FF8000") : // Munro Top
+                                types.Contains("C") ? ("Diamond", "#008000") : // Corbett
+                                types.Contains("G") ? ("Square", "#008B8B") : // Graham
+                                types.Contains("F") ? ("Star", "#0000FF") : // Furth
+                                types.Contains("Hu") ? ("Circle", "#800080") : // Hump
+                                types.Contains("Hew") ? ("Square", "#00BFFF") : // HEW
+                                types.Contains("Sim") ? ("Star", "#808080") : // Simm only
+                                                        ("Star", "#000000");
+                            symbolColour = result.myColour;
+                            symbol = result.mysymbol;
                         }
 
                         double lat = rj.lat;
@@ -346,6 +422,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
                         outfile.WriteLine("<url>" + rj.rjParams.viewImageURL + rj.name.Replace("&", " ") + countrystr + "</url>");
                         outfile.WriteLine("<symbol>" + symbol + "</symbol>");
+                        outfile.WriteLine("<extensions><color>" + symbolColour + "</color></extensions>");
 
                         int urlid = 99999;
                         try
@@ -358,7 +435,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
                         if (urlid > 0 && urlid != 99999)
                         {
-                            outfile.WriteLine("<cmt>Information from the Megalithic Portal</cmt>");
+                            outfile.WriteLine("<cmt>" + rj.rjParams.viewImageSrc + "</cmt>");
                         }
 
                         outfile.WriteLine("</wpt>");
@@ -489,18 +566,6 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
         static public bool ReadProcessCSVBulkFiles(RunJobParams rjParms)
         {
-            System.IO.StreamWriter outfile = null;
-
-
-            if (rjParms.jsonfile != null)
-            {
-                Console.WriteLine("Open Files, Out = " + rjParms.jsonfile);
-                outfile = new System.IO.StreamWriter(rjParms.jsonfile);
-                outfile.WriteLine("[");
-            }
-
-            bool first = true;
-
             List<string> notAddedTypes = new List<string>();
 
             foreach (string csv in rjParms.csvBulkFiles)
@@ -534,8 +599,10 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                         }
                     }
 
+
                     fields[1] = CleanupSiteName(fields[1]);
-                    fields[7] = CleanupSiteName(fields[7]);
+                    //fields[7] = CleanupSiteName(fields[7]);
+                    fields[7] = fields[7].Replace(" [","-").Replace("[", "-").Replace("]", "");
 
                     if (fields[7].Length == 0)
                     {
@@ -547,63 +614,100 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                         fields[f] = fields[f].Trim();
                     }
 
-                    //fields[3] = fields[3].Replace("/", "-").Replace("(", "-").Replace(")", "-").Replace("--", "-").Replace("--", "-").Replace("--", "-");
-                    //while (fields[3].EndsWith("-"))
-                    //{
-                    //    fields[3] = fields[3].Substring(0, fields[3].Length - 1);
-                    //}
 
                     try
                     {
+                        //Console.WriteLine("Latitude " + fields[6] + " Longitude " + fields[5]);
+
+                        double latitude = Convert.ToDouble(fields[6]);
+                        double longitude = Convert.ToDouble(fields[5]);
+                        if (latitude > 9999 || longitude > 9999)
+                        {
+                            try
+                            {
+                                // Assume UK Grid Reference
+                                var ll = LatLon_OsGridRef.GetLLFromLoc(fields[4], countryEnum.uk);
+                                latitude = ll.lat;
+                                longitude = ll.lon;
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine("Exception caught " + ex.Message + " " + ex.StackTrace + " " + ex.InnerException);
+
+                                // Retry with Irelnd Grid Reference
+                                var ll = LatLon_OsGridRef.GetLLFromLoc(fields[4], countryEnum.ie);
+                                latitude = ll.lat;
+                                longitude = ll.lon; 
+                            }
+                        }
+
                         SunMoonRunJob rj = new SunMoonRunJob(fields[0], fields[1], Convert.ToInt32(fields[2]), fields[3], fields[4],
-                            Convert.ToDouble(fields[6]), Convert.ToDouble(fields[5]), fields[7],
-                            Convert.ToInt32(fields[8]), Convert.ToInt32(fields[9]),
+                            latitude, longitude, fields[7],
+                            Convert.ToDouble(fields[8]), fields[9],
                             Convert.ToInt32(fields[10]), Convert.ToInt32(fields[11]),
                             fields[12], fields[13], rjParms);
 
                         // Keep a list of all run jobs for later...
                         allRunJobs.Add(rj);
 
-                        bool added = false;
+                        bool addedSiteType = false;
+                        bool conditionFilter = false; 
 
-                        if (rjParms.siteTypes.Contains(rj.typestr))
+                        if (rjParms.conditionFilter != null)
                         {
-                            if (rjParms.match == null || rj.name.ToLower().Replace("-", "").Replace(" ", "").IndexOf(rjParms.match) >= 0)
+                            string[] countriesList = rj.condition.ToLower().Split(",");
+                            foreach(string country in countriesList)
                             {
-                                if (rjParms.region == null || rj.county.ToLower().Replace("-", "").Replace(" ", "").IndexOf(rjParms.region) >= 0)
+                                if (country.Trim() == rjParms.conditionFilter.ToLower())
                                 {
-                                    if (rjParms.heightfilter >= 0)
-                                    {
+                                    conditionFilter = true;
+                                    break;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            conditionFilter = true;
+                        }
 
-                                    }
-                                    theJobs.Add(rj);
-                                    count++;
-                                    added = true;
-                                    if (outfile != null)
-                                    {
-                                        dumpJSONDetails(first, outfile, rj);
-                                        first = false;
-                                    }
 
-                                    if (rjParms.sidfiles != null && rjParms.sidfiles.Length > 0)
+                        if (rjParms.siteTypes.Contains(rj.typestr) || rjParms.allSiteTypes )
+                        {
+                            addedSiteType = true;
+
+                            if (conditionFilter)
+                            {
+                                if (rjParms.match == null || rj.name.ToLower().Replace("-", "").Replace(" ", "").IndexOf(rjParms.match) >= 0)
+                                {
+                                    if (rjParms.region == null || rj.county.ToLower().Replace("-", "").Replace(" ", "").IndexOf(rjParms.region) >= 0)
                                     {
-                                        string sidsfilename = rjParms.sidfiles + "/" + rj.url + ".json";
-                                        if (!File.Exists(sidsfilename))
+                                        if (rjParms.heightfilter >= 0)
                                         {
-                                            Console.WriteLine("Open SID File, Out = " + sidsfilename + " " + rj.name + " " + rj.county + " " + rjParms.myCountryLong);
-                                            System.IO.StreamWriter sidfile = new System.IO.StreamWriter(sidsfilename);
-                                            dumpJSONDetails(true, sidfile, rj);
-                                            sidfile.Close();
                                         }
-                                        else
+
+                                        theJobs.Add(rj);
+                                        count++;
+            
+                                        if (rjParms.sidfiles != null && rjParms.sidfiles.Length > 0)
                                         {
-                                            Console.WriteLine("SID File already exists, skipping " + sidsfilename + " " + rj.name + " " + rj.county + " " + rjParms.myCountryLong);
+                                            string sidsfilename = rjParms.sidfiles + "/" + rj.url + ".json";
+                                            if (!File.Exists(sidsfilename))
+                                            {
+                                                Console.WriteLine("Open SID File, Out = " + sidsfilename + " " + rj.name + " " + rj.county + " " + rjParms.myCountryLong);
+                                                System.IO.StreamWriter sidfile = new System.IO.StreamWriter(sidsfilename);
+                                                dumpJSONDetails(true, sidfile, rj);
+                                                sidfile.Close();
+                                            }
+                                            else
+                                            {
+                                                Console.WriteLine("SID File already exists, skipping " + sidsfilename + " " + rj.name + " " + rj.county + " " + rjParms.myCountryLong);
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
-                        if (!added)
+                        if (!addedSiteType)
                         {
                             //Console.WriteLine("Job not added " + rjParms.siteTypes.Contains(rj.typestr) + " " + rj.name + " : " + rj.typestr );
                             if (!notAddedTypes.Contains(rj.typestr))
@@ -621,16 +725,46 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 Console.WriteLine("Number of Jobs from " + csv + " = " + count);
             }
 
-            if (outfile != null)
+
+
+            if (rjParms.CreateNewCSV != null)
             {
-                outfile.WriteLine("]");
-                outfile.Close();
+                PaintOS os = new PaintOS();
+                os.CreateNewCSV(theJobs, rjParms.eCountry, rjParms.CreateNewCSV);
+                return false;
             }
 
+
+            // Sort by height
             theJobs.Sort(delegate (SunMoonRunJob x, SunMoonRunJob y)
             {
-                return x.name.CompareTo(y.name);
+                return y.accuracy.CompareTo(x.accuracy);
             });
+
+
+            theJobs = theJobs.Take(rjParms.totalJobs).ToList();
+
+
+            bool first = true;
+            System.IO.StreamWriter outfile = null;
+            if (rjParms.jsonfile != null)
+            {
+                Console.WriteLine("Open Files, Out = " + rjParms.jsonfile);
+                outfile = new System.IO.StreamWriter(rjParms.jsonfile);
+                if (outfile != null)
+                {
+                    outfile.WriteLine("[");
+
+                    foreach (var rj in theJobs)
+                    {
+                        dumpJSONDetails(first, outfile, rj);
+                        first = false;
+                    }
+
+                    outfile.WriteLine("]");
+                    outfile.Close();
+                }
+            }
 
             DumpCounties(theJobs, rjParms.myCountryLong, rjParms.mycountry, rjParms.theCountyFile, rjParms.theCountyHTML);
             DumpGeoPoints(theJobs, rjParms.myCountryLong, rjParms.mycountry, rjParms);
@@ -692,8 +826,22 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
 
 
+
         public static double GetSiteHeight(SunMoonRunJob job)
         {
+            if (RunJobParams.accuracyAsHeight && job.accuracy > 0)
+            {
+                double tmpheight = ZipMapDataHandler.GetHeightAtLatLon(job.rjParams.drwLIDAR, job.rjParams.proximalInterpolation, job.lat, job.lon, job.rjParams.eCountry, job.rjParams);
+                if (tmpheight > job.accuracy)
+                {
+                    return tmpheight + job.rjParams.observerHeight;
+                }
+                else
+                {
+                    return job.accuracy + job.rjParams.observerHeight;
+                }
+            }
+
             //double height = ZipOSHandler.GetHeightAtLatLonFromSRTMData(job.lat, job.lon);
             double height = ZipMapDataHandler.GetHeightAtLatLon(job.rjParams.drwLIDAR, job.rjParams.proximalInterpolation, job.lat, job.lon, job.rjParams.eCountry, job.rjParams);
             if (height < job.rjParams.heightfilter)
@@ -883,7 +1031,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
         }
 
 
-        static public void PeakProcessAndCorrelate(bool siteFolder, StoneSite stonestite, SunMoonRunJob job)
+        static public SiteHorizonAndPeakData PeakProcessAndCorrelate(bool siteFolder, StoneSite stonestite, SunMoonRunJob job)
         {
             string SiteFolder = PaintImage.getFolderName(siteFolder, stonestite.County, stonestite.MonType, stonestite.Name, stonestite.GridRef);
             string baseFile = SiteFolder + "/" + stonestite.Filename;
@@ -897,7 +1045,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
             if (CheckOutputFilesExists(baseFile, stonestite, job))
             {
-                return;
+                return null;
             }
 
             SiteHorizonAndPeakData shapd = new SiteHorizonAndPeakData();
@@ -946,6 +1094,8 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                     cd.saveCorrelations(correlationFilename, correlationSummaryFilename, job.rjParams.CorrelateCSV, job.rjParams.CorrelateJSON, csvHeaderPrefix, csvDataPrefix);
                 }
             }
+
+            return shapd;
         }
 
 
@@ -956,14 +1106,35 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             job.rjParams.lat = job.lat;
             job.rjParams.lon = job.lon;
             double height = -9999;
-            string stellarfile = (job.name + "_" + job.mapref).ToLower();
+            string stellarfile = job.name;
+            stellarfile += "_" + job.mapref;
+            stellarfile = stellarfile.ToLower();
             string desc = job.name + " " + job.typestr + " in " + job.county + " " + job.lat + " " + job.lon;
-
+            SiteHorizonAndPeakData peakdata = null;
             StoneSite stonestite = new StoneSite(job.name, desc, stellarfile, job.lat, job.lon, height, job.county, job.typestr, job.mapref);
 
             try
             {
-                string lastFilename = job.rjParams.filename.Replace(job.rjParams.imageFileExtension.ToLower(), "_" + (int)job.rjParams.ages[job.rjParams.ages.Length - 1] + "_60_grid" + job.rjParams.imageFileExtension);
+                string lastFilename;
+                if (job.rjParams.ages.Length > 1)
+                {
+                    lastFilename = job.rjParams.filename.Replace(job.rjParams.imageFileExtension.ToLower(), "_" + (int)job.rjParams.ages[job.rjParams.ages.Length - 1] + "_60_grid" + job.rjParams.imageFileExtension);
+                }
+                else
+                {
+                    lastFilename = job.rjParams.filename.Replace(job.rjParams.imageFileExtension.ToLower(), "_60_grid" + job.rjParams.imageFileExtension);
+                }
+
+                if (!job.rjParams.allGrids && job.rjParams.fineGrid && !job.rjParams.grid)
+                {
+                    lastFilename = lastFilename.Replace("_grid", "_fgrid");
+                }
+
+                if (!job.rjParams.allGrids && !job.rjParams.fineGrid && !job.rjParams.grid)
+                {
+                    lastFilename = lastFilename.Replace("_grid", "");
+                }
+
                 if (!job.rjParams.replaceFiles && File.Exists(lastFilename))
                 {
                     Console.WriteLine(lastFilename + " Already exists - Skipping - Remaining " + theJobs.Count);
@@ -983,7 +1154,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                     {
                         try
                         {
-                            PeakProcessAndCorrelate(siteFolder, stonestite, job);
+                            peakdata = PeakProcessAndCorrelate(siteFolder, stonestite, job);
                         }
                         catch (Exception ex)
                         {
@@ -1095,7 +1266,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
                 if (job.rjParams.PeakProcess || job.rjParams.Correlate || job.rjParams.Skim)
                 {
-                    PeakProcessAndCorrelate(siteFolder, stonestite, job);
+                    peakdata = PeakProcessAndCorrelate(siteFolder, stonestite, job);
                 }
 
                 string endFilename = job.rjParams.filename.Replace(job.rjParams.imageFileExtension.ToLower(), ".end");
@@ -1117,9 +1288,12 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
         {
             SunMoonRunJob job = null;
 
-            byte[] rndbytes = new byte[3];
-            System.Security.Cryptography.RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider();
-            
+            //byte[] rndbytes = new byte[3];
+            //System.Security.Cryptography.RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider();
+            bool lastJob = false;
+            double lastJobLatitude = 0;
+            double lastJobLongitude = 0;
+
             do
             {
                 job = null;
@@ -1127,17 +1301,38 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 {
                     if (theJobs.Count > 0)
                     {
-                        // Process in a random order - allows multiple instances to run at once without clashing too much.
-                        rng.GetBytes(rndbytes);
-                        int rInt = rndbytes[0] + rndbytes[1] * 256 + rndbytes[2] * 256 * 256;
-                        rInt = rInt % theJobs.Count;
+                        //// Process in a random order - allows multiple instances to run at once without clashing too much.
+                        //rng.GetBytes(rndbytes);
+                        //int rInt = rndbytes[0] + rndbytes[1] * 256 + rndbytes[2] * 256 * 256;
+                        //rInt = rInt % theJobs.Count;
 
-                        job = theJobs[rInt];
+                        job = theJobs[0];
+                        // Find the next nearest job to the current job.
+                        if (lastJob)
+                        {
+                            double distance = 99999999999;
+                            for (int i = 0; i < theJobs.Count; i++)
+                            {
+                                double lat = theJobs[i].lat;
+                                double lon = theJobs[i].lon;
+                                double dist = LatLonConversions.distHaversine(lastJobLatitude, lastJobLongitude, lat, lon);
+                                if (dist < distance)
+                                {
+                                    distance = dist;
+                                    job = theJobs[i];
+                                }
+                            }
+                        }
+
                         theJobs.Remove(job);
                     }
                 }
                 if (job != null)
                 {
+                    lastJob = true;
+                    lastJobLatitude = job.lat;
+                    lastJobLongitude = job.lon;
+
                     try
                     {
                         ProcessJob(true, job);
@@ -1168,7 +1363,9 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             }
 
             LatLon_OsGridRef tmpll = osgr.toLatLon(eCountry);
-            double heightLIDAR = LidarBlockReader.GetHeight(false, x, y, false, eCountry, rjParams);
+            //float latitude = 0;
+            //float longitude = 0;
+            double heightLIDAR = LidarBlockReader.GetHeight(false, x, y, false, eCountry, rjParams); //, ref latitude, ref longitude);
             double delta = (heightOS - heightLIDAR);
             double delta2 = delta;
             if (delta2 < 0) delta2 = -delta2;
@@ -1557,7 +1754,9 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 {
                     tmpEast = ne.east + x * incEast;
 
-                    height = LidarBlockReader.GetHeight(minecraft, tmpEast, tmpNorth, false, eCountry, rjParams);
+                    //float latitude = 0;
+                    //float longitude = 0;
+                    height = LidarBlockReader.GetHeight(minecraft, tmpEast, tmpNorth, false, eCountry, rjParams); //    , ref latitude, ref longitude);
                     tmpline += "," + height;
                 }
                 lines.Insert(0, tmpline);
@@ -1750,7 +1949,6 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
             Console.WriteLine("DumpHeights Complete");
         }
-
     }
 }
 

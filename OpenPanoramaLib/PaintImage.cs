@@ -34,13 +34,15 @@ namespace OpenPanoramaLib
         int ReticleHeight = 2;
         int topReticle;
         //int maxRadius = 30000;
-        const int MaxZBuf = 2000000000;
+        public const int MaxZBuf = 2000000000;
         public const double halfSecond = 1.0 / 60 / 60 / 2;
 
 
         public static Color colourSea1 = Color.Black;
         public static Color colourSea2 = Color.Black;
-        public static Color colourSky = Color.DarkBlue;
+        public static Color colourSky = Color.LightBlue;
+        public static Color colourSkyTop = Color.DarkBlue;
+        
         public static Color colourBase = Color.DarkGreen;
         public static Color colourTops = Color.Brown;
         public static Color colourDistant = Color.DimGray;
@@ -67,11 +69,12 @@ namespace OpenPanoramaLib
         public static double colourContrast = 1.3;
 
 
-        static string copyrightNotice = "Copyright(c) David Hoyle 2023, https://www.standingstones.org";
+        static string copyrightNotice = "Copyright(c) David Hoyle 2026, https://www.standingstones.org";
 
         public static Color ColourSea1 { set { colourSea1 = value; } get { return colourSea1; } }
         public static Color ColourSea2 { set { colourSea2 = value; } get { return colourSea2; } }
         public static Color ColourSky { set { colourSky = value; } }
+        public static Color ColourSkyTop { set { colourSkyTop = value; } }
         public static Color ColourBase { set { colourBase = value; } }
         public static Color ColourTops { set { colourTops = value; } }
         public static Color ColourDistant { set { colourDistant = value; } }
@@ -234,7 +237,6 @@ namespace OpenPanoramaLib
 
 
 
-
         public void SaveHiResJSON(string filename)
         {
             Console.WriteLine("Save Hi Res JSON " + filename);
@@ -293,6 +295,13 @@ namespace OpenPanoramaLib
         }
 
 
+        public static bool CountyTypeInFilename = true;
+
+        public static void SetCountyTypeInFilename(bool val)
+        {
+            CountyTypeInFilename = val;
+        }
+
 
         public static string getFolderName(bool siteFolder, string county, string montype, string name, string mapref)
         {
@@ -303,7 +312,7 @@ namespace OpenPanoramaLib
                 foldername += outfolder;
             }
 
-            if (county != null && county.Length > 0)
+            if (county != null && county.Length > 0 && CountyTypeInFilename)
             {
                 if (foldername.Length > 0)
                 {
@@ -312,7 +321,7 @@ namespace OpenPanoramaLib
                 foldername += county;
             }
 
-            if (montype != null)
+            if (montype != null && CountyTypeInFilename)
             {
                 montype = montype.Replace("/", "-").Replace("(", "-").Replace(")", "").Replace("--", "-").Replace("--", "-").Replace("--", "-");
                 if (montype.Length > 0)
@@ -336,7 +345,8 @@ namespace OpenPanoramaLib
                     foldername += "/";
                 }
 
-                foldername += name + "_" + mapref;
+                foldername += name;
+                foldername += "_" + mapref;
 
                 foldername = cleanfilename(foldername).ToLower();
                 foldername = foldername.Replace(".", "");
@@ -359,7 +369,11 @@ namespace OpenPanoramaLib
             {
                 filename += foldername + "/";
             }
-            filename += cleanfilename(name + "_" + mapref + extension.ToLower()).ToLower();
+
+            string tmp_imgName = name;
+            tmp_imgName += "_" + mapref;
+            tmp_imgName += extension.ToLower();
+            filename += cleanfilename(tmp_imgName.ToLower());
             filename = filename.Replace(" ", "-").Replace("--", "-");
 
             return filename;
@@ -401,7 +415,7 @@ namespace OpenPanoramaLib
         {
             if (!rjParams.createTemplate)
             {
-                PaintBackground(rjParams.description);
+                PaintBackground(rjParams.description, rjParams.height);
                 Foresight fs;
                 Foresight.HeavenlyTraces hte = Foresight.HeavenlyTraces.MoonPlusEPlusI;
                 if (rjParams.crossQuarters)
@@ -490,7 +504,7 @@ namespace OpenPanoramaLib
                 UpdateWorkInProgress();
                 PaintSea(rjParams.height, rjParams.lat, rjParams.lon);
                 UpdateWorkInProgress();
-                PaintAllRunJobs(rjs, rjParams.lat, rjParams.lon, rjParams.height);
+                //PaintAllRunJobs(rjs, rjParams.lat, rjParams.lon, rjParams.height);
                 if (!rjParams.drwRJs)
                 {
                     UpdateWorkInProgress();
@@ -617,7 +631,6 @@ namespace OpenPanoramaLib
                 return;
             }
 
-
             // Go Process the initial image... this is a template image
             ProcessSingleImage(rjs, rjParams.ages[0], null, null, null, null);
 
@@ -691,8 +704,15 @@ namespace OpenPanoramaLib
                         PiRes[rs].rjParams.drawLocations = true;
                         PiRes[rs].rjParams.drwSpots = true;
                         PiRes[rs].rjParams.drwContours = false;
+                        PiRes[rs].horizonLatLon = horizonLatLon;
                         PaintOS os = new PaintOS();
-                        os.PaintSpotHeightsAndContours(PiRes[rs], rjParams.lat, rjParams.lon, rjParams.height, rjParams.eCountry);
+                        //os.PaintSpotHeightsAndContoursPaintSpotHeightsAndContours(PiRes[rs], rjParams.lat, rjParams.lon, rjParams.height, rjParams.eCountry);
+
+                        if (rjParams.paintHeights)
+                        {
+                            PiRes[rs].PaintAllHeights( rjs, rjParams.lat, rjParams.lon, rjParams.height);
+                        }
+
                     }
                     else
                     {
@@ -824,12 +844,43 @@ namespace OpenPanoramaLib
         }
 
 
-        public void PaintBackground(string description)
+        public void PaintBackground(string description, double myHeight)
         {
             Graphics profGraph = Graphics.FromImage(myBitmap);
 
+            SeaHorizon sh = SeaHorizon.GetHorizonForHeight((int)myHeight);
+            double angle = sh.elevation * rjParams.pixels;
+
+            // Fill the foreground in the sea colour - sea...
+            SolidBrush seaBrush = new SolidBrush(colourSea1);
+            profGraph.FillRectangle(seaBrush, 0, (int)(zero_hght - angle), ImageRawWidth, lowest_elevation_height);
+
             // First clear the image with the current backcolor
-            profGraph.Clear(colourSky);
+            //            profGraph.Clear(colourSky);
+
+            double r1 = colourSkyTop.R;
+            double g1 = colourSkyTop.G;
+            double b1 = colourSkyTop.B;
+
+            double r2 = colourSky.R;
+            double g2 = colourSky.G;
+            double b2 = colourSky.B;
+
+
+            // Now draw the sky as a blend...
+            for (int y = (int) (zero_hght - angle); y >= 0; y--)
+            {
+                double r3 = r1 + (r2 - r1) * ((double)(y) / (zero_hght - angle));
+                double g3 = g1 + (g2 - g1) * ((double)(y) / (zero_hght - angle));
+                double b3 = b1 + (b2 - b1) * ((double)(y) / (zero_hght - angle));
+
+
+                Color tmpSkyCol = Color.FromArgb(0xff, (int)r3, (int)g3, (int)b3);
+
+                // Fill the foreground in the sea colour - sea...
+                Pen skyPen = new Pen(tmpSkyCol);
+                profGraph.DrawLine(skyPen, 0, y, ImageRawWidth, y);
+            }
 
 
             string val = description;
@@ -893,6 +944,7 @@ namespace OpenPanoramaLib
                 }
             }
         }
+
 
         public void PaintSea(double myHeight, double mylat, double mylon)
         {
@@ -986,67 +1038,73 @@ namespace OpenPanoramaLib
 
         public void VerticalLine(Image pi, double slopeangle, Pen mypn, bool sea, Graphics profGraph, int x, int y, double z, double height, HorizonVector hv, double elevation = 0)
         {
-            if (MaxElevation != null && x >= 0 && x < MaxElevation.Length && MaxElevation[x] < elevation)
+            if ( x >= 0 && x < horizonLatLon.Length )
             {
-                MaxElevation[x] = elevation;
-            }
-
-            if (y < 0) y = 0;
-            if (y >= lowest_elevation_height) y = lowest_elevation_height - 1;
-
-            if (x >= 0 && x < ImageRawWidth && y >= 0 && y < lowest_elevation_height)
-            {
-                // If this has not been written to before then remember the lat lon for it...
-                if (lowest_elevation_height - y >= 0 && (lowest_elevation_height - y) < lowest_elevation_height)
+                lock (horizonLatLon[x])
                 {
-                    if (ZBuffer[x][y] == MaxZBuf)
+                    if (MaxElevation != null && x >= 0 && x < MaxElevation.Length && MaxElevation[x] < elevation)
                     {
-                        bool skip = false;
+                        MaxElevation[x] = elevation;
+                    }
 
-                        if (!skip)
+                    if (y < 0) y = 0;
+                    if (y >= lowest_elevation_height) y = lowest_elevation_height - 1;
+
+                    if (x >= 0 && x < ImageRawWidth && y >= 0 && y < lowest_elevation_height)
+                    {
+                        // If this has not been written to before then remember the lat lon for it...
+                        if (lowest_elevation_height - y >= 0 && (lowest_elevation_height - y) < lowest_elevation_height)
                         {
-                            if (horizonLatLon[x] == null)
+                            if (ZBuffer[x][y] == MaxZBuf)
                             {
-                                double azimuthStep = 360.0 / ImageRawWidth;
-                                horizonLatLon[x] = new HorizonVector(azimuthStep * x);
+                                bool skip = false;
+
+                                if (!skip)
+                                {
+                                    if (horizonLatLon[x] == null)
+                                    {
+                                        double azimuthStep = 360.0 / ImageRawWidth;
+                                        horizonLatLon[x] = new HorizonVector(azimuthStep * x);
+                                    }
+
+                                    if (hv != null)
+                                    {
+                                        horizonLatLon[x].copyTo(hv);
+                                    }
+                                }
+                            }
+                        }
+
+
+                        if (ZBuffer[x][y] > z)
+                        {
+                            int endy = y;
+
+                            for (int yy = y; yy >= 0; yy--)
+                            {
+                                if (ZBuffer[x][yy] > z)
+                                {
+                                    endy = yy;
+                                    ZBuffer[x][yy] = (float)z;
+                                }
+                                else
+                                {
+                                    break;
+                                }
+
+                                //this.myBitmap.bm.SetPixel(x, yy, mypn.paint.Color);
                             }
 
-                            if (hv != null)
+                            if (pi.linePainter != null)
                             {
-                                horizonLatLon[x].copyTo(hv);
+                                pi.linePainter.VerticalLine(x, lowest_elevation_height - y, lowest_elevation_height - endy, (uint)mypn.paint.Color);
+                            }
+                            else
+                            {
+                                profGraph.path.MoveTo(x, lowest_elevation_height - y);
+                                profGraph.path.LineTo(x, lowest_elevation_height - endy);
                             }
                         }
-                    }
-                }
-
-
-                if (ZBuffer[x][y] > z)
-                {
-                    int endy = y;
-
-                    for (int yy = y; yy >= 0; yy--)
-                    {
-                        if (ZBuffer[x][yy] > z)
-                        {
-                            endy = yy;
-                            ZBuffer[x][yy] = (float)z;
-                        }
-                        else
-                        {
-                            break;
-                        }
-
-                        //this.myBitmap.bm.SetPixel(x, yy, mypn.paint.Color);
-                    }
-
-                    if (pi.linePainter != null)
-                    {
-                        pi.linePainter.VerticalLine(x, lowest_elevation_height - y, lowest_elevation_height - endy, (uint) mypn.paint.Color);
-                    }
-                    else
-                    {
-                        profGraph.path.MoveTo(x, lowest_elevation_height - y);
-                        profGraph.path.LineTo(x, lowest_elevation_height - endy);
                     }
                 }
             }
@@ -1101,7 +1159,10 @@ namespace OpenPanoramaLib
             }
             else
             {
-                profGraph.path = new SKPath();
+                if (pi.linePainter == null)
+                {
+                    profGraph.path = new SKPath();
+                }
 
                 bool steep = Math.Abs(y2 - y1) > Math.Abs(x2 - x1);
                 if (steep)
@@ -1157,7 +1218,10 @@ namespace OpenPanoramaLib
                             elevation = Math.Min(y1double, y2double);
                         }
 
-                        VerticalLine(pi,slopeangle, pn, sea, profGraph, y, x, (zzstart + stepCount * dz), height, hv, elevation);
+                        if (x >= 0 && x < pi.width)
+                        {
+                            VerticalLine(pi, slopeangle, pn, sea, profGraph, y, x, (zzstart + stepCount * dz), height, hv, elevation);
+                        }
                     }
                     else
                     {
@@ -1170,7 +1234,10 @@ namespace OpenPanoramaLib
                         {
                             elevation = Math.Min(y1double, y2double);
                         }
-                        VerticalLine(pi,slopeangle, pn, sea, profGraph, x, y, (zzstart + stepCount * dz), height, hv, elevation);
+                        if (x >= 0 && x < pi.width)
+                        {
+                            VerticalLine(pi, slopeangle, pn, sea, profGraph, x, y, (zzstart + stepCount * dz), height, hv, elevation);
+                        }
                     }
                     stepCount += 1;
                     error = error - dy;
@@ -1293,9 +1360,14 @@ namespace OpenPanoramaLib
             Pen stones_pn = new Pen(colourStones, 1);
             Pen cairns_pn = new Pen(colourCairns, 1);
 
+            Pen spotheightpn = new Pen(PaintImage.colourSpotHeight, 1);
+            Pen spotheightmarkerpn = new Pen(PaintImage.colourSpotHeight, 1);
+            SolidBrush spotheighttxtbrsh = new SolidBrush(PaintImage.colourSpotHeight);
+
             foreach (SunMoonRunJob rj in rjs)
             {
                 Pen pn = null;
+                bool nonStandard = false;
 
                 double monRad = 0;
                 double monHeight = 0;
@@ -1355,9 +1427,8 @@ namespace OpenPanoramaLib
                         break;
 
                     default:
-                        monRad = 0.5;
-                        monHeight = 1;
-                        pn = cairns_pn;
+                        nonStandard = true;
+                        pn = spotheightpn;
                         break;
                 }
 
@@ -1368,9 +1439,9 @@ namespace OpenPanoramaLib
                     Console.WriteLine("Monument " + rj.name + " Distance " + distance);
                 }
 
-                if (distance > 10000 || distance < 50)
+                if (distance > 12000 || distance < 50)
                 {
-                    // If more than 10km or less than 50 skip drawing at all - too far to really see and saves time.
+                    // If more than 20km or less than 50 skip drawing at all - too far to really see and saves time.
                     if (extraDebug)
                     {
                         Console.WriteLine("Skipping");
@@ -1413,15 +1484,206 @@ namespace OpenPanoramaLib
                         Console.WriteLine("DrawLine " + (int)(Angle) + ", " + (int)(Elevation) + ", " + (int)distance + ", " + (int)(Angle - WidthAngleDelta) + ", " + (int)(Elevation - HeightAngleDelta));
                     }
 
-                    //WrappedDrawLine( 99999, pn, false, profGraph, (int)(Angle + WidthAngleDelta), (int)(Elevation - HeightAngleDelta), distance, (int)(Angle ), (int)(Elevation), distance, z, null);
-                    //WrappedDrawLine( 99999, pn, false, profGraph, (int)(Angle), (int)(Elevation), distance, (int)(Angle - WidthAngleDelta), (int)(Elevation - HeightAngleDelta), distance, z, null);
-                    WrappedDrawLineDouble(myBitmap, 99999, pn, false, profGraph, Angle + WidthAngleDelta, Elevation - HeightAngleDelta, distance, Angle, Elevation, distance, z, null);
-                    WrappedDrawLineDouble(myBitmap, 99999, pn, false, profGraph, Angle, Elevation, distance, Angle - WidthAngleDelta, Elevation - HeightAngleDelta, distance, z, null);
+
+                    if (nonStandard)
+                    {
+                        PaintOS.DrawSpotHeightLabel(rj.name, this, spotheightpn, spotheighttxtbrsh, profGraph, lat, lon, hght, rj.lat, rj.lon, rj.accuracy);
+                    }
+                    else
+                    {
+                        //WrappedDrawLine( 99999, pn, false, profGraph, (int)(Angle + WidthAngleDelta), (int)(Elevation - HeightAngleDelta), distance, (int)(Angle ), (int)(Elevation), distance, z, null);
+                        //WrappedDrawLine( 99999, pn, false, profGraph, (int)(Angle), (int)(Elevation), distance, (int)(Angle - WidthAngleDelta), (int)(Elevation - HeightAngleDelta), distance, z, null);
+                        WrappedDrawLineDouble(myBitmap, 99999, pn, false, profGraph, Angle + WidthAngleDelta, Elevation - HeightAngleDelta, distance, Angle, Elevation, distance, z, null);
+                        WrappedDrawLineDouble(myBitmap, 99999, pn, false, profGraph, Angle, Elevation, distance, Angle - WidthAngleDelta, Elevation - HeightAngleDelta, distance, z, null);
+                    }
                 }
             }
 
             profGraph.me.Flush();
         }
+
+
+
+
+        public bool IsOnHorizon(SunMoonRunJob rj, double lat, double lon, double hght)
+        {
+            // Get the bearing of the item
+            double Angle = LatLonConversions.bearing(lat, lon, rj.lat, rj.lon) * 180 / Math.PI;
+
+            int AngleInt = (int) (Angle / 360 * horizonLatLon.Length);
+            // We look at a range of +- 0.1 degree.
+            int rangeInt = horizonLatLon.Length / 360 / 10;
+
+            for (int i = AngleInt - rangeInt; i < AngleInt + rangeInt; i++)
+            {
+                if (i < 0 || i >= horizonLatLon.Length)
+                {
+                    continue;
+                }
+                
+                double avlat = (horizonLatLon[i].latitude1 + horizonLatLon[i].latitude2)/ 2;
+                double avlon = (horizonLatLon[i].longitude1 + horizonLatLon[i].longitude2) / 2;
+
+                double distance = LatLonConversions.distHaversine(rj.lat, rj.lon, avlat, avlon);
+
+                // Maximum distance from a horizon peak to the actual peak is 150m
+                if (distance < 100)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+
+        public void PaintAllHeights(List<SunMoonRunJob> rjs, double lat, double lon, double hght)
+        {
+            if (rjs == null)
+            {
+                return;
+            }
+
+            if (!rjParams.drwRJs)
+                return;
+
+            bool extraDebug = false;
+
+            Graphics profGraph = Graphics.FromImage(myBitmap);
+
+            Pen stones_pn = new Pen(colourStones, 1);
+            Pen cairns_pn = new Pen(colourCairns, 1);
+
+            Pen spotheightpn = new Pen(PaintImage.colourSpotHeight, 1);
+            Pen spotheightmarkerpn = new Pen(PaintImage.colourSpotHeight, 1);
+            SolidBrush spotheighttxtbrsh = new SolidBrush(PaintImage.colourSpotHeight);
+
+            foreach (SunMoonRunJob rj in rjs)
+            {
+                double monRad = 0;
+                double monHeight = 0;
+
+
+                double distance = LatLonConversions.distHaversine(lat, lon, rj.lat, rj.lon);
+                if (extraDebug)
+                {
+                    Console.WriteLine("Monument " + rj.name + " Distance " + distance);
+                }
+
+
+                // Can we see the top or not? // Is the item on the horizon or not - if yes, we can always see it?
+                bool CanWeSeeIt = IsOnHorizon(rj, lat, lon, hght);
+                if (CanWeSeeIt)
+                {
+                    if (extraDebug)
+                    {
+                        Console.WriteLine("Peak " + rj.name + " is on horizon");
+                    }
+                }
+
+                if ( !CanWeSeeIt && (distance > 12000 || distance < 50))
+                {
+                    // If more than 12km or less than 50 skip drawing at all - too far to really see and saves time.
+                    if (extraDebug)
+                    {
+                        Console.WriteLine("Skipping");
+                    }
+                    continue;
+                }
+
+                // Get the bearing and height of the item
+                double Angle = LatLonConversions.bearing(lat, lon, rj.lat, rj.lon);
+                LatLon_OsGridRef ll = new LatLon_OsGridRef(rj.lat, rj.lon, 0);
+                double z = 0;
+                if (rj.accuracy > 0)
+                {
+                    z = rj.accuracy;
+                }
+                else
+                {
+                    z = ZipMapDataHandler.GetHeightAtLatLon(false, rjParams.proximalInterpolation, rj.lat, rj.lon, rjParams.eCountry, rjParams, false);
+                }
+                double dip = CalculateDip(distance);
+
+                // Get the top of the monument to see if it can be seen or not...
+                Double Elevation = Math.Atan((z - hght - dip + monHeight) / distance);
+
+                Angle = Angle * 180 / Math.PI * rjParams.pixels;
+                Elevation = Elevation * 180 / Math.PI * rjParams.pixels + rjParams.pixels * rjParams.negativeRange;
+
+                if (extraDebug)
+                {
+                    Console.WriteLine("Monument " + rj.name + " Elevation " + Elevation + " Angle " + Angle);
+                }
+
+
+                if (Angle < 0 || Angle >= ZBuffer.Length || Elevation < 0 || Elevation >= ZBuffer[(int)Angle].Length)
+                {
+                    continue;
+                }
+
+                // Get the distance for the spot in the Z Buffer
+                float imageSpotDistance = ZBuffer[(int)Angle][(int)Elevation];
+
+                // Are we looking down on the peak? If so if the Z buffer distance is close (200m) then we can see the peak.
+                if (hght > rj.accuracy)
+                {
+                    if (Math.Abs(imageSpotDistance - distance) < 200 || imageSpotDistance > distance)
+                    {
+                        CanWeSeeIt = true;
+                        if (extraDebug)
+                        {
+                            Console.WriteLine("Peak Below Visible " + rj.name);
+                        }
+                    }
+                }
+                else
+                {
+                    // We are looking up to it. Generally, in this case, the peak is obscured by the curve of the hill in front.
+                    // This can be a few hundred (200) Meters - therefore Z buffer should normally be nearer by up to 200m.
+                    // Sometimes, the imageSpotDistance can be effectively infinite if the peak is above and just above the horizon as calcualted by the data.
+                    if (imageSpotDistance == MaxZBuf || (Math.Abs(imageSpotDistance - distance) < 200 && imageSpotDistance < distance))
+                    {
+                        CanWeSeeIt = true;
+                        if (extraDebug)
+                        {
+                            Console.WriteLine("Peak Above Visible " + rj.name + " Raise marker to make visible " + Elevation);
+                        }
+                        // We need to move the label upwards.
+                        while (Elevation < ZBuffer[0].Count() && ZBuffer[(int)Angle][(int)Elevation] < distance )
+                        {
+                            Elevation++;
+                        }
+                        if (extraDebug)
+                        {
+                            Console.WriteLine("Peak Above Visible " + rj.name + " Raise marker to make visible " + Elevation);
+                        }
+                    }
+                }
+
+
+                // Can we see the item or not?
+                if (CanWeSeeIt &&
+                    Elevation > 0 &&
+                    Angle > 0 &&
+                    Angle < ZBuffer.Count() &&
+                    Elevation < ZBuffer[0].Count())
+                {
+                    // Get the angle in radians of the tile from the tile centre... assumes the tile is 2m across and split into two 1M halves.
+                    double WidthAngleDelta = Math.Asin(monRad / distance) / Math.PI * 180 * rjParams.pixels;
+                    double HeightAngleDelta = Math.Asin(monHeight / distance) / Math.PI * 180 * rjParams.pixels;
+
+                    if (extraDebug)
+                    {
+                        Console.WriteLine( "DrawSpotHeightLabel(" + rj.name + " Height " + spotheightpn + " " + rj.lat + "," + rj.lon );
+                    }
+
+                    PaintOS.DrawSpotHeightLabel(rj.name, this, spotheightpn, spotheighttxtbrsh, profGraph, lat, lon, hght, rj.lat, rj.lon, rj.accuracy);
+                }
+            }
+
+            profGraph.me.Flush();
+        }
+
 
 
         public void PaintReticle(double lat, double lon)

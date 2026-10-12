@@ -51,9 +51,16 @@ namespace PanaGraph
         public Image(string filename)
         {
             bm = SKBitmap.Decode(filename);
-            this.width = bm.Width;
-            this.height = bm.Height;
-            linePainter = new PaintVerticalLineUnsafe(bm);
+            if (bm != null)
+            {
+                this.width = bm.Width;
+                this.height = bm.Height;
+                linePainter = new PaintVerticalLineUnsafe(bm);
+            }
+            else
+            {
+                throw new Exception("Image Construction for " + filename + " Failed ");
+            }
         }
 
 
