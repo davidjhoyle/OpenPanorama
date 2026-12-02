@@ -38,39 +38,54 @@ namespace PanaGraph
 
         public void DrawString(string s, Font f, SolidBrush b, Rectangle rct, StringFormat sf)
         {
-            //Console.WriteLine("DrawString Native Calls Here " + s);
+            ////Console.WriteLine("DrawString Native Calls Here " + s);
+            //if (sf != null)
+            //{
+            //    if (sf.Alignment == StringAlignment.Center)
+            //    {
+            //        b.paint.TextAlign = SKTextAlign.Center;
+            //    }
+            //    else if (sf.Alignment == StringAlignment.Far)
+            //    {
+            //        b.paint.TextAlign = SKTextAlign.Right;
+            //    }
+            //    else
+            //    {
+            //        b.paint.TextAlign = SKTextAlign.Left;
+            //    }
+            //}
+            //else
+            //{
+            //    b.paint.TextAlign = SKTextAlign.Left;
+            //}
+
+            SKTextAlign align = SKTextAlign.Left;
+
+            int x = rct.Left;
+            //float txtwidth = f.me.MeasureText(s);
             if (sf != null)
             {
                 if (sf.Alignment == StringAlignment.Center)
                 {
-                    b.paint.TextAlign = SKTextAlign.Center;
+                    //x = (int)(rct.Left + rct.Width / 2 - txtwidth/2);
+                    align = SKTextAlign.Center;
+                    x += rct.Width / 2;
                 }
                 else if (sf.Alignment == StringAlignment.Far)
                 {
-                    b.paint.TextAlign = SKTextAlign.Right;
+                    //x = (int)(rct.Left + rct.Width - txtwidth );
+                    align = SKTextAlign.Right;
+                    x += rct.Width;
                 }
-                else
-                {
-                    b.paint.TextAlign = SKTextAlign.Left;
-                }
-            }
-            else
-            {
-                b.paint.TextAlign = SKTextAlign.Left;
             }
 
-            int x = rct.Left;
-            if (sf != null && sf.Alignment == StringAlignment.Center )
-            {
-                x += rct.Width / 2;
-            }
             int y = rct.Bottom;
             if (sf != null && sf.LineAlignment == StringAlignment.Center )
             {
                 y -= (int) ((rct.Height - f.me.Size) / 2);
             }
 
-            me.DrawText(s, x, y, f.me, b.paint);
+            me.DrawText(s, x, y, align, f.me, b.paint);
         }
 
         public void DrawString(string s, Font font, Brush brush, float x, float y)
@@ -85,24 +100,19 @@ namespace PanaGraph
                 throw new ArgumentNullException("brush");
             }
 
+            SKTextAlign align = SKTextAlign.Left;
             if (sf != null)
             {
                 if (sf.Alignment == StringAlignment.Center)
                 {
-                    b.paint.TextAlign = SKTextAlign.Center;
+                    //b.paint.TextAlign = SKTextAlign.Center;
+                    align = SKTextAlign.Center;
                 }
                 else if (sf.Alignment == StringAlignment.Far)
                 {
-                    b.paint.TextAlign = SKTextAlign.Right;
+                    //b.paint.TextAlign = SKTextAlign.Right;
+                    align = SKTextAlign.Right;
                 }
-                else
-                {
-                    b.paint.TextAlign = SKTextAlign.Left;
-                }
-            }
-            else
-            {
-                b.paint.TextAlign = SKTextAlign.Left;
             }
 
             float x = layoutRectangle.X;
@@ -117,7 +127,7 @@ namespace PanaGraph
                 y -= (int)((layoutRectangle.Height - f.me.Size) / 2);
             }
 
-            me.DrawText(s, x, y, f.me, b.paint);
+            me.DrawText(s, x, y, align, f.me, b.paint);
             //Console.WriteLine("DrawString Native Calls Here " + s);
         }
 
@@ -207,11 +217,12 @@ namespace PanaGraph
             SKPaint paint = new SKPaint();
             // high quality with antialiasing
             paint.IsAntialias = true;
-            paint.FilterQuality = SKFilterQuality.High;
+            var sampling = new SKSamplingOptions(SKFilterMode.Linear);
+            //paint.FilterQuality = SKFilterQuality.High;
 
             SKRect skrect = new SKRect(rect.X, rect.Y, rect.Width, rect.Height);
 
-            me.DrawBitmap(image.bm, skrect, skrect, paint);
+            me.DrawBitmap(image.bm, skrect, skrect, sampling, paint);
             //DrawImage(image, rect, 0, 0, srcWidth, srcHeight, GraphicsUnit.Pixel);
         }
 

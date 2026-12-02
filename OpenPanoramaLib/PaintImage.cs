@@ -62,7 +62,7 @@ namespace OpenPanoramaLib
 
         public static int colourOriginLatitude = 45;
         public static int colourSlopeAdjust = 20;
-        public static int colourMaxDist = 10000;
+        public static int colourMaxDist = 15000;
         public static int colourGreyCount = 80;
         public static int colourGreenBrownShades = 40;
         public static int colourMaxHeight = 1000;
@@ -531,7 +531,7 @@ namespace OpenPanoramaLib
         }
 
 
-        public void SaveHorizonGPXCSV(bool gpx, string filename)
+        public void SaveHorizonGPXCSV(bool gpx, string filename, string sitename, double mylatitude, double mylongitude)
         {
             if (horizonLatLon != null)
             {
@@ -543,9 +543,11 @@ namespace OpenPanoramaLib
                     outfile.WriteLine("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>");
                     outfile.WriteLine("<gpx>");
 
+                    outfile.WriteLine("<wpt lat=\"" + mylatitude + "\" lon=\"" + mylongitude + "\">" );
+                    outfile.WriteLine("<name>" + sitename + "</name>");
+                    outfile.WriteLine("</wpt>");
                     outfile.WriteLine("<metadata>");
                     outfile.WriteLine("</metadata>");
-
                 }
                 else
                 {
@@ -642,12 +644,12 @@ namespace OpenPanoramaLib
 
             if (rjParams.createHorizon)
             {
-                SaveHorizonGPXCSV(true, rjParams.filename.Replace(rjParams.imageFileExtension.ToLower(), ".gpx"));
+                SaveHorizonGPXCSV(true, rjParams.filename.Replace(rjParams.imageFileExtension.ToLower(), ".gpx"), site, rjParams.lat, rjParams.lon);
             }
 
             if (rjParams.createHorizonCSV)
             {
-                SaveHorizonGPXCSV(false, rjParams.filename.Replace(rjParams.imageFileExtension.ToLower(), ".csv"));
+                SaveHorizonGPXCSV(false, rjParams.filename.Replace(rjParams.imageFileExtension.ToLower(), ".csv"), site, rjParams.lat, rjParams.lon);
             }
 
             // Save  the initial image as a PNG in case we need a template later.
@@ -1690,7 +1692,7 @@ namespace OpenPanoramaLib
         {
             Graphics profGraph = Graphics.FromImage(myBitmap);
 
-            // Fill the foreground in gray - sea...
+                // Fill the foreground in gray - sea...
             SolidBrush brsh = new SolidBrush(colourReticleBackground);
             profGraph.FillRectangle(brsh, 0, topReticle, ImageRawWidth, ReticleHeight * rjParams.pixels);
 

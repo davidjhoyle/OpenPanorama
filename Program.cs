@@ -220,7 +220,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
 
         public static void DumpCounties(List<SunMoonRunJob> rjs, string myCountryLong, string CC, string theCountyFile, string theCountyHTML)
         {
-            if (rjs == null || myCountryLong == null || CC == null || theCountyFile == null || theCountyHTML == null)
+            if (rjs == null || rjs.Count== 0 || myCountryLong == null || CC == null || theCountyFile == null || theCountyHTML == null)
             {
                 return;
             }
@@ -547,6 +547,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             name = name.ToLower();
 
             string newname = "";
+            bool first = true;
 
             for (int i = 0; i < name.Length; i++)
             {
@@ -556,9 +557,18 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                 }
                 else
                 {
-                    Console.WriteLine("Unsupported Character *** " + ((ushort)name[i]) + " *** in " + name);
+                    //if (first)
+                    //{
+                    //    Console.Write("Unsupported Character *** ");
+                    //    first = false;
+                    //}
+                    //Console.Write( ((ushort)name[i]) + " ");
                 }
             }
+            //if (!first)
+            //{
+            //    Console.WriteLine("*** in " + name);
+            //}
 
             return newname;
         }
@@ -671,7 +681,25 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                         }
 
 
-                        if (rjParms.siteTypes.Contains(rj.typestr) || rjParms.allSiteTypes )
+                        bool match = rjParms.allSiteTypes;
+
+                        if (!match)
+                        {
+                            string[] typesforsite = rj.typestr.Split(",");
+
+                            foreach (var s in typesforsite)
+                            {
+                                foreach (var s2 in rjParms.siteTypes)
+                                {
+                                    if (s == s2)
+                                    {
+                                        match = true;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (match)
                         {
                             addedSiteType = true;
 
@@ -770,19 +798,22 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             DumpGeoPoints(theJobs, rjParms.myCountryLong, rjParms.mycountry, rjParms);
             CancelJobs = false;
 
-            if (rjParms.numThreads <= 1)
+            if (!rjParms.skipDrawing)
             {
-                PollJobs();
-            }
-            else
-            {
-                // Kick off N worker threads...
-                for (int t = 0; t < rjParms.numThreads; t++)
+                if (rjParms.numThreads <= 1)
                 {
-                    // Or lambda expressions if you are using C# 3.0
-                    Thread t3 = new Thread(() => PollJobs());
-                    t3.Start();
-                    //ThreadsRunning = true;
+                    PollJobs();
+                }
+                else
+                {
+                    // Kick off N worker threads...
+                    for (int t = 0; t < rjParms.numThreads; t++)
+                    {
+                        // Or lambda expressions if you are using C# 3.0
+                        Thread t3 = new Thread(() => PollJobs());
+                        t3.Start();
+                        //ThreadsRunning = true;
+                    }
                 }
             }
 
@@ -1190,7 +1221,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                         //gpxfilename += ".gpxtmp";
 
                         Console.WriteLine("recreateHorizon SaveHorizonGPXCSV " + gpxfilename);
-                        pi.SaveHorizonGPXCSV(true, gpxfilename);
+                        pi.SaveHorizonGPXCSV(true, gpxfilename, job.name, job.rjParams.lat, job.rjParams.lon);
                     }
 
                     string endFilename = job.rjParams.filename.Replace(job.rjParams.imageFileExtension.ToLower(), ".end");
@@ -1340,6 +1371,7 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
                     catch (Exception ex)
                     {
                         Console.WriteLine("Exception caught " + ex.Message + " " + ex.StackTrace + " " + ex.InnerException);
+                        DumpException(job.name, job, ex);
                     }
                 }
                 else
@@ -1349,6 +1381,23 @@ namespace OpenPanorama // Note: actual namespace depends on the project name.
             } while (!CancelJobs && job != null && maxJobsToProcess > 0);
 
             //ThreadsRunning = false;
+        }
+
+
+
+        static void DumpException(string name, SunMoonRunJob job, Exception ex)
+        {
+            string exFilename = "ExceptionDump_" + DateTime.UtcNow.Day + "-" + DateTime.UtcNow.Month + "-" + DateTime.UtcNow.Year + ".txt";
+            Console.WriteLine("DumpException " + exFilename + " Name = " + name);
+            System.IO.StreamWriter outfile = new System.IO.StreamWriter(exFilename,true);
+            outfile.WriteLine("Date " + DateTime.UtcNow);
+            outfile.WriteLine("Job " + job.ToString());
+            outfile.WriteLine("Job Lat Long " + job.lat + "," + job.lon);
+            if (ex.Message != null) outfile.WriteLine("Exception " + ex.Message);
+            if ( ex.StackTrace != null) outfile.WriteLine(ex.StackTrace);
+            if (ex.InnerException != null ) outfile.WriteLine(ex.InnerException);
+            outfile.WriteLine(ex.ToString());
+            outfile.Close();
         }
 
 

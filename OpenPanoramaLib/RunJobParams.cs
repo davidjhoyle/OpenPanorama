@@ -134,7 +134,7 @@ namespace OpenPanoramaLib
         public string CreateNewCSV = null;
         public string conditionFilter = null;
 
-
+        public bool skipDrawing = false;
 
         public static bool accuracyAsHeight = false;
 
@@ -390,6 +390,10 @@ namespace OpenPanoramaLib
 
                         case "-PaintHeights":
                             paintHeights = true;
+                            break;
+
+                        case "-SkipDrawing":
+                            skipDrawing = true;
                             break;
 
                         default:
@@ -983,6 +987,7 @@ namespace OpenPanoramaLib
 
             CreateNewCSV = other.CreateNewCSV;
             conditionFilter = other.conditionFilter;
+            skipDrawing = other.skipDrawing;
         }
 
 

@@ -173,14 +173,17 @@ namespace OpenPanoramaLib
                 }
             }
 
-            if (tileCacheLines.ContainsKey(fileprefix) && laty < 0 && longy < 0)
+            lock (tileCacheLines)
             {
-                tileCacheLines[fileprefix].lastAccess = lastAccessTicker++;
-                return tileCacheLines[fileprefix].tile;
-            }
-            else
-            {
-                Console.WriteLine("Cache Miss File " + fileprefix + " Cache size " + tileCacheLines.Count);
+                if (tileCacheLines.ContainsKey(fileprefix) && laty < 0 && longy < 0)
+                {
+                    tileCacheLines[fileprefix].lastAccess = lastAccessTicker++;
+                    return tileCacheLines[fileprefix].tile;
+                }
+                else
+                {
+                    Console.WriteLine("Cache Miss File " + fileprefix + " Cache size " + tileCacheLines.Count);
+                }
             }
 
 

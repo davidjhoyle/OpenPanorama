@@ -15,16 +15,21 @@ namespace PanaGraph
 
         public Font(FontFamily family, float emSize, FontStyle style)
         {
-            SKTypefaceStyle fontstyle = SKTypefaceStyle.Normal;
+            SKFontStyle fontstyle = SKFontStyle.Normal;
 
             if (style.HasFlag(FontStyle.Bold))
             {
-                fontstyle |= SKTypefaceStyle.Bold;
+                fontstyle = SKFontStyle.Bold;
             }
 
             if (style.HasFlag(FontStyle.Italic))
             {
-                fontstyle |= SKTypefaceStyle.Italic;
+                fontstyle = SKFontStyle.Italic;
+            }
+
+            if (style.HasFlag(FontStyle.Bold) && style.HasFlag(FontStyle.Italic))
+            {
+                fontstyle = SKFontStyle.BoldItalic;
             }
 
             SKTypeface fonttype = SKTypeface.FromFamilyName("SansSerif", fontstyle);
