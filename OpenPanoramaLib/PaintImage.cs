@@ -314,6 +314,7 @@ namespace OpenPanoramaLib
 
             if (county != null && county.Length > 0 && CountyTypeInFilename)
             {
+                county = county.Replace(" ", "-").Replace("/", "-").Replace("(", "-").Replace(")", "").Replace("--", "-").Replace("--", "-").Replace("--", "-").TrimEnd('-');
                 if (foldername.Length > 0)
                 {
                     foldername += "/";
